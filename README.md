@@ -11,3 +11,4 @@ Everything runs in the browser. Progress is saved on the device you use.
 3. Add it to your home screen.
 
 Progress does not move between devices automatically. Use Progress → Backup → Copy backup, then paste it on the other device.
+ 
