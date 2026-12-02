@@ -1,0 +1,2746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Türkçe Trainer</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--text:#1d1d1f;--muted:#6b6b70;--accent:#c8102e;--accent2:#1f6feb;--ok:#1a7f46;--warn:#b76e00;--line:#e4e1d8;--soft:#f0ede6;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151517;--card:#1f1f22;--text:#f2f2f4;--muted:#9a9aa2;--accent:#ff5c6c;--accent2:#6aa7ff;--ok:#4fcf84;--warn:#f0ad4e;--line:#2e2e33;--soft:#26262b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151517;--card:#1f1f22;--text:#f2f2f4;--muted:#9a9aa2;--accent:#ff5c6c;--accent2:#6aa7ff;--ok:#4fcf84;--warn:#f0ad4e;--line:#2e2e33;--soft:#26262b;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);line-height:1.45}
+header{padding:16px 16px 4px;max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+h1{margin:0;font-size:1.35rem;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:.84rem;margin-top:2px}
+.streakbox{text-align:right;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.streakbox b{display:block;font-size:1.3rem;color:var(--accent)}
+nav{display:flex;gap:6px;max-width:880px;margin:10px auto 0;padding:0 16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;cursor:pointer;font-size:.88rem;white-space:nowrap}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:880px;margin:0 auto;padding:12px 16px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1.02rem;margin:0 0 8px}
+.tr{font-size:1.08rem;font-weight:600;margin:0 0 4px}
+.en{color:var(--muted);margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.center{justify-content:center}
+button.btn{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--text);cursor:pointer;font-size:.88rem}
+button.btn.primary{background:var(--accent2);border-color:var(--accent2);color:#fff}
+button.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+button.btn.warn{border-color:var(--warn);color:var(--warn)}
+button.btn.ghost{background:transparent}
+button.btn.big{padding:12px 18px;font-size:.98rem}
+button.btn:disabled{opacity:.45;cursor:default}
+select,input[type=number],input[type=text]{padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:.9rem;max-width:100%}
+input[type=text].wide{width:100%}
+label{font-size:.84rem;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.badge{font-size:.7rem;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);margin-left:6px;vertical-align:middle;border:1px solid var(--line)}
+.badge.learning{color:var(--warn);border-color:var(--warn)}
+.badge.due{color:var(--accent2);border-color:var(--accent2)}
+.stat{color:var(--muted);font-size:.85rem;margin:6px 0}
+.hint{color:var(--muted);font-size:.8rem;margin:10px 0 0}
+.bar{height:7px;background:var(--soft);border-radius:999px;overflow:hidden;margin:6px 0 2px}
+.bar>i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.bar.blue>i{background:var(--accent2)}
+.flash{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none;background:var(--soft)}
+.flash .big{font-size:1.8rem;font-weight:700;line-height:1.25}
+.flash .small{color:var(--muted);margin-top:12px;font-size:1.02rem;min-height:1.4em}
+.bigTR{font-size:1.45rem;font-weight:700;text-align:center;margin:12px 0;line-height:1.35}
+.bigEN{text-align:center;color:var(--muted);font-size:1.02rem;min-height:1.5em}
+.cat{font-size:.76rem;color:var(--muted);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.tile{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);cursor:pointer;text-align:center;font-size:.9rem}
+.tile.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.tile small{display:block;color:inherit;opacity:.75;font-size:.74rem;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:46px}
+.chip{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-size:1rem}
+.chip.used{opacity:.3;pointer-events:none}
+.slot{min-height:52px;border:1px dashed var(--line);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px 0}
+.slot .chip{background:var(--card)}
+.ok-text{color:var(--ok);font-weight:600}
+.bad-text{color:var(--accent);font-weight:600}
+.listline{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem;align-items:center}
+.listline:last-child{border-bottom:0}
+.scroll{max-height:300px;overflow-y:auto}
+.form{font-family:ui-monospace,Menlo,monospace;background:var(--soft);padding:6px 10px;border-radius:8px;display:inline-block;margin:4px 0 8px;font-size:.84rem}
+.ex{border-left:3px solid var(--accent2);padding:3px 0 3px 10px;margin:8px 0}
+.ex .tr{font-size:.96rem;margin:0}
+.hidden{display:none!important}
+.morph{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.piece{padding:6px 10px;border-radius:9px;background:var(--soft);border:1px solid var(--line);text-align:center;font-size:.95rem}
+.piece.root{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.piece small{display:block;font-size:.66rem;opacity:.8;margin-top:2px}
+.wordlink{border-bottom:1px dotted var(--muted);cursor:pointer}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.opt{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--soft);cursor:pointer;text-align:center;font-size:.98rem}
+.opt.correct{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--accent);border-color:var(--accent);color:#fff}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:4px}
+.dot.done{background:var(--ok)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Türkçe Trainer</h1>
+    <div class="sub" id="subLine">A2–B1 · listen, build, recall, review</div>
+  </div>
+  <div class="streakbox">
+    <b id="hStreak">0</b>day streak
+    <div><button class="btn ghost" id="hTimer" style="padding:2px 8px;font-size:.84rem;margin-top:4px">⏱</button></div>
+  </div>
+</header>
+<nav>
+  <button class="on" data-tab="today">Today</button>
+  <button data-tab="practice">Practice</button>
+  <button data-tab="sentences">Sentences</button>
+  <button data-tab="words">Words</button>
+  <button data-tab="dialogues">Dialogues</button>
+  <button data-tab="grammar">Grammar</button>
+  <button data-tab="mine">Mine</button>
+  <button data-tab="progress">Progress</button>
+</nav>
+<main>
+  <section id="today"></section>
+  <section id="practice" class="hidden"></section>
+  <section id="sentences" class="hidden"></section>
+  <section id="words" class="hidden"></section>
+  <section id="dialogues" class="hidden"></section>
+  <section id="grammar" class="hidden"></section>
+  <section id="mine" class="hidden"></section>
+  <section id="progress" class="hidden"></section>
+</main>
+<script>
+const WORDS_BASE = [
+["ve","and"],["bir","a, one"],["bu","this"],["o","he, she, it, that"],["ne","what"],["var","there is, to have"],
+["yok","there isn't, to not have"],["çok","very, a lot"],["için","for, in order to"],["ile","with"],["daha","more"],
+["de / da","also, too"],["ben","I"],["sen","you (informal)"],["biz","we"],["siz","you (plural/formal)"],["onlar","they"],
+["şu","that (nearby)"],["ama","but"],["gibi","like, as"],["en","most (superlative)"],["her","every"],["hiç","none, never"],
+["kendi","own, self"],["bütün","all, whole"],["çünkü","because"],["sonra","after, later"],["önce","before, ago"],
+["şimdi","now"],["zaman","time"],["gün","day"],["yıl","year"],["ay","month, moon"],["hafta","week"],["saat","hour, clock"],
+["dakika","minute"],["bugün","today"],["yarın","tomorrow"],["dün","yesterday"],["şey","thing"],["kişi","person"],
+["insan","human, people"],["adam","man"],["kadın","woman"],["çocuk","child"],["anne","mother"],["baba","father"],
+["arkadaş","friend"],["aile","family"],["ev","house, home"],
+["oda","room"],["kapı","door"],["pencere","window"],["masa","table"],["sandalye","chair"],["yatak","bed"],
+["mutfak","kitchen"],["banyo","bathroom"],["tuvalet","toilet"],["su","water"],["çay","tea"],["kahve","coffee"],
+["ekmek","bread"],["yemek","food, meal, to eat"],["et","meat"],["tavuk","chicken"],["balık","fish"],["sebze","vegetable"],
+["meyve","fruit"],["elma","apple"],["peynir","cheese"],["süt","milk"],["şeker","sugar, candy"],["tuz","salt"],
+["yağ","oil, fat"],["çorba","soup"],["pirinç","rice"],["makarna","pasta"],["tatlı","dessert, sweet"],["kahvaltı","breakfast"],
+["öğle yemeği","lunch"],["akşam yemeği","dinner"],["restoran","restaurant"],["market","supermarket"],["mağaza","shop, store"],
+["para","money"],["fiyat","price"],["ucuz","cheap"],["pahalı","expensive"],["hesap","bill, account"],["kart","card"],
+["nakit","cash"],["indirim","discount"],["çanta","bag"],["kıyafet","clothes"],["gömlek","shirt"],["pantolon","trousers"],
+["ayakkabı","shoes"],["ceket","jacket"],["şapka","hat"],
+["iş","work, job"],["işçi","worker"],["patron","boss"],["şirket","company"],["ofis","office"],["toplantı","meeting"],
+["proje","project"],["rapor","report"],["e-posta","email"],["telefon","phone"],["bilgisayar","computer"],
+["internet","internet"],["dosya","file"],["belge","document"],["imza","signature"],["müşteri","customer, client"],
+["satış","sales"],["maaş","salary"],["mesai","working hours"],["izin","permission, leave"],["tatil","holiday, vacation"],
+["görev","task, duty"],["sorumluluk","responsibility"],["karar","decision"],["fikir","idea"],["sorun","problem"],
+["çözüm","solution"],["neden","reason, why"],["sonuç","result"],["başarı","success"],["hata","mistake"],
+["deneyim","experience"],["bilgi","information"],["eğitim","education, training"],["okul","school"],
+["üniversite","university"],["öğrenci","student"],["öğretmen","teacher"],["ders","lesson, class"],["sınav","exam"],
+["not","grade, note"],["ödev","homework"],["kitap","book"],["defter","notebook"],["kalem","pen, pencil"],
+["sınıf","class, classroom"],["bölüm","department, section"],["dönem","term, semester"],["mezun","graduate"],
+["kütüphane","library"],
+["otobüs","bus"],["metro","metro"],["tramvay","tram"],["tren","train"],["uçak","plane"],["gemi","ship"],["araba","car"],
+["bisiklet","bicycle"],["taksi","taxi"],["durak","stop (bus/tram)"],["istasyon","station"],["bilet","ticket"],
+["yol","road, way"],["sokak","street"],["cadde","avenue"],["köprü","bridge"],["trafik","traffic"],["yolcu","passenger"],
+["şoför","driver"],["sefer","trip, service run"],["aktarma","transfer, change"],["gecikme","delay"],["kalkış","departure"],
+["varış","arrival"],["harita","map"],["yön","direction"],["sağ","right"],["sol","left"],["düz","straight"],
+["ileri","forward"],["geri","back"],["yakın","near"],["uzak","far"],["burada","here"],["orada","there"],["nerede","where"],
+["nereye","to where"],["nereden","from where"],["şehir","city"],["köy","village"],["ülke","country"],["dünya","world"],
+["deniz","sea"],["dağ","mountain"],["orman","forest"],["nehir","river"],["göl","lake"],["plaj","beach"],["park","park"],
+["bahçe","garden"],
+["spor","sport"],["futbol","football"],["basketbol","basketball"],["yüzmek","to swim"],["koşu","running"],
+["antrenman","training, workout"],["spor salonu","gym"],["ağırlık","weight (object)"],["kas","muscle"],
+["tekrar","repetition, again"],["set","set (of reps)"],["sağlık","health"],["vücut","body"],["kol","arm"],["bacak","leg"],
+["sırt","back (body)"],["göğüs","chest"],["omuz","shoulder"],["karın","stomach, belly"],["diz","knee"],["ayak","foot"],
+["el","hand"],["baş","head"],["göz","eye"],["kulak","ear"],["burun","nose"],["ağız","mouth"],["diş","tooth"],["saç","hair"],
+["kalp","heart"],["nefes","breath"],["yorgun","tired"],["güçlü","strong"],["zayıf","weak, thin"],["hasta","sick"],
+["ağrı","ache, pain"],["ilaç","medicine"],["doktor","doctor"],["hastane","hospital"],["eczane","pharmacy"],
+["randevu","appointment"],["ateş","fever, fire"],["nezle","a cold"],["dinlenmek","to rest"],["uyku","sleep"],
+["enerji","energy"],["kilo","weight (body)"],["esnemek","to stretch, to yawn"],["ısınma","warm-up"],["form","fitness, shape"],
+["iyi","good"],["kötü","bad"],["büyük","big"],["küçük","small"],["yeni","new"],["eski","old (thing)"],["genç","young"],
+["yaşlı","old (person)"],["uzun","long, tall"],["kısa","short"],["geniş","wide"],["dar","narrow"],["ağır","heavy, slow"],
+["hafif","light (weight)"],["hızlı","fast"],["yavaş","slow"],["kolay","easy"],["zor","hard, difficult"],["doğru","correct, true"],
+["yanlış","wrong"],["güzel","beautiful, nice"],["çirkin","ugly"],["temiz","clean"],["kirli","dirty"],["sıcak","hot"],
+["soğuk","cold"],["ılık","warm, lukewarm"],["açık","open, light (colour)"],["kapalı","closed"],["dolu","full"],["boş","empty, free"],
+["erken","early"],["geç","late"],["önemli","important"],["gerekli","necessary"],["mümkün","possible"],["imkânsız","impossible"],
+["benzer","similar"],["farklı","different"],["aynı","same"],["başka","other"],["ortak","common, shared"],["özel","special, private"],
+["genel","general"],["normal","normal"],["garip","strange"],["ilginç","interesting"],["sıkıcı","boring"],["komik","funny"],
+["ciddi","serious"],
+["olmak","to be, to become"],["yapmak","to do, to make"],["etmek","to do (auxiliary)"],["gitmek","to go"],["gelmek","to come"],
+["vermek","to give"],["almak","to take, to buy"],["görmek","to see"],["bakmak","to look"],["bilmek","to know (a fact)"],
+["tanımak","to know (a person)"],["anlamak","to understand"],["düşünmek","to think"],["söylemek","to say, to tell"],
+["demek","to say, to mean"],["konuşmak","to speak"],["anlatmak","to explain, to narrate"],["sormak","to ask"],
+["cevap vermek","to answer"],["istemek","to want"],["sevmek","to love, to like"],["beğenmek","to like (find pleasing)"],
+["çalışmak","to work, to study"],["öğrenmek","to learn"],["öğretmek","to teach"],["okumak","to read, to study"],
+["yazmak","to write"],["dinlemek","to listen"],["duymak","to hear"],["izlemek","to watch"],["oynamak","to play"],
+["içmek","to drink"],["uyumak","to sleep"],["kalkmak","to get up"],["oturmak","to sit, to live at"],["durmak","to stop, to stand"],
+["yürümek","to walk"],["koşmak","to run"],["binmek","to get on, to ride"],["inmek","to get off, to go down"],["girmek","to enter"],
+["çıkmak","to go out, to come up"],["dönmek","to return, to turn"],["kalmak","to stay, to remain"],["bulmak","to find"],
+["aramak","to call, to search"],["beklemek","to wait"],["başlamak","to start"],["bitirmek","to finish (something)"],
+["açmak","to open, to turn on"],
+["kapatmak","to close, to turn off"],["kullanmak","to use"],["göstermek","to show"],["getirmek","to bring"],
+["götürmek","to take (somewhere)"],["koymak","to put"],["tutmak","to hold, to keep"],["bırakmak","to leave, to quit"],
+["değiştirmek","to change"],["seçmek","to choose"],["denemek","to try"],["yardım etmek","to help"],["unutmak","to forget"],
+["hatırlamak","to remember"],["ödemek","to pay"],["satmak","to sell"],["satın almak","to purchase"],["kazanmak","to win, to earn"],
+["kaybetmek","to lose"],["gerekmek","to be necessary"],["lazım","needed, necessary"],["yaşamak","to live"],["ölmek","to die"],
+["doğmak","to be born"],["büyümek","to grow"],["gelişmek","to develop, to improve"],["artmak","to increase"],
+["azalmak","to decrease"],["devam etmek","to continue"],["bitmek","to end, to run out"],["hazırlamak","to prepare"],
+["temizlemek","to clean"],["pişirmek","to cook"],["yıkamak","to wash"],["giymek","to wear, to put on"],
+["çıkarmak","to take off, to remove"],["taşımak","to carry"],["göndermek","to send"],["ulaşmak","to reach"],
+["paylaşmak","to share"],["katılmak","to join, to attend"],["toplanmak","to gather"],["buluşmak","to meet up"],
+["tanışmak","to get acquainted"],["evlenmek","to get married"],["gülmek","to laugh"],["ağlamak","to cry"],
+["korkmak","to be afraid"],["şaşırmak","to be surprised"],["denmek","to be said"],
+["belki","maybe"],["kesinlikle","definitely"],["galiba","probably, I think"],["tabii","of course"],["elbette","certainly"],
+["aslında","actually"],["özellikle","especially"],["mesela","for example"],["yani","that is, so"],["ayrıca","besides, also"],
+["ancak","however, only"],["fakat","but"],["yine","again"],["hâlâ","still"],["artık","anymore, from now on"],["henüz","yet"],
+["bile","even"],["sadece","only"],["neredeyse","almost"],["oldukça","quite"],["biraz","a little"],["birazdan","in a moment"],
+["hemen","immediately"],["derhal","at once"],["genellikle","usually"],["bazen","sometimes"],["nadiren","rarely"],["asla","never"],
+["her zaman","always"],["sık sık","often"],["birlikte","together"],["yalnız","alone, only"],["karşı","against, opposite"],
+["arasında","between"],["içinde","inside"],["dışında","outside, apart from"],["üzerinde","on, about"],["altında","under"],
+["yanında","next to"],["arkasında","behind"],["önünde","in front of"],["boyunca","throughout, along"],["kadar","as much as, until"],
+["göre","according to"],["rağmen","despite"],["sayesinde","thanks to"],["yüzünden","because of (negative)"],["-e doğru","towards"],
+["beri","since"],["dolayı","due to"],
+["hava","weather, air"],["yağmur","rain"],["kar","snow"],["rüzgâr","wind"],["güneş","sun"],["bulut","cloud"],
+["sıcaklık","temperature"],["mevsim","season"],["ilkbahar","spring"],["yaz","summer"],["sonbahar","autumn"],["kış","winter"],
+["sabah","morning"],["öğlen","noon"],["akşam","evening"],["gece","night"],["tarih","date, history"],["doğum günü","birthday"],
+["düğün","wedding"],["hediye","gift"],["müzik","music"],["şarkı","song"],["film","film"],["dizi","TV series"],["tiyatro","theatre"],
+["sanat","art"],["resim","picture, painting"],["fotoğraf","photo"],["haber","news"],["gazete","newspaper"],["dergi","magazine"],
+["mesaj","message"],["şifre","password"],["uygulama","app, application"],["ekran","screen"],["tuş","key, button"],
+["bağlantı","connection, link"],["sosyal medya","social media"],["oyun","game"],["hayat","life"],["aşk","love"],["duygu","feeling"],
+["mutlu","happy"],["üzgün","sad"],["kızgın","angry"],["heyecanlı","excited"],["sakin","calm"],["endişeli","worried"],
+["gurur","pride"],["umut","hope"]
+];const WORDS_EXTRA = [
+["sıfır","zero"],["iki","two"],["üç","three"],["dört","four"],["beş","five"],["altı","six"],["yedi","seven"],
+["sekiz","eight"],["dokuz","nine"],["on","ten"],["yirmi","twenty"],["otuz","thirty"],["kırk","forty"],["elli","fifty"],
+["yüz","hundred, face"],["bin","thousand"],["milyon","million"],["yarım","half"],["çeyrek","quarter"],["birinci","first"],
+["ikinci","second"],["ilk","the first, initial"],["son","last, end"],["renk","colour"],["beyaz","white"],["siyah","black"],
+["kırmızı","red"],["mavi","blue"],["yeşil","green"],["sarı","yellow"],["turuncu","orange"],["mor","purple"],["pembe","pink"],
+["gri","grey"],["kahverengi","brown"],
+["eş","spouse, partner"],["kardeş","sibling"],["abi","older brother"],["abla","older sister"],["kız","girl, daughter"],
+["oğul","son"],["torun","grandchild"],["dede","grandfather"],["nine","grandmother"],["teyze","maternal aunt"],
+["amca","paternal uncle"],["dayı","maternal uncle"],["hala","paternal aunt"],["yeğen","niece, nephew"],["akraba","relative"],
+["komşu","neighbour"],["misafir","guest"],
+["pazartesi","Monday"],["salı","Tuesday"],["çarşamba","Wednesday"],["perşembe","Thursday"],["cuma","Friday"],
+["cumartesi","Saturday"],["pazar","Sunday, market"],["ocak","January"],["şubat","February"],["mart","March"],
+["nisan","April"],["mayıs","May"],["haziran","June"],["temmuz","July"],["ağustos","August"],["eylül","September"],
+["ekim","October"],["kasım","November"],["aralık","December"],
+["uyanmak","to wake up"],["atmak","to throw"],["kesmek","to cut"],["kırmak","to break"],["düşmek","to fall"],
+["kaçmak","to escape, to run away"],["saklamak","to hide, to keep"],["ölçmek","to measure"],["saymak","to count"],
+["hesaplamak","to calculate"],["karşılaştırmak","to compare"],["açıklamak","to explain"],["belirtmek","to state, to indicate"],
+["önermek","to suggest"],["teklif etmek","to offer, to propose"],["kabul etmek","to accept"],["reddetmek","to refuse"],
+["izin vermek","to allow"],["rica etmek","to request politely"],["teşekkür etmek","to thank"],["özür dilemek","to apologise"],
+["şikâyet etmek","to complain"],["güvenmek","to trust"],["inanmak","to believe"],["ummak","to hope"],
+["merak etmek","to wonder, to be curious"],["fark etmek","to notice"],["dikkat etmek","to pay attention"],
+["karar vermek","to decide"],["planlamak","to plan"],["düzenlemek","to organise, to arrange"],["iptal etmek","to cancel"],
+["ertelemek","to postpone"],["tamamlamak","to complete"],["başarmak","to succeed"],["vazgeçmek","to give up"],
+["dayanmak","to endure, to lean on"],["alışmak","to get used to"],["sıkılmak","to get bored"],["eğlenmek","to have fun"],
+["gezmek","to wander, to tour"],["acıkmak","to get hungry"],["susamak","to get thirsty"],["yorulmak","to get tired"],
+["geçmek","to pass"],["beklenmek","to be expected"],["yetişmek","to catch, to make it in time"],["kaçırmak","to miss (a bus etc.)"],
+["sığmak","to fit (in space)"],["uymak","to fit, to suit, to comply"],
+["anahtar","key"],["duvar","wall"],["çatı","roof"],["asansör","lift, elevator"],["merdiven","stairs"],["balkon","balcony"],
+["apartman","apartment building"],["daire","flat, apartment"],["kira","rent"],["fatura","bill, invoice"],
+["elektrik","electricity"],["sigorta","insurance"],["banka","bank"],["kredi","loan, credit"],["vergi","tax"],
+["devlet","state"],["belediye","municipality"],["polis","police"],["postane","post office"],["kargo","parcel, courier"],
+["adres","address"],["numara","number"],["kimlik","ID"],["pasaport","passport"],["vize","visa"],["sınır","border, limit"],
+["otel","hotel"],["rezervasyon","reservation"],["asıl","original, real"],["eşya","belongings, item"],
+["klavye","keyboard"],["şarj","charge"],["pil","battery"],["kablo","cable"],["kulaklık","headphones"],["kamera","camera"],
+["yazıcı","printer"],["güncelleme","update"],["klasör","folder"],["site","website"],["bildirim","notification"],
+["ayar","setting"],["veri","data"],["yazılım","software"],["cihaz","device"],
+["amaç","aim, purpose"],["hedef","goal, target"],["plan","plan"],["yöntem","method"],["sebep","reason, cause"],
+["örnek","example"],["durum","situation"],["konu","topic, subject"],["olay","event, incident"],["ilişki","relationship"],
+["fark","difference"],["seviye","level"],["oran","rate, ratio"],["sayı","number, count"],["miktar","amount"],
+["tür","type, kind"],["şekil","shape, way"],["biçim","form, format"],["değer","value"],["kalite","quality"],
+["güven","trust, confidence"],["saygı","respect"],["sevgi","affection, love"],["korku","fear"],["cesaret","courage"],
+["sabır","patience"],["şans","luck, chance"],["fırsat","opportunity"],["risk","risk"],["tehlike","danger"],
+["güvenlik","security, safety"],["kural","rule"],["kanun","law"],["hak","right (entitlement)"],["görüş","view, opinion"],
+["düşünce","thought"],["anlam","meaning"],["kelime","word"],["cümle","sentence"],["dil","language, tongue"],
+["ses","sound, voice"],["yazı","writing, text"],["soru","question"],["cevap","answer"],["konuşma","speech, talking"],
+["sohbet","chat, conversation"],["tartışma","argument, discussion"],["anlaşma","agreement"],["sözleşme","contract"],
+["söz","word, promise"],["gerçek","truth, real"],
+["zengin","rich"],["fakir","poor"],["akıllı","clever, smart"],["nazik","polite, kind"],["kaba","rude, coarse"],
+["cesur","brave"],["utangaç","shy"],["çalışkan","hard-working"],["tembel","lazy"],["dürüst","honest"],["sabırlı","patient"],
+["sinirli","irritable, angry"],["yorucu","tiring"],["eğlenceli","fun, entertaining"],["güvenli","safe"],
+["tehlikeli","dangerous"],["ünlü","famous"],["meşgul","busy"],["müsait","available, free"],["hazır","ready"],
+["yeterli","sufficient"],["fazla","too much, extra"],["eksik","missing, incomplete"],["taze","fresh"],["bayat","stale"],
+["lezzetli","delicious"],["tuzlu","salty"],["acı","spicy, bitter, pain"],["ekşi","sour"],["derin","deep"],["sert","hard, tough"],
+["yumuşak","soft"],["yuvarlak","round"],["sessiz","quiet, silent"],["gürültülü","noisy"],["kalabalık","crowded"],
+["rahat","comfortable, relaxed"],["rahatsız","uncomfortable, unwell"],["memnun","pleased"],
+["üzücü","upsetting"],["şaşırtıcı","surprising"],["anlamlı","meaningful"],["belirli","certain, specific"],["belirsiz","unclear"],
+["az önce","just now"],["demin","a moment ago"],["geçen hafta","last week"],["gelecek hafta","next week"],
+["geçen yıl","last year"],["önümüzdeki","upcoming, next"],["şu anda","right now"],["o zaman","then, in that case"],
+["bir daha","again, once more"],["günlük","daily"],["haftalık","weekly"],["aylık","monthly"],["yıllık","yearly"],
+["süre","duration"],["an","moment"],["ara","break, interval"],["sıra","turn, queue"],["başlangıç","beginning"],
+["ortasında","in the middle of"],["sonunda","in the end, finally"],["başında","at the beginning of"],
+["öncelikle","first of all"],["öte yandan","on the other hand"],["buna rağmen","despite this"],["bu yüzden","therefore"],
+["o yüzden","that's why"],["her şeye rağmen","in spite of everything"],["bir de","and also"],["üstelik","moreover"],
+["hatta","even, in fact"],["zaten","anyway, already"],["bakalım","let's see"],["herhâlde","probably"],["sanırım","I think"],
+["maalesef","unfortunately"],["ne yazık ki","sadly"],["iyi ki","it's a good thing that"],["keşke","I wish"],
+["acaba","I wonder"],["yoksa","or else, otherwise"],["ya da","or"],["veya","or"],["hem ... hem de","both ... and"],
+["ne ... ne de","neither ... nor"],["gerek ... gerek","both ... and"],["ister ... ister","whether ... or"],
+["kısacası","in short"],["sonuç olarak","as a result"],["bir yandan","on one hand"],["özetle","in summary"],
+["bana göre","in my view"],["senin için","for you"],["her hâlükârda","in any case"],["ne olursa olsun","whatever happens"]
+];
+
+/* ============ WORDS YOU GAVE ME ============ */
+const WORDS_YOURS = [
+["çerçeve","frame"],
+["bel","waist, lower back"],
+["ışık","light"],
+["delik","hole"],
+["kemer","belt, arch"],
+["takmak","to wear (accessories), to attach"],
+["giyinmek","to get dressed"],
+["kızmak","to get angry (at someone)"],
+["kızdırmak","to annoy, to wind up"],
+["sinirlenmek","to get irritated"],
+["rahatsız etmek","to bother, to disturb"],
+["canını sıkmak","to annoy, to upset someone"],
+["sinir bozucu","annoying"],
+["öfke","anger, rage"],
+["öfkeli","furious"],
+["deli","crazy, mad"],
+["çılgın","wild, crazy"],
+["yoğunluk","intensity, density, busyness"],
+["antrenman yoğunluğu","training intensity"],
+["şiddet","intensity, severity, violence"],
+["yüksek şiddetli","high-intensity"],
+["tempo","pace, tempo"],
+["zorluk","difficulty"],
+["dayanıklılık","endurance, durability"],
+["gürültü","noise"],
+["dinlemek istemek","to want to listen"],
+["otogar","bus station"],
+["yerine","in place of, instead of"],,,
+["o halde","so then, in that case"],
+["öyleyse","if so, then"],
+["affetmek","to forgive"],
+["bir kez daha","once more, one more time"],
+["dambıl","dumbbell"],
+["halter","barbell"],,
+["gürültüler","noises"],
+["uzatmak","to make longer, to drag out"],
+["sıkılan","bored (the one who is bored)"],
+["eskimiş","old, worn out"],
+["aşınmak","to wear down"],
+["aşınmış","worn down"],
+["yer","ground, floor, place"],
+["köşe","corner"]
+];
+const SENTENCES = {
+"Introductions": [
+["Merhaba, ben Ahmet. Sizinle tanıştığıma memnun oldum.","Hello, I'm Ahmet. Pleased to meet you.","A2"],
+["Kendimi kısaca tanıtayım.","Let me briefly introduce myself.","B1"],
+["Hollanda'da doğdum ama ailem aslen Türk.","I was born in the Netherlands but my family is originally Turkish.","B1"],
+["Şu anda Türkçemi geliştirmeye çalışıyorum.","At the moment I'm trying to improve my Turkish.","B1"],
+["Türkçeyi kendi kendime öğreniyorum.","I'm learning Turkish by myself.","B1"],
+["Anlayabiliyorum ama konuşurken zorlanıyorum.","I can understand, but I struggle when speaking.","B1"],
+["Yanlış konuşursam lütfen beni düzeltin.","If I speak incorrectly, please correct me.","B1"],
+["Ne iş yaptığınızı sorabilir miyim?","May I ask what you do for a living?","B1"],
+["Uzun zamandır burada mı yaşıyorsunuz?","Have you been living here for a long time?","B1"],
+["Sizi daha önce bir yerden tanıyor muyum acaba?","Do I perhaps know you from somewhere?","B1"],
+["Aslında tam olarak ne demek istediğimi anlatamadım.","Actually, I couldn't explain exactly what I meant.","B1"],
+["Tanıştığımıza sevindim, görüşmek üzere.","Glad we met, see you around.","A2"],
+["İsminizi tam olarak anlayamadım, tekrar eder misiniz?","I didn't catch your name exactly, could you repeat it?","B1"],
+["Buraya iş için mi geldiniz, yoksa tatil için mi?","Did you come here for work, or for a holiday?","B1"]
+],
+"Casual talk": [
+["Otogara varınca oturup dinlenebilirim.","When I get to the bus station, I can sit down and rest.","B1"],
+["Otogara gidince oturup dinlenebilirim.","When I get to the bus station, I can sit down and rest.","B1"],
+["Bu siyah araba mavi arabanın yerine.","This black car is in place of the blue car.","B1"],
+["Mavi arabayı bu siyah arabayla değiştirdim.","I swapped the blue car for this black one.","B1"],
+["Yardıma ihtiyacın var mı?","Do you need help?","A2"],
+["Bugün iki kilo ağır dambılla çalıştım.","Today I trained with dumbbells two kilos heavier.","B1"],
+["Bir kez daha yardım edebilir misin?","Could you help me once more?","A2"],
+["Gürültüler çok rahatsız edici.","The noises are very annoying.","B1"],
+["Bu parça çok aşınmış.","This piece is very worn out.","B1"],
+["Anahtar yerde.","The key is on the ground.","A2"],
+["Banka köşede.","The bank is on the corner.","A2"],
+["Neyse, boş ver.","Anyway, forget it.","A2"],
+["Sıkılanlar çıktı.","The bored ones left.","B1"],
+
+["Ne var ne yok?","What's up?","A2"],
+["Nasıl gidiyor, her şey yolunda mı?","How's it going, is everything okay?","A2"],
+["Uzun zamandır görüşemedik.","We haven't seen each other in a long time.","B1"],
+["Bu aralar biraz yoğunum, o yüzden pek çıkamıyorum.","I'm a bit busy these days, so I can't really go out.","B1"],
+["Hafta sonu ne yapmayı düşünüyorsun?","What are you thinking of doing this weekend?","A2"],
+["Canım hiçbir şey yapmak istemiyor.","I don't feel like doing anything.","B1"],
+["Bana da öyle geldi.","It seemed that way to me too.","B1"],
+["Sana katılıyorum, bence de öyle.","I agree with you, I think so too.","B1"],
+["Boş ver, önemli değil.","Never mind, it's not important.","A2"],
+["Şaka yapıyorum, ciddiye alma.","I'm joking, don't take it seriously.","B1"],
+["Duyduğuma göre taşınıyormuşsun.","From what I hear, you're moving.","B1"],
+["Haberim yoktu, ne zaman olmuş?","I had no idea, when did that happen?","B1"],
+["Bir ara buluşalım, uzun uzun konuşuruz.","Let's meet up sometime, we'll talk properly.","B1"],
+["Eline sağlık, gerçekten çok güzel olmuş.","Well done, it turned out really nice.","B1"],
+["Kusura bakma, geç kaldım.","Sorry, I'm late.","A2"],
+["Çok özür dilerim, trafiğe takıldım.","I'm very sorry, I got stuck in traffic.","B1"]
+],
+"Public transport": [
+["Bu otobüs merkeze gidiyor mu?","Does this bus go to the centre?","A2"],
+["Bir sonraki tren ne zaman kalkıyor?","When does the next train depart?","A2"],
+["Hangi duraktan inmem gerekiyor?","Which stop do I need to get off at?","B1"],
+["Aktarma yapmam gerekiyor mu?","Do I need to change (transfer)?","B1"],
+["Buradan metroya nasıl gidebilirim?","How can I get to the metro from here?","A2"],
+["Kart yüklemek istiyorum, nereden yapabilirim?","I want to top up my card, where can I do that?","B1"],
+["Bilet makinesi çalışmıyor galiba.","The ticket machine isn't working, I think.","B1"],
+["Tren yirmi dakika gecikmeli kalkacakmış.","Apparently the train will leave twenty minutes late.","B1"],
+["Bu koltuk boş mu, oturabilir miyim?","Is this seat free, may I sit here?","A2"],
+["Affedersiniz, inmek istiyorum, izin verir misiniz?","Excuse me, I want to get off, could you let me through?","B1"],
+["Yanlış otobüse binmişim.","It turns out I got on the wrong bus.","B1"],
+["Son otobüs kaçta kalkıyor?","What time does the last bus leave?","A2"],
+["Havalimanına gitmek için hangi hattı kullanmalıyım?","Which line should I use to get to the airport?","B1"],
+["Kalabalık olduğu için bir sonrakini bekleyeceğim.","Since it's crowded, I'll wait for the next one.","B1"],
+["Durağı kaçırdım, geri dönmem lazım.","I missed the stop, I need to go back.","B1"]
+],
+"Shopping & eating out": [
+["Bir şey sorabilir miyim?","Can I ask something?","A2"],
+["Bunun başka rengi var mı?","Do you have this in another colour?","A2"],
+["Deneyebilir miyim?","Can I try it on?","A2"],
+["Biraz daha büyük bedeni var mı acaba?","Do you happen to have a slightly bigger size?","B1"],
+["Kartla ödeyebilir miyim?","Can I pay by card?","A2"],
+["Hesabı alabilir miyiz, lütfen?","Could we have the bill, please?","A2"],
+["Sizin tavsiye ettiğiniz bir şey var mı?","Is there anything you would recommend?","B1"],
+["Et yemiyorum, vejetaryen bir seçeneğiniz var mı?","I don't eat meat, do you have a vegetarian option?","B1"],
+["Çok acı olmasın lütfen.","Please don't make it too spicy.","A2"],
+["Paket yaptırabilir miyim?","Could I get it to take away?","B1"],
+["Siparişimiz hâlâ gelmedi.","Our order still hasn't arrived.","B1"],
+["Sanırım hesapta bir yanlışlık var.","I think there's a mistake in the bill.","B1"],
+["Bunun fiyatı ne kadar?","How much does this cost?","A2"],
+["Biraz indirim yapabilir misiniz?","Could you give a bit of a discount?","B1"],
+["Sadece bakıyorum, teşekkürler.","I'm just looking, thank you.","A2"]
+],
+"At the gym": [
+["Bu gürültüde dinlemek istemiyorum.","I don't want to listen in this noise.","B1"],
+["Gürültü yüzünden müzik dinlemek istemiyorum.","Because of the noise, I don't want to listen to music.","B1"],
+["Bugün antrenman yoğunluğunu artırdım.","Today I increased the training intensity.","B1"],
+["Yüksek şiddetli antrenman bana daha çok yarıyor.","High-intensity training suits me better.","B1"],
+["Kemerimi takmayı unuttum.","I forgot to put my belt on.","B1"],
+["Bu tempoya daha alışamadım.","I haven't got used to this pace yet.","B1"],
+["Spor salonunda biri beni çok kızdırdı.","Someone at the gym really annoyed me.","B1"],
+["Bu aleti nasıl kullanacağımı bilmiyorum.","I don't know how to use this machine.","B1"],
+["Bu makineyi kullanıyor musunuz?","Are you using this machine?","A2"],
+["Kaç set daha yapacaksınız?","How many more sets will you do?","B1"],
+["Sıradaki ben miyim?","Am I next?","A2"],
+["Bugün bacak çalışıyorum.","Today I'm training legs.","B1"],
+["Isınmadan ağırlık kaldırmamalısın.","You shouldn't lift weights without warming up.","B1"],
+["Formumu kontrol eder misin?","Could you check my form?","B1"],
+["Haftada kaç gün antrenman yapıyorsun?","How many days a week do you train?","B1"],
+["Dün omuz çalıştığım için bugün kolum ağrıyor.","Because I trained shoulders yesterday, my arm hurts today.","B1"],
+["Bu ağırlık benim için biraz fazla geldi.","This weight felt a bit too much for me.","B1"],
+["Setler arasında bir dakika dinleniyorum.","I rest for a minute between sets.","B1"],
+["Üyelik ücreti aylık ne kadar?","How much is the membership per month?","B1"],
+["Antrenörle çalışmak istiyorum, randevu alabilir miyim?","I'd like to work with a trainer, can I make an appointment?","B1"],
+["Çalıştıkça daha güçlü hissediyorum.","The more I train, the stronger I feel.","B1"],
+["Sakatlanmamak için dikkatli olmam gerekiyor.","I need to be careful so I don't get injured.","B1"]
+],
+"University": [
+["Hangi bölümde okuyorsun?","Which department do you study in?","A2"],
+["Bu dönem kaç ders alıyorsun?","How many courses are you taking this semester?","B1"],
+["Dersin notlarını bana gönderebilir misin?","Could you send me the notes from the lesson?","B1"],
+["Yarınki sınava hazırlanamadım.","I couldn't prepare for tomorrow's exam.","B1"],
+["Ödevin teslim tarihi ne zaman?","When is the deadline for the assignment?","B1"],
+["Hoca bugün derse gelmeyecekmiş.","Apparently the lecturer won't come to class today.","B1"],
+["Kütüphanede birlikte çalışalım mı?","Shall we study together in the library?","A2"],
+["Bu konuyu hiç anlamadım, bana açıklar mısın?","I didn't understand this topic at all, could you explain it to me?","B1"],
+["Sunum yapmak beni çok geriyor.","Giving presentations makes me really nervous.","B1"],
+["Devamsızlıktan kalmak istemiyorum.","I don't want to fail because of absences.","B1"],
+["Bu dersten geçersem mezun olacağım.","If I pass this course, I'll graduate.","B1"],
+["Grup ödevi için bir araya gelmemiz lazım.","We need to get together for the group assignment.","B1"],
+["Erasmus'a başvurmayı düşünüyorum.","I'm thinking of applying for Erasmus.","B1"],
+["Final haftası yaklaştıkça stresim artıyor.","As finals week gets closer, my stress increases.","B1"]
+],
+"Office & work": [
+["Toplantı saat kaçta başlıyor?","What time does the meeting start?","A2"],
+["Bu konuyu toplantıda konuşsak daha iyi olur.","It would be better if we discussed this in the meeting.","B1"],
+["Raporu bugün bitirmem gerekiyor.","I need to finish the report today.","B1"],
+["Sana e-posta attım, bakabildin mi?","I sent you an email, were you able to look at it?","B1"],
+["Bir dakikanızı alabilir miyim?","Could I take a minute of your time?","B1"],
+["Bu işi yarına yetiştirebilir misin?","Can you get this done by tomorrow?","B1"],
+["Maalesef bugün yetiştiremeyeceğim.","Unfortunately I won't be able to finish it today.","B1"],
+["Yardıma ihtiyacım olursa haber veririm.","If I need help, I'll let you know.","B1"],
+["Yarın izinliyim, o yüzden ofiste olmayacağım.","I'm off tomorrow, so I won't be in the office.","B1"],
+["Bu konuda ne düşündüğünüzü merak ediyorum.","I'm curious what you think about this.","B1"],
+["Müşteriye dönüş yapmayı unutma.","Don't forget to get back to the client.","B1"],
+["Sistemde bir sorun var, giriş yapamıyorum.","There's a problem with the system, I can't log in.","B1"],
+["Evden çalışmak bana daha verimli geliyor.","Working from home feels more productive to me.","B1"],
+["Toplantıyı haftaya erteleyebilir miyiz?","Could we postpone the meeting to next week?","B1"],
+["Bunu halledip size haber vereceğim.","I'll take care of this and let you know.","B1"]
+],
+"Appointments & phone": [
+["Alo, rahatsız ediyorum, müsait misiniz?","Hello, sorry to disturb you, are you available?","B1"],
+["Şu an konuşamıyorum, birazdan ararım.","I can't talk right now, I'll call in a moment.","B1"],
+["Randevu almak istiyorum.","I'd like to make an appointment.","A2"],
+["En erken ne zaman müsaitsiniz?","When are you available at the earliest?","B1"],
+["Randevumu iptal etmem gerekiyor.","I need to cancel my appointment.","B1"],
+["Sesiniz çok kesiliyor, duyamıyorum.","Your voice keeps cutting out, I can't hear you.","B1"],
+["Yanlış numara aramışım, özür dilerim.","It seems I called the wrong number, I'm sorry.","B1"],
+["Mesaj bırakabilir miyim?","May I leave a message?","B1"],
+["Beni geri arayabilir misiniz?","Could you call me back?","A2"],
+["Adresi mesaj olarak atar mısın?","Could you send me the address as a message?","B1"],
+["Biraz gecikeceğim, on dakika sonra oradayım.","I'll be a bit late, I'll be there in ten minutes.","B1"]
+],
+"Health & doctor": [
+["Kendimi iyi hissetmiyorum.","I don't feel well.","A2"],
+["Üç gündür başım ağrıyor.","My head has been hurting for three days.","B1"],
+["Ateşim var ve boğazım ağrıyor.","I have a fever and my throat hurts.","A2"],
+["Bu ilacı günde kaç kez almalıyım?","How many times a day should I take this medicine?","B1"],
+["Daha önce böyle bir şey yaşamamıştım.","I had never experienced anything like this before.","B1"],
+["Alerjim var, bunu kullanamam.","I have an allergy, I can't use this.","B1"],
+["Dinlenirsem geçer diye düşünüyorum.","I think it will pass if I rest.","B1"],
+["Doktor bir hafta dinlenmemi söyledi.","The doctor told me to rest for a week.","B1"],
+["Acil servise gitmem gerekir mi?","Do I need to go to the emergency room?","B1"],
+["Reçeteyi eczaneye vermem yeterli mi?","Is it enough to give the prescription to the pharmacy?","B1"]
+],
+"Directions & travel": [
+["Affedersiniz, buraya nasıl gidebilirim?","Excuse me, how can I get here?","A2"],
+["Kayboldum galiba.","I think I'm lost.","A2"],
+["En yakın market nerede?","Where is the nearest supermarket?","A2"],
+["Buradan yürüyerek ne kadar sürer?","How long does it take on foot from here?","B1"],
+["İkinci sokaktan sağa dönün.","Turn right at the second street.","A2"],
+["Düz gidip köprüden geçeceksiniz.","You'll go straight and cross the bridge.","B1"],
+["Rezervasyonum var, adım listede olmalı.","I have a reservation, my name should be on the list.","B1"],
+["Odada sıcak su akmıyor.","There's no hot water running in the room.","B1"],
+["Bir gece daha kalabilir miyim?","Could I stay one more night?","B1"],
+["Valizim gelmedi, nereye başvurmam gerekiyor?","My suitcase didn't arrive, where do I need to apply?","B1"]
+],
+"Opinions & feelings": [
+["Bence bu iyi bir fikir değil.","In my opinion, this isn't a good idea.","B1"],
+["Haklısın ama ben farklı düşünüyorum.","You're right, but I think differently.","B1"],
+["Emin değilim, biraz düşünmem lazım.","I'm not sure, I need to think a bit.","B1"],
+["Bunu duyunca çok şaşırdım.","I was very surprised when I heard this.","B1"],
+["Açıkçası biraz hayal kırıklığına uğradım.","Honestly, I was a bit disappointed.","B1"],
+["Senin için endişeleniyorum.","I'm worried about you.","B1"],
+["Bu durum beni gerçekten rahatsız ediyor.","This situation really bothers me.","B1"],
+["Keşke daha önce söyleseydin.","I wish you had said so earlier.","B1"],
+["Sonunda başardığım için çok mutluyum.","I'm very happy that I finally succeeded.","B1"],
+["Ne yapacağımı bilmiyorum.","I don't know what I'm going to do.","B1"],
+["Bana kalırsa beklemek daha mantıklı.","If you ask me, waiting makes more sense.","B1"]
+]
+};const GRAMMAR = [
+{n:"Present continuous (-iyor)",l:"A2",f:"stem + -(I)yor + person",
+ t:"What is happening now, or current situations. Vowel harmony gives -iyor, -ıyor, -uyor, -üyor.",
+ e:[["Şu an kitap okuyorum.","I'm reading a book right now."],["Yağmur yağıyor.","It's raining."]]},
+{n:"Witnessed past (-dı)",l:"A2",f:"stem + -DI + person",
+ t:"The plain past for things you saw or did yourself. After voiceless consonants it becomes -tı / -ti / -tu / -tü.",
+ e:[["Dün sinemaya gittim.","Yesterday I went to the cinema."],["Çok çalıştım.","I worked a lot."]]},
+{n:"Future (-acak / -ecek)",l:"A2",f:"stem + -(y)AcAk + person",
+ t:"Plans and predictions. Note gideceğim, not gidecekim: the k softens to ğ between vowels.",
+ e:[["Yarın İstanbul'a gideceğim.","Tomorrow I'll go to Istanbul."],["Ne zaman geleceksin?","When will you come?"]]},
+{n:"Aorist (-ır / -er)",l:"A2",f:"stem + -(I)r / -Ar + person",
+ t:"Habits, general truths, offers and polite requests. This is the tense in 'Bir çay alır mısın?'",
+ e:[["Her sabah kahve içerim.","I drink coffee every morning."],["Yardım eder misin?","Would you help?"]]},
+{n:"Ability (-abil / -ebil)",l:"A2",f:"stem + -(y)Abil + person · negative -(y)AmA",
+ t:"Can, is able to, is allowed to. The negative drops the -bil: gelemem, not gelebilmem.",
+ e:[["Türkçe anlayabiliyorum.","I can understand Turkish."],["Bu akşam gelemem.","I can't come this evening."]]},
+{n:"Necessity (-malı / -meli)",l:"A2",f:"stem + -mAlI + person",
+ t:"Should, must, ought to. For external obligation, '-mAsI gerekiyor' is also common.",
+ e:[["Her gün çalışmalısın.","You should study every day."],["Gitmem gerekiyor.","I have to go."]]},
+{n:"Case endings (-i, -e, -de, -den)",l:"A2",f:"-(y)I object · -(y)A to · -DA in/at · -DAn from",
+ t:"Turkish marks the role of a noun with endings instead of prepositions. Getting these right is the single biggest step from A2 to B1.",
+ e:[["Kitabı okudum.","I read the book."],["Eve gidiyorum.","I'm going home."],["Okulda bekliyorum.","I'm waiting at school."]]},
+{n:"Evidential / reported past (-mış)",l:"B1",f:"stem + -mIş + person",
+ t:"For things you heard, inferred, or didn't witness, and for sudden realisation. This is why 'Türkçem güzel değilmiş' sounds like you're quoting someone else's judgement.",
+ e:[["Türkçe çok zormuş.","Apparently Turkish is very hard."],["O dün gelmiş.","Apparently he came yesterday."],["Yemek çok güzel olmuş!","The food turned out really good!"]]},
+{n:"Past continuous & past habit (-ıyordu / -ardı)",l:"B1",f:"stem + -(I)yordu · stem + -(A)rdI",
+ t:"-ıyordu is what was happening at a moment; -ardı is what you used to do repeatedly.",
+ e:[["Ben gelirken yağmur yağıyordu.","It was raining while I was coming."],["Çocukken çok kitap okurdum.","As a child I used to read a lot."]]},
+{n:"When (-dığında / -ınca)",l:"B1",f:"stem + -DIğIndA · stem + -(y)IncA",
+ t:"'When' with a verb. -ınca is shorter and very common in speech.",
+ e:[["Eve geldiğimde yağmur yağıyordu.","When I got home, it was raining."],["Seni görünce çok sevindim.","When I saw you, I was very glad."]]},
+{n:"While (-ken / -ırken)",l:"B1",f:"noun + -(y)ken · verb stem + -(I)rken",
+ t:"Background or simultaneous action. With nouns it gives 'when I was a ...'.",
+ e:[["Öğrenciyken İstanbul'da yaşıyordum.","When I was a student I lived in Istanbul."],["Yemek yerken telefona baktım.","I looked at my phone while eating."]]},
+{n:"By doing (-arak / -erek)",l:"B1",f:"stem + -(y)ArAk",
+ t:"Describes the manner of an action, or two things done at once.",
+ e:[["Müzik dinleyerek ders çalışıyorum.","I study while listening to music."],["Koşarak geldi.","He came running."]]},
+{n:"Before / after (-madan önce, -dıktan sonra)",l:"B1",f:"stem + -mAdAn önce · stem + -DIktAn sonra",
+ t:"Note that '-madan' looks negative but isn't here: uyumadan önce means 'before sleeping'.",
+ e:[["Uyumadan önce dişlerimi fırçalarım.","I brush my teeth before sleeping."],["Yemek yedikten sonra yürüyüşe çıktık.","After eating we went for a walk."]]},
+{n:"The more ... the more (-dıkça)",l:"B1",f:"stem + -DIkçA",
+ t:"One thing grows as another does. Also means 'as long as' or 'whenever'.",
+ e:[["Türkçe çalıştıkça kolaylaşıyor.","The more I study Turkish, the easier it gets."],["Konuştukça kendime güveniyorum.","The more I speak, the more confident I get."]]},
+{n:"Because (-dığı için / çünkü)",l:"B1",f:"stem + -DIğI için · çünkü + clause",
+ t:"-dığı için comes before the result; çünkü comes after it. Both are B1 staples.",
+ e:[["Yorgun olduğum için erken yattım.","Because I was tired, I went to bed early."],["Gelmedim çünkü hastaydım.","I didn't come because I was sick."]]},
+{n:"Relative clauses (-dığım / -an)",l:"B1",f:"stem + -DIğI + noun (object) · stem + -(y)An + noun (subject)",
+ t:"Turkish puts the whole clause before the noun, like a long adjective. -an is used when the noun does the action; -dığı when someone else does it.",
+ e:[["Dün aldığım kitap çok ilginç.","The book I bought yesterday is very interesting."],["Yanımda oturan adam öğretmen.","The man sitting next to me is a teacher."]]},
+{n:"Noun clauses (-dığını / -acağını)",l:"B1",f:"stem + -DIğInI / -(y)AcAğInI + verb of knowing/saying",
+ t:"How Turkish says 'that ...' after bilmek, söylemek, duymak, düşünmek. Very frequent and worth drilling.",
+ e:[["Geleceğini biliyorum.","I know that you'll come."],["Hasta olduğunu söyledi.","He said that he was sick."]]},
+{n:"Conditional (-sa / -se, -ırsa)",l:"B1",f:"stem + -(I)rsA (real) · stem + -sA (wish/unreal)",
+ t:"-ırsa is 'if it happens'; -saydı is 'if it had happened'. Eğer is optional and just adds emphasis.",
+ e:[["Yağmur yağarsa evde kalırım.","If it rains, I'll stay home."],["Keşke daha erken başlasaydım.","I wish I had started earlier."]]},
+{n:"Passive (-ıl / -ın)",l:"B1",f:"stem + -Il / -In + tense",
+ t:"Very common in signs, instructions and news. After a vowel use -n: okunur, beklenir.",
+ e:[["Burada sigara içilmez.","Smoking is not allowed here."],["Kapı sabah açılıyor.","The door is opened in the morning."]]},
+{n:"Causative (-dır / -t)",l:"B1",f:"stem + -DIr / -t / -It",
+ t:"Makes someone do something: yapmak → yaptırmak (to have done), yemek → yedirmek (to feed).",
+ e:[["Saçımı kestirdim.","I got my hair cut."],["Bana bunu yaptırma.","Don't make me do this."]]},
+{n:"About to (-mak üzere)",l:"B1",f:"stem + -mAk üzere olmak",
+ t:"Something is on the point of happening.",
+ e:[["Çıkmak üzereyim.","I'm about to leave."],["Film bitmek üzere.","The film is about to end."]]},
+{n:"Linking actions (-ip)",l:"B1",f:"stem + -(y)Ip",
+ t:"Joins two verbs sharing the same subject, instead of repeating the ending.",
+ e:[["Eve gelip yemek yedim.","I came home and ate."],["Duş alıp çıkacağım.","I'll shower and go out."]]}
+];/* ============ SUFFIX ENGINE ============ */
+/* Ordered longest-first within each group. Each entry: [surface forms, label] */
+const SUFFIXES = [
+  // personal endings (type 1) - must come last in a word, so matched first when peeling from the right
+  [["yım","yim","yum","yüm","ım","im","um","üm"],"I / my (1sg)"],
+  [["sın","sin","sun","sün"],"you (2sg)"],
+  [["yız","yiz","yuz","yüz","ız","iz","uz","üz"],"we (1pl)"],
+  [["sınız","siniz","sunuz","sünüz"],"you (2pl/formal)"],
+  [["lar","ler"],"plural / they"],
+  // past & conditional personal endings (type 2)
+  [["m"],"I (1sg)"],
+  [["n"],"you (2sg)"],
+  [["k"],"we (1pl)"],
+  [["nız","niz","nuz","nüz"],"you (2pl/formal)"],
+  // question particle
+  [["mı","mi","mu","mü"],"question"],
+  // tense / aspect
+  [["ıyor","iyor","uyor","üyor","yor"],"present continuous (-iyor)"],
+  [["ıyordu","iyordu","uyordu","üyordu","yordu"],"past continuous (-iyordu)"],
+  [["ardı","erdi","ırdı","irdi","urdu","ürdü","rdı","rdi","rdu","rdü"],"used to (-ardı)"],
+  [["acak","ecek","acağ","eceğ","acak","ecek"],"future (-acak)"],
+  [["mış","miş","muş","müş"],"reported past / evidential (-mış)"],
+  [["dı","di","du","dü","tı","ti","tu","tü"],"past (-dı)"],
+  [["ar","er","ır","ir","ur","ür"],"aorist (-ır)"],
+  [["malı","meli"],"necessity (-malı)"],
+  [["sa","se"],"conditional (-sa)"],
+  // voice / valency
+  [["abil","ebil"],"ability (-abil)"],
+  [["yama","yeme","ama","eme"],"inability (-ama)"],
+  [["dır","dir","dur","dür","tır","tir","tur","tür"],"causative / 'is' (-dır)"],
+  [["ıl","il","ul","ül"],"passive (-ıl)"],
+  [["ın","in","un","ün"],"your / of (poss. or genitive)"],
+  [["ış","iş","uş","üş"],"reciprocal (-ış)"],
+  // negation
+  [["ma","me"],"negative (-ma)"],
+  [["mıyor","miyor","muyor","müyor"],"negative + present continuous"],
+  [["madı","medi"],"negative + past"],
+  [["mam","mem"],"negative aorist + I"],
+  [["yamadı","yemedi","amadı","emedi"],"inability + past"],
+  [["yamıyor","yemiyor","amıyor","emiyor"],"inability + present cont."],
+  [["yamıyorum","yemiyorum","amıyorum","emiyorum"],"inability + pres. cont. + I"],
+  [["mıyorum","miyorum","muyorum","müyorum"],"negative + pres. cont. + I"],
+  [["maz","mez"],"negative aorist (-maz)"],
+  [["amaz","emez","yamaz","yemez"],"inability aorist (-amaz)"],
+  [["madan","meden"],"without / before (-madan)"],
+  // verbal nouns & participles
+  [["dığ","diğ","duğ","düğ","tığ","tiğ","tuğ","tüğ"],"nominaliser (-dık)"],
+  [["dık","dik","duk","dük","tık","tik","tuk","tük"],"nominaliser (-dık)"],
+  [["acağ","eceğ"],"future nominaliser (-acak)"],
+  [["mak","mek"],"infinitive (-mak)"],
+  [["ması","mesi"],"verbal noun (-ma + poss.)"],
+  [["an","en"],"subject participle (-an)"],
+  [["arak","erek"],"by doing (-arak)"],
+  [["ınca","ince","unca","ünce"],"when (-ınca)"],
+  [["ıp","ip","up","üp"],"and then (-ıp)"],
+  [["yken","ken"],"while (-ken)"],
+  [["dıkça","dikçe","dukça","dükçe","tıkça","tikçe"],"the more (-dıkça)"],
+  [["dığında","diğinde","duğunda","düğünde","tığında","tiğinde","tuğunda","tüğünde"],"when (-dığında)"],
+  [["dıktan","dikten","duktan","dükten","tıktan","tikten"],"after (-dıktan)"],
+  // possessive
+  [["ımız","imiz","umuz","ümüz"],"our / we"],
+  [["ınız","iniz","unuz","ünüz"],"your (pl)"],
+  [["ları","leri"],"their / plural+poss."],
+  [["sı","si","su","sü"],"his/her/its"],
+  [["ı","i","u","ü"],"his/her/its OR definite object"],
+  // case
+  [["da","de","ta","te"],"locative (in/at/on)"],
+  [["dan","den","tan","ten"],"ablative (from)"],
+  [["ya","ye","a","e"],"dative (to)"],
+  [["yı","yi","yu","yü"],"definite object"],
+  [["ın","in","un","ün"],"genitive (of)"],
+  [["nın","nin","nun","nün"],"genitive (of)"],
+  [["la","le","yla","yle"],"with (-la)"],
+  [["ca","ce","ça","çe"],"-ly / in the manner of"],
+  [["sız","siz","suz","süz"],"without (-sız)"],
+  [["lı","li","lu","lü"],"with / from (-lı)"],
+  [["lık","lik","luk","lük"],"-ness / -ery (-lık)"],
+  [["cı","ci","cu","cü","çı","çi","çu","çü"],"agent (-cı)"],
+  [["ki"],"the one at/of (-ki)"]
+];
+
+/* Fill-the-suffix drills */
+const SUFFIX_DRILLS = [
+  ["Eve geldiğ___ yağmur yağıyordu.","imde","When I got home, it was raining.",["imde","inde","imiz","im"],"-dığımda = when I ..."],
+  ["Ben öğrenci___ çok kitap okurdum.","yken","When I was a student, I used to read a lot.",["yken","ydim","yim","ymiş"],"noun + -(y)ken = while/when I was a ..."],
+  ["Müzik dinle___ ders çalışıyorum.","yerek","I study while listening to music.",["yerek","yince","yip","meden"],"-(y)ArAk = by doing / while doing"],
+  ["Uyu___ önce dişlerimi fırçalarım.","madan","I brush my teeth before sleeping.",["madan","dıktan","arak","ınca"],"-mAdAn önce = before doing"],
+  ["Yemek ye___ sonra yürüyüşe çıktık.","dikten","After eating we went for a walk.",["dikten","meden","erek","ince"],"-DIktAn sonra = after doing"],
+  ["Türkçe çalış___ kolaylaşıyor.","tıkça","The more I study Turkish, the easier it gets.",["tıkça","ınca","arak","ırken"],"-DIkçA = the more ..."],
+  ["Yorgun olduğ___ için erken yattım.","um","Because I was tired, I slept early.",["um","un","umuz","u"],"-DIğI için = because"],
+  ["Dün al___ kitap çok ilginç.","dığım","The book I bought yesterday is interesting.",["dığım","an","acak","mış"],"-DIğIm + noun = the X that I ..."],
+  ["Yanımda otur___ adam öğretmen.","an","The man sitting next to me is a teacher.",["an","duğum","acak","muş"],"-(y)An = subject participle"],
+  ["Gelecek___ biliyorum.","ini","I know that you'll come.",["ini","imi","ler","inde"],"-(y)AcAğInI = that (future)"],
+  ["Hasta olduğ___ söyledi.","unu","He said he was sick.",["unu","umu","umuzu","un"],"-DIğInI = that (past/present)"],
+  ["Yağmur yağ___ evde kalırım.","arsa","If it rains, I'll stay home.",["arsa","ınca","arak","ırken"],"-(I)rsA = if (real condition)"],
+  ["Keşke daha erken başla___.","saydım","I wish I had started earlier.",["saydım","dım","rdım","yordum"],"-sAydI = if only / I wish"],
+  ["Burada sigara iç___.","ilmez","Smoking is not allowed here.",["ilmez","mez","iliyor","ecek"],"passive -Il + negative aorist"],
+  ["Saçımı kes___.","tirdim","I got my hair cut.",["tirdim","tim","ildim","erdim"],"causative -DIr = have something done"],
+  ["Çık___ üzereyim.","mak","I'm about to leave.",["mak","arak","tıkça","ınca"],"-mAk üzere = about to"],
+  ["Eve gel___ yemek yedim.","ip","I came home and ate.",["ip","erek","ince","meden"],"-(y)Ip links two verbs"],
+  ["Seni gör___ çok sevindim.","ünce","When I saw you I was very glad.",["ünce","erek","dükçe","meden"],"-(y)IncA = when / as soon as"],
+  ["Bu kitabı oku___ var mı?","yan","Is there anyone who has read this book?",["yan","duğum","yacak","muş"],"-(y)An used as 'the one who'"],
+  ["Ders çalış___ müzik dinlerim.","ırken","While studying I listen to music.",["ırken","arak","ınca","madan"],"-(I)rken = while doing"],
+  ["Onu hiç tanı___.","mıyorum","I don't know him at all.",["mıyorum","yorum","madım","mam"],"negative -mA + present continuous"],
+  ["Bu işi yarına yetiştire___.","mem","I can't get this done by tomorrow.",["mem","bilirim","medim","meyecek"],"-(y)AmA = inability"],
+  ["Türkçe çok zor___.","muş","Apparently Turkish is very hard.",["muş","du","dur","ymuş"],"-mIş on an adjective = apparently"],
+  ["Her sabah kahve iç___.","erim","I drink coffee every morning.",["erim","iyorum","tim","eceğim"],"aorist for habits"],
+  ["Yarın İstanbul'a gid___.","eceğim","Tomorrow I'll go to Istanbul.",["eceğim","iyorum","erim","dim"],"-(y)AcAk = future"],
+  ["Kitab___ masaya koydum.","ı","I put the book on the table.",["ı","a","da","dan"],"definite object ending"],
+  ["Okul___ geliyorum.","dan","I'm coming from school.",["dan","da","a","ın"],"ablative = from"],
+  ["Ev___ gidiyorum.","e","I'm going home.",["e","de","den","in"],"dative = to"],
+  ["Masa___ bir kitap var.","da","There's a book on the table.",["da","dan","ya","nın"],"locative = in/at/on"],
+  ["Ali___ arabası yeni.","nin","Ali's car is new.",["nin","ye","de","den"],"genitive = of (possessor)"],
+  ["Arkadaşım___ sinemaya gittim.","la","I went to the cinema with my friend.",["la","dan","ın","a"],"-lA = with"],
+  ["Şeker___ kahve içerim.","siz","I drink coffee without sugar.",["siz","li","lik","ci"],"-sIz = without"],
+  ["Süt___ kahve sever misin?","lü","Do you like coffee with milk?",["lü","süz","lük","çü"],"-lI = with"],
+  ["Türkiye___ geldim.","den","I came from Turkey.",["den","de","ye","nin"],"ablative after a place name"],
+  ["Beni ara___ mısın?","r","Will you call me?",["r","dı","yor","acak"],"aorist in polite requests"],
+  ["Bu kelime ne demek bil___ musun?","iyor","Do you know what this word means?",["iyor","di","ecek","miş"],"-iyor before the question particle"],
+  ["Çocuk___ parkta oynuyorlar.","lar","The children are playing in the park.",["lar","ın","ı","a"],"plural -lAr"],
+  ["Ben___ adım Ali.","im","My name is Ali.",["im","in","imiz","i"],"genitive on the pronoun"],
+  ["Kapı___ açar mısın?","yı","Could you open the door?",["yı","ya","da","nın"],"definite object after a vowel takes -y-"],
+  ["Erken kalk___ gerekiyor.","mam","I need to get up early.",["mam","malıyım","tım","ıyorum"],"-mAm gerekiyor = I need to"],
+  ["Sana yardım ed___.","ebilirim","I can help you.",["ebilirim","erim","iyorum","eceğim"],"-(y)Abil = ability"],
+  ["Bu konuyu anla___.","yamadım","I couldn't understand this topic.",["yamadım","dım","mıyorum","rım"],"-(y)AmA + past = couldn't"],
+  ["Toplantı başla___ üzere.","mak","The meeting is about to start.",["mak","dı","yor","ır"],"-mAk üzere"],
+  ["Ev___ temizle___ lazım.","i / mem","I need to clean the house.",["i / mem","e / mek","de / me","den / mem"],"object ending + verbal noun with person"],
+  ["Hiç param kal___.","madı","I have no money left.",["madı","dı","mıyor","mamış"],"negative past"]
+];
+
+/* ============ DIALOGUES ============ */
+const DIALOGUES = [
+{t:"Kafede sipariş",e:"Ordering in a café",lines:[
+["Garson","Hoş geldiniz, ne alırsınız?","Welcome, what will you have?"],
+["Sen","Bir sade kahve alabilir miyim?","Could I have a plain coffee?"],
+["Garson","Tabii. Yanında bir şey ister misiniz?","Of course. Would you like anything with it?"],
+["Sen","Yanına da bir tane kurabiye alayım.","Let me take a cookie with it as well."],
+["Garson","Burada mı içeceksiniz, yoksa paket mi olsun?","Will you drink it here, or shall I make it to go?"],
+["Sen","Burada içeceğim, teşekkürler.","I'll drink it here, thanks."]]},
+{t:"Otobüste",e:"On the bus",lines:[
+["Sen","Affedersiniz, bu otobüs Kadıköy'e gidiyor mu?","Excuse me, does this bus go to Kadıköy?"],
+["Yolcu","Hayır, bu Üsküdar'a gidiyor. Aktarma yapmanız lazım.","No, this one goes to Üsküdar. You need to transfer."],
+["Sen","Nerede inmem gerekiyor?","Where do I need to get off?"],
+["Yolcu","Son duraktan sonra metroya binin, iki durak sonra inersiniz.","Get on the metro after the last stop, you get off two stops later."],
+["Sen","Anladım, çok teşekkür ederim.","I see, thank you very much."],
+["Yolcu","Rica ederim, kolay gelsin.","You're welcome, good luck."]]},
+{t:"Spor salonunda",e:"At the gym",lines:[
+["Sen","Pardon, bu aleti kullanıyor musunuz?","Sorry, are you using this machine?"],
+["Biri","Bir set daha var, sonra sizin.","One more set, then it's yours."],
+["Sen","Tamam, beklerim. Kaç kilo kaldırıyorsunuz?","Okay, I'll wait. How much are you lifting?"],
+["Biri","Seksen. Siz yeni mi başladınız?","Eighty. Did you just start?"],
+["Sen","Evet, iki aydır geliyorum ama hâlâ formumu düzeltmeye çalışıyorum.","Yes, I've been coming for two months but I'm still trying to fix my form."],
+["Biri","Ağırlığı azaltıp tekrar sayısını artırın, daha iyi olur.","Reduce the weight and increase the reps, it'll be better."]]},
+{t:"Ofiste",e:"In the office",lines:[
+["Meslektaş","Günaydın, raporu bitirebildin mi?","Good morning, were you able to finish the report?"],
+["Sen","Neredeyse bitti, öğleden sonra göndereceğim.","It's almost done, I'll send it in the afternoon."],
+["Meslektaş","Toplantı saat ikide, ondan önce lazım olacak.","The meeting is at two, we'll need it before then."],
+["Sen","O zaman hemen tamamlayıp sana atarım.","In that case I'll finish it right away and send it to you."],
+["Meslektaş","Yardıma ihtiyacın olursa söyle.","Tell me if you need help."],
+["Sen","Sağ ol, şimdilik hallediyorum.","Thanks, I'm managing for now."]]},
+{t:"Üniversitede",e:"At university",lines:[
+["Arkadaş","Dünkü derse geldin mi?","Did you come to yesterday's lesson?"],
+["Sen","Hayır, hastaydım. Notlarını alabilir miyim?","No, I was sick. Could I get your notes?"],
+["Arkadaş","Tabii, fotoğraf çekip atarım. Ama hoca yeni bir ödev verdi.","Sure, I'll take a photo and send it. But the lecturer gave a new assignment."],
+["Sen","Teslim tarihi ne zaman?","When is the deadline?"],
+["Arkadaş","Gelecek cuma. Beraber çalışmak ister misin?","Next Friday. Do you want to work on it together?"],
+["Sen","İyi olur, yarın kütüphanede buluşalım.","That would be good, let's meet in the library tomorrow."]]},
+{t:"Doktorda",e:"At the doctor's",lines:[
+["Doktor","Şikâyetiniz nedir?","What's bothering you?"],
+["Sen","Üç gündür boğazım ağrıyor ve ateşim var.","My throat has hurt for three days and I have a fever."],
+["Doktor","Başka bir belirti var mı?","Are there any other symptoms?"],
+["Sen","Biraz öksürük ve çok yorgunluk.","A bit of a cough and a lot of tiredness."],
+["Doktor","Size ilaç yazıyorum. Günde iki kez alın ve bol su için.","I'm prescribing you medicine. Take it twice a day and drink plenty of water."],
+["Sen","Ne kadar sürede geçer?","How long will it take to pass?"]]},
+{t:"Arkadaşla karşılaşma",e:"Running into a friend",lines:[
+["Arkadaş","Aaa, sen misin? Ne zamandır görüşmedik!","Oh, is that you? We haven't seen each other in ages!"],
+["Sen","Gerçekten öyle. Nasılsın, ne yapıyorsun bu aralar?","It really has been. How are you, what are you up to these days?"],
+["Arkadaş","İş değiştirdim, şimdi daha rahatım.","I changed jobs, I'm more relaxed now."],
+["Sen","Duymuştum ama emin değildim. Hayırlı olsun!","I had heard, but I wasn't sure. Congratulations!"],
+["Arkadaş","Sağ ol. Bir ara kahve içelim mi?","Thanks. Shall we grab a coffee sometime?"],
+["Sen","Olur, hafta sonu müsaitsen beni ara.","Sure, call me if you're free at the weekend."]]},
+{t:"Telefonda randevu",e:"Making an appointment by phone",lines:[
+["Sen","Alo, merhaba. Randevu almak istiyordum.","Hello. I wanted to make an appointment."],
+["Görevli","Tabii, hangi gün için?","Of course, for which day?"],
+["Sen","Mümkünse bu hafta içinde, öğleden sonra olsun.","If possible within this week, in the afternoon."],
+["Görevli","Perşembe saat üçte boş yerimiz var.","We have an opening on Thursday at three."],
+["Sen","Perşembe benim için uygun. Adıma yazabilir misiniz?","Thursday works for me. Could you put it under my name?"],
+["Görevli","Yazdım. Gelemezseniz lütfen önceden haber verin.","I've written it down. If you can't come, please let us know in advance."]]}
+];
+
+/* ============ WORD FAMILIES ============ */
+const FAMILIES = [
+["çalış-","work / study",[["çalışmak","to work, to study"],["çalışkan","hard-working"],["çalışma","a study, work"],["çalışan","employee"],["çalıştırmak","to run, to operate"]]],
+["yaz-","write",[["yazmak","to write"],["yazı","writing, text"],["yazar","author"],["yazıcı","printer"],["yazılım","software"]]],
+["gör-","see",[["görmek","to see"],["görüş","view, opinion"],["görüşmek","to meet, to talk"],["görünmek","to appear"],["görev","duty, task"]]],
+["bil-","know",[["bilmek","to know"],["bilgi","information"],["bilgisayar","computer"],["bilim","science"],["bilgili","knowledgeable"]]],
+["gel-","come",[["gelmek","to come"],["gelecek","future"],["gelir","income"],["gelişmek","to develop"],["geliş","arrival"]]],
+["öğren-","learn",[["öğrenmek","to learn"],["öğrenci","student"],["öğretmek","to teach"],["öğretmen","teacher"],["öğrenim","schooling"]]],
+["iş","work",[["iş","work, job"],["işçi","worker"],["işsiz","unemployed"],["işletme","business"],["işlem","transaction, process"]]],
+["yol","road",[["yol","road, way"],["yolcu","passenger"],["yolculuk","journey"],["yollamak","to send"],["yolsuzluk","corruption"]]],
+["göz","eye",[["göz","eye"],["gözlük","glasses"],["gözlemek","to observe"],["gözlem","observation"],["gözcü","lookout"]]],
+["söz","word",[["söz","word, promise"],["sözlük","dictionary"],["sözcük","word (lexical)"],["sözleşme","contract"],["sözlü","oral"]]],
+["baş","head",[["baş","head"],["başlamak","to start"],["başlangıç","beginning"],["başarmak","to succeed"],["başkan","president, chair"]]],
+["sev-","love",[["sevmek","to love"],["sevgi","affection"],["sevgili","darling, partner"],["sevinç","joy"],["sevimli","cute, likeable"]]],
+["düşün-","think",[["düşünmek","to think"],["düşünce","thought"],["düşünceli","thoughtful"],["düşünür","thinker"]]],
+["yap-","make",[["yapmak","to do, to make"],["yapı","structure, building"],["yapım","production"],["yapıcı","constructive"],["yaptırmak","to have made"]]],
+["sat-","sell",[["satmak","to sell"],["satış","sale"],["satıcı","seller"],["satın almak","to purchase"]]],
+["al-","take",[["almak","to take, to buy"],["alıcı","buyer, receiver"],["alışveriş","shopping"],["alışmak","to get used to"],["alım","purchase"]]],
+["ver-","give",[["vermek","to give"],["verim","efficiency, yield"],["verimli","productive"],["veri","data"],["verici","transmitter"]]],
+["oku-","read",[["okumak","to read, to study"],["okul","school"],["okuyucu","reader"],["okuma","reading"]]],
+["temiz","clean",[["temiz","clean"],["temizlik","cleaning, cleanliness"],["temizlemek","to clean"],["temizlikçi","cleaner"]]],
+["hız","speed",[["hız","speed"],["hızlı","fast"],["hızlanmak","to speed up"],["hızlandırmak","to accelerate"]]],
+["kolay","easy",[["kolay","easy"],["kolaylık","ease, convenience"],["kolaylaşmak","to get easier"],["kolayca","easily"]]],
+["güzel","beautiful",[["güzel","beautiful"],["güzellik","beauty"],["güzelleşmek","to become beautiful"],["güzelce","nicely"]]],
+["yardım","help",[["yardım","help"],["yardımcı","assistant, helpful"],["yardımsever","helpful, generous"],["yardım etmek","to help"]]],
+["son","end",[["son","end, last"],["sonuç","result"],["sonunda","finally"],["sonraki","the next one"],["sonsuz","endless"]]],
+["kal-","stay",[["kalmak","to stay, to remain"],["kalan","the remainder"],["kalıcı","permanent"],["kalış","stay"]]],
+["gez-","wander",[["gezmek","to wander, to tour"],["gezi","trip, excursion"],["gezgin","traveller"],["gezinti","stroll"]]],
+["konuş-","speak",[["konuşmak","to speak"],["konuşma","speech, talking"],["konuşkan","talkative"],["konuşmacı","speaker"]]],
+["su","water",[["su","water"],["sulu","watery, juicy"],["sulamak","to water"],["susuz","without water"],["susamak","to get thirsty"]]],
+["güven","trust",[["güven","trust"],["güvenmek","to trust"],["güvenli","safe"],["güvenlik","security"],["güvensiz","insecure"]]],
+["yemek","eat",[["yemek","to eat, food"],["yiyecek","food(stuff)"],["yemekhane","canteen"],["yemekli","with food"]]]
+];
+const FAM_NOTE = [
+["-cı / -ci / -çı / -çi","the person who does it: iş → işçi, yol → yolcu, sat → satıcı"],
+["-lık / -lik / -luk / -lük","turns it into an abstract or a container: güzel → güzellik, göz → gözlük"],
+["-lı / -li / -lu / -lü","with, having, from: su → sulu, İstanbul → İstanbullu"],
+["-sız / -siz / -suz / -süz","without: iş → işsiz, su → susuz"],
+["-ış / -iş / -uş / -üş","the act itself: gel → geliş, gör → görüş"],
+["-ca / -ce / -ça / -çe","in that manner or language: kolay → kolayca, Türk → Türkçe"],
+["-laş / -leş","to become: güzel → güzelleşmek, kolay → kolaylaşmak"],
+["-ma / -me","the action as a noun: oku → okuma, konuş → konuşma"]
+];
+
+/* ============ EASY TO CONFUSE ============ */
+const CONFUSE = [
+{a:"da / de (separate)",b:"-da / -de (attached)",
+ t:"Written apart it means 'also, too' and never changes. Written joined it is the locative, 'in / at / on', and harmonises. This is the single most common written mistake learners make.",
+ e:[["Ben de geliyorum.","I'm coming too."],["Ben evdeyim.","I'm at home."]]},
+{a:"-de",b:"-te",
+ t:"After a voiceless consonant (p, ç, t, k, f, h, s, ş) the d hardens to t. Same for -den/-ten and -dı/-tı.",
+ e:[["okulda","at school"],["kitapta","in the book"],["uçakta","on the plane"]]},
+{a:"-dı",b:"-mış",
+ t:"-dı is what you witnessed yourself. -mış is what you heard, inferred, or just realised. Using -dı for gossip sounds like you were there.",
+ e:[["Ali geldi.","Ali came (I saw it)."],["Ali gelmiş.","Ali came, apparently."]]},
+{a:"gibi",b:"kadar",
+ t:"gibi = similar to, in the manner of. kadar = as much as, to the extent of, or 'until'.",
+ e:[["Baban gibi konuşuyorsun.","You speak like your father."],["Senin kadar çalışmıyorum.","I don't work as much as you."]]},
+{a:"bilmek",b:"tanımak",
+ t:"bilmek is knowing a fact or a skill. tanımak is being acquainted with a person or recognising something.",
+ e:[["Cevabı biliyorum.","I know the answer."],["Onu tanıyorum.","I know him (personally)."]]},
+{a:"demek",b:"söylemek",
+ t:"demek quotes the words themselves. söylemek reports to someone. 'Bana ne dedi' vs 'bana ne söyledi' are both heard, but demek is used with direct quotes.",
+ e:[["'Gel' dedi.","He said 'come'."],["Bana doğruyu söyledi.","He told me the truth."]]},
+{a:"yapmak",b:"etmek",
+ t:"etmek pairs with borrowed nouns to make verbs (teşekkür etmek, kabul etmek). yapmak is the general 'to do, to make'. They are rarely interchangeable.",
+ e:[["Ödevimi yaptım.","I did my homework."],["Teşekkür ederim.","I thank you."]]},
+{a:"var / yok",b:"sahip olmak",
+ t:"Turkish expresses 'have' with the possessive plus var/yok, not with a verb. 'Benim arabam var', never 'ben araba sahibim' in everyday speech.",
+ e:[["Benim bir sorum var.","I have a question."],["Hiç param yok.","I have no money."]]},
+{a:"çok",b:"fazla",
+ t:"çok is a neutral 'very, a lot'. fazla carries 'too much, more than needed' and often a hint of complaint.",
+ e:[["Çok güzel.","Very nice."],["Fazla tuz koymuşsun.","You've put too much salt."]]},
+{a:"için",b:"diye",
+ t:"için gives a purpose or a reason with a noun or -mak. diye reports a thought, a name, or an intention in speech.",
+ e:[["Senin için aldım.","I bought it for you."],["Geç kalmasın diye erken çıktım.","I left early so he wouldn't be late."]]},
+{a:"-e kadar",b:"-e doğru",
+ t:"-e kadar is 'up to, until'. -e doğru is 'towards, around (a time)'.",
+ e:[["Akşama kadar çalıştım.","I worked until the evening."],["Akşama doğru geldi.","He came towards evening."]]},
+{a:"hiç",b:"asla",
+ t:"hiç means 'at all, ever' and is very common with negatives. asla is a stronger 'never', usually about the future and more emphatic.",
+ e:[["Hiç gitmedim.","I've never been."],["Asla kabul etmem.","I will never accept."]]},
+{a:"mı (question)",b:"-mı (part of a word)",
+ t:"The question particle is written separately and harmonises: geldin mi, güzel mi, var mı. It never joins the word it questions, though it does take the personal ending: öğrenci misin?",
+ e:[["Geliyor musun?","Are you coming?"],["Bu senin mi?","Is this yours?"]]},
+{a:"ki",b:"-ki",
+ t:"Separate ki links two clauses, like 'that' or 'so that'. Attached -ki means 'the one at/of' and does not harmonise.",
+ e:[["Biliyorum ki geleceksin.","I know that you'll come."],["Masadaki kitap benim.","The book on the table is mine."]]},
+{a:"-acak",b:"-ıyor for the future",
+ t:"Turkish often uses the present continuous for near, arranged future, exactly like English 'I'm going tomorrow'. -acak is for plans, promises and predictions.",
+ e:[["Yarın geliyorum.","I'm coming tomorrow."],["Bir gün döneceğim.","One day I will return."]]},
+{a:"giymek",b:"takmak",
+ t:"giymek is for clothes you put on your body: shirts, trousers, shoes. takmak is for things you attach: a belt, a watch, glasses, earrings. A belt is takılır, not giyilir.",
+ e:[["Ceketimi giydim.","I put on my jacket."],["Kemerimi taktım.","I put on my belt."]]},
+{a:"kızmak",b:"kızdırmak",
+ t:"kızmak is to become angry yourself, and it takes the dative: birine kızmak, to be angry at someone. kızdırmak is the causative, to make someone else angry.",
+ e:[["Bana kızma.","Don't be angry with me."],["Beni kızdırma.","Don't annoy me."]]},
+{a:"sinirlenmek",b:"rahatsız etmek",
+ t:"sinirlenmek is the feeling rising in you. rahatsız etmek is what someone or something does to you, closer to 'bother' or 'disturb' than to real anger.",
+ e:[["Trafikte çok sinirleniyorum.","I get really irritated in traffic."],["Gürültü beni rahatsız ediyor.","The noise is bothering me."]]},
+{a:"kendi",b:"kendim",
+ t:"kendi before a noun means 'own'. With a personal ending it means 'myself, yourself' as a reflexive or emphasis.",
+ e:[["Kendi odam var.","I have my own room."],["Bunu kendim yaptım.","I did this myself."]]}
+];
+
+/* ============ VERBS AND THE CASE THEY TAKE ============ */
+/* [verb, case key, gloss, example, english] */
+const VCASE = [
+["kızmak","dat","to get angry at","Bana kızma.","Don't be angry with me."],
+["başlamak","dat","to start","Derse başladık.","We started the lesson."],
+["binmek","dat","to get on","Otobüse bindim.","I got on the bus."],
+["bakmak","dat","to look at","Bana bak.","Look at me."],
+["inanmak","dat","to believe","Sana inanıyorum.","I believe you."],
+["güvenmek","dat","to trust","Ona güvenmiyorum.","I don't trust him."],
+["sormak","dat","to ask (someone)","Öğretmene sordum.","I asked the teacher."],
+["söylemek","dat","to tell (someone)","Bana söyledi.","He told me."],
+["yardım etmek","dat","to help","Arkadaşıma yardım ettim.","I helped my friend."],
+["gitmek","dat","to go to","Okula gidiyorum.","I'm going to school."],
+["gelmek","dat","to come to","Eve geldim.","I came home."],
+["girmek","dat","to enter","Odaya girdi.","He entered the room."],
+["karar vermek","dat","to decide on","Buna karar verdik.","We decided on this."],
+["alışmak","dat","to get used to","Buraya alıştım.","I've got used to here."],
+["katılmak","dat","to join / to agree with","Sana katılıyorum.","I agree with you."],
+["dikkat etmek","dat","to pay attention to","Yola dikkat et.","Watch the road."],
+["ihtiyaç duymak","dat","to need","Yardıma ihtiyacım var.","I need help."],
+["benzemek","dat","to resemble","Babana benziyorsun.","You look like your father."],
+["kızmak","dat","to be cross with","Neden bana kızdın?","Why did you get angry with me?"],
+["korkmak","abl","to be afraid of","Köpeklerden korkuyorum.","I'm afraid of dogs."],
+["hoşlanmak","abl","to like / enjoy","Bu müzikten hoşlanıyorum.","I enjoy this music."],
+["nefret etmek","abl","to hate","Yalandan nefret ederim.","I hate lying."],
+["bıkmak","abl","to be fed up with","Bu işten bıktım.","I'm fed up with this job."],
+["şikâyet etmek","abl","to complain about","Gürültüden şikâyet etti.","He complained about the noise."],
+["vazgeçmek","abl","to give up on","Fikrimden vazgeçtim.","I gave up on my idea."],
+["inmek","abl","to get off","Otobüsten indim.","I got off the bus."],
+["çıkmak","abl","to go out of","Evden çıktım.","I left the house."],
+["anlamak","abl","to know about / be good at","Bilgisayardan anlıyor.","He knows about computers."],
+["utanmak","abl","to be ashamed of","Bundan utanıyorum.","I'm ashamed of this."],
+["kaçmak","abl","to run away from","Sorumluluktan kaçma.","Don't run from responsibility."],
+["etkilenmek","abl","to be affected by","Havadan etkilendim.","I was affected by the weather."],
+["sıkılmak","abl","to get bored of","Bu şehirden sıkıldım.","I got bored of this city."],
+["sevmek","acc","to love","Seni seviyorum.","I love you."],
+["tanımak","acc","to know (a person)","Onu tanıyorum.","I know him."],
+["beklemek","acc","to wait for","Seni bekliyorum.","I'm waiting for you."],
+["aramak","acc","to call / look for","Beni aradın mı?","Did you call me?"],
+["anlamak","acc","to understand","Seni anlamıyorum.","I don't understand you."],
+["dinlemek","acc","to listen to","Müziği dinliyorum.","I'm listening to the music."],
+["izlemek","acc","to watch","Filmi izledim.","I watched the film."],
+["merak etmek","acc","to be curious about","Seni merak ettim.","I was worried about you."],
+["özlemek","acc","to miss","Ailemi özledim.","I miss my family."],
+["kullanmak","acc","to use","Bu uygulamayı kullanıyorum.","I use this app."],
+["görmek","acc","to see","Onu dün gördüm.","I saw him yesterday."],
+["tercih etmek","acc","to prefer","Çayı tercih ederim.","I prefer tea."],
+["konuşmak","ile","to talk with","Onunla konuştum.","I talked with him."],
+["evlenmek","ile","to marry","Onunla evlendi.","He married her."],
+["ilgilenmek","ile","to be interested in / deal with","Sporla ilgileniyorum.","I'm interested in sport."],
+["uğraşmak","ile","to deal with / struggle with","Bu sorunla uğraşıyorum.","I'm dealing with this problem."],
+["tanışmak","ile","to meet (for the first time)","Onunla dün tanıştım.","I met him yesterday."],
+["buluşmak","ile","to meet up with","Arkadaşımla buluştum.","I met up with my friend."],
+["oturmak","loc","to live / sit at","İstanbul'da oturuyorum.","I live in Istanbul."],
+["çalışmak","loc","to work at","Bankada çalışıyorum.","I work at a bank."],
+["kalmak","loc","to stay at","Otelde kaldım.","I stayed at a hotel."],
+["karar kılmak","loc","to settle on","Bunda karar kıldık.","We settled on this."]
+];
+const CASE_NAMES={dat:"-e / -a  (dative)",abl:"-den / -dan  (ablative)",acc:"-i / -ı / -u / -ü  (accusative)",
+  ile:"ile / -le / -la  (with)",loc:"-de / -da  (locative)"};
+const CASE_HINT={dat:"direction or target: towards it",abl:"source or separation: away from it",
+  acc:"a definite thing acted on",ile:"accompaniment or instrument",loc:"a fixed location"};
+
+/* ============ SET PHRASES ============ */
+const PHRASES = [
+["Kolay gelsin.","May it come easy.","Said to anyone who is working. Shopkeepers, cleaners, a colleague at their desk. There is no English equivalent, and Turks notice when a foreigner uses it."],
+["Eline sağlık.","Health to your hand.","To someone who cooked or made something. Reply: afiyet olsun."],
+["Afiyet olsun.","Bon appétit.","Said before, during or after eating, and by the cook in reply to eline sağlık."],
+["Geçmiş olsun.","May it pass.","To someone ill, injured, or who has just been through something bad."],
+["Hayırlı olsun.","May it be auspicious.","For a new job, car, house, or anything newly begun."],
+["Güle güle kullan.","Use it smiling.","To someone with something newly bought."],
+["Allah korusun.","God protect us.","Said after mentioning something bad that might happen. Used by religious and secular people alike."],
+["İnşallah.","Hopefully / God willing.","Extremely common and mostly secular in daily use, meaning 'let's hope so'."],
+["Maşallah.","Wonderful, touch wood.","Said when praising a child, a success, or good health, to avoid the evil eye."],
+["Sağ ol.","Thanks.","More casual than teşekkür ederim. Sağ olun for formal or plural."],
+["Rica ederim.","You're welcome.","The standard reply to thanks."],
+["Bir şey değil.","It's nothing.","A more casual 'no problem'."],
+["Buyurun.","Here you go / go ahead.","Handing something over, inviting someone in, or answering the phone."],
+["Estağfurullah.","Not at all, don't mention it.","Deflecting praise or an apology, politely."],
+["Hoş geldiniz.","Welcome.","Reply: hoş bulduk."],
+["Hoş bulduk.","Glad to be here.","The required reply to hoş geldiniz."],
+["Görüşmek üzere.","See you.","Casual goodbye when you expect to meet again."],
+["Kendine iyi bak.","Take care of yourself.","Warm goodbye to a friend."],
+["Başın sağ olsun.","My condolences.","Said to someone who has lost a family member."],
+["Yolun açık olsun.","May your road be open.","Wishing someone well on a journey or a new path."],
+["Ellerine sağlık.","Health to your hands.","Plural version of eline sağlık, more formal or for a bigger effort."],
+["Çok yaşa.","Live long.","Said when someone sneezes. Reply: sen de gör."],
+["Darısı başına.","May your turn come next.","At someone else's wedding, graduation or good news."],
+["Helal olsun.","Well done, respect.","Admiration for something done well or bravely."],
+["Boş ver.","Forget it.","Casual 'never mind, don't worry about it'."],
+["Neyse.","Anyway.","Used to change subject or drop a topic."],
+["Aynen.","Exactly.","Very common agreement in casual speech, especially among younger people."],
+["Valla.","Honestly, I swear.","Casual emphasis, roughly 'seriously'."],
+["Ne haber?","What's new?","Casual greeting. Reply: iyilik, from you?"],
+["Bakarız.","We'll see.","Non-committal answer, often a soft no."]
+];
+
+/* ============ PRONUNCIATION ============ */
+const PRON = [
+["ı","Not in English. Say 'uh' with your tongue pulled back, no lip rounding. The difference between ılık (lukewarm) and ilik (bone marrow) is real.",["ışık","kızım","yıldız"]],
+["ü","Say 'ee' then round your lips without moving your tongue. As in French 'tu'.",["gün","yüz","üzgün"]],
+["ö","Say 'eh' then round your lips. As in German 'schön'.",["göz","ören","dört"]],
+["ğ","Almost never pronounced as a sound. It stretches the vowel before it. 'Dağ' sounds roughly like 'daa'.",["dağ","ağaç","öğrenci"]],
+["c","Always like English 'j' in jam, never like 'k' or 's'.",["cam","cuma","ocak"]],
+["ç","Like English 'ch' in chair.",["çay","çocuk","üç"]],
+["ş","Like English 'sh'.",["şeker","işte","beş"]],
+["r","Tapped, close to the Spanish single r. At the end of a word it is often half-whispered.",["bir","var","geliyor"]],
+["e","Before l, m, n, r it shifts closer to the 'e' in 'bed' than 'bay'.",["ben","gelmek","her"]],
+["Stress","Usually on the final syllable: öğretMEN, arkaDAŞ. But place names stress the first (İSTanbul), and some suffixes never take stress, like the question particle and -me negative: GELmiyorum.",["öğretmen","arkadaş","gelmiyorum"]]
+];
+
+/* ============ STATE ============ */
+const KEY='tr-trainer-v3';
+let S = { items:{}, custom:[], streak:0, last:null, days:{}, goal:{w:20,s:10}, errors:[] };
+function load(){ try{ const r=localStorage.getItem(KEY); if(r) S=Object.assign(S,JSON.parse(r)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+load();
+
+const today=()=>new Date().toISOString().slice(0,10);
+const DAY=86400000;
+function touchDay(kind){
+  const t=today();
+  if(S.last!==t){
+    const y=new Date(Date.now()-DAY).toISOString().slice(0,10);
+    S.streak = (S.last===y) ? (S.streak||0)+1 : 1;
+    S.last=t;
+  }
+  if(!S.days[t]) S.days[t]={w:0,s:0};
+  if(kind) S.days[t][kind]=(S.days[t][kind]||0)+1;
+  save(); paintStreak();
+}
+function paintStreak(){ document.getElementById('hStreak').textContent=S.streak||0; }
+paintStreak();
+function todayCount(){ return S.days[today()]||{w:0,s:0}; }
+
+/* ============ SRS ============ */
+/* item: {st:'known'|'srs', n:reps, iv:interval days, due:ms, lapse:n} */
+function rec(id){ return S.items[id]; }
+function isKnown(id){ const r=rec(id); return r&&r.st==='known'; }
+function isDue(id){ const r=rec(id); return r&&r.st==='srs'&&r.due<=Date.now(); }
+function inSrs(id){ const r=rec(id); return r&&r.st==='srs'; }
+const STEPS=[1,3,7,16,35,75,150];
+function grade(id,g,kind){            // g: 'know' | 'got' | 'miss'
+  let r=S.items[id]||{st:'srs',n:0,iv:0,due:0,lapse:0};
+  if(g==='know'){ r={st:'known',n:(r.n||0)+1,iv:999,due:Date.now()+999*DAY,lapse:r.lapse||0}; }
+  else if(g==='got'){ r.st='srs'; r.n=(r.n||0)+1; r.iv=STEPS[Math.min(r.n,STEPS.length-1)]; r.due=Date.now()+r.iv*DAY; }
+  else { r.st='srs'; r.n=0; r.iv=1; r.due=Date.now()+DAY; r.lapse=(r.lapse||0)+1; }
+  S.items[id]=r; touchDay(kind);
+}
+function unmark(id){ delete S.items[id]; save(); }
+function logError(txt,why){
+  S.errors.unshift({t:txt,w:why,d:today()});
+  S.errors=S.errors.slice(0,120); save();
+}
+
+/* ============ DATA ASSEMBLY ============ */
+let WORDS=[];
+function syncWords(){
+  WORDS = WORDS_BASE.concat(WORDS_EXTRA).concat(WORDS_YOURS)
+    .concat((S.mywords||[]).map(w=>[w.tr,w.en]));
+  WORDS.forEach(w=>{ const t=w[0];
+    if(t.indexOf(' ')>-1) return;
+    ROOTS.add(t);
+    if(/(mak|mek)$/.test(t)) ROOTS.add(t.slice(0,-3)); });
+}
+const wid=w=>'w:'+w, sid=t=>'s:'+t;
+function allSents(){
+  const out=[];
+  Object.keys(SENTENCES).forEach(cat=>SENTENCES[cat].forEach(s=>out.push({tr:s[0],en:s[1],lvl:s[2],cat})));
+  (S.custom||[]).forEach(c=>out.push({tr:c.tr,en:c.en,lvl:'mine',cat:'My sentences'}));
+  return out;
+}
+function activeSents(includeDue){
+  return allSents().filter(s=>{
+    const id=sid(s.tr);
+    if(isKnown(id)) return false;
+    if(inSrs(id) && !includeDue && !isDue(id)) return false;
+    return true;
+  });
+}
+function activeWords(includeDue){
+  return WORDS.filter(w=>{
+    const id=wid(w[0]);
+    if(isKnown(id)) return false;
+    if(inSrs(id) && !includeDue && !isDue(id)) return false;
+    return true;
+  });
+}
+function dueCount(){
+  let w=0,s=0;
+  WORDS.forEach(x=>{ if(isDue(wid(x[0]))) w++; });
+  allSents().forEach(x=>{ if(isDue(sid(x.tr))) s++; });
+  return {w,s};
+}
+
+/* ============ SPEECH OUT ============ */
+let loopToken=0, rate=0.9;
+function speak(text,r,onEnd){
+  if(!('speechSynthesis' in window)) return;
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='tr-TR'; u.rate=r||rate; if(onEnd)u.onend=onEnd;
+  speechSynthesis.speak(u);
+}
+function stopAll(){ loopToken++; if('speechSynthesis' in window) speechSynthesis.cancel();
+  document.querySelectorAll('[data-loopbtn]').forEach(b=>b.textContent='🔁 Loop'); stopRec(); }
+function loopText(text,btn,total,r){
+  stopAll(); const my=loopToken; let n=0;
+  const step=()=>{ if(my!==loopToken) return;
+    if(n>=total){ btn.textContent='🔁 Loop'; return; }
+    n++; btn.textContent=n+'/'+total;
+    speak(text,r,()=>setTimeout(step,820)); };
+  step();
+}
+
+/* ============ SPEECH IN ============ */
+let recog=null, recActive=false;
+function recSupported(){ return 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window; }
+function startRec(onResult,onEnd){
+  if(!recSupported()){ onResult(null,'unsupported'); return; }
+  const R = window.SpeechRecognition||window.webkitSpeechRecognition;
+  recog=new R(); recog.lang='tr-TR'; recog.interimResults=false; recog.maxAlternatives=3;
+  recActive=true;
+  recog.onresult=e=>{ const alts=[]; for(let i=0;i<e.results[0].length;i++) alts.push(e.results[0][i].transcript); onResult(alts,null); };
+  recog.onerror=e=>{ onResult(null,e.error); };
+  recog.onend=()=>{ recActive=false; if(onEnd)onEnd(); };
+  try{ recog.start(); }catch(e){ recActive=false; onResult(null,'start-failed'); }
+}
+function stopRec(){ if(recog&&recActive){ try{recog.stop();}catch(e){} } recActive=false; }
+function norm(s){ return (s||'').toLowerCase()
+  .replace(/[.,!?;:'"()]/g,'').replace(/\s+/g,' ').trim(); }
+const FOLD={'ı':'i','İ':'i','ğ':'g','ü':'u','ş':'s','ö':'o','ç':'c','â':'a','î':'i','û':'u'};
+function fold(s){ return norm(s).replace(/[ıİğüşöçâîû]/g,c=>FOLD[c]||c); }
+function similarity(a,b){
+  a=norm(a); b=norm(b);
+  if(!a||!b) return 0;
+  a=fold(a); b=fold(b);
+  const aw=a.split(' '), bw=b.split(' ');
+  let hit=0; const pool=bw.slice();
+  aw.forEach(w=>{ const i=pool.findIndex(x=>x===w||lev(x,w)<=1); if(i>-1){hit++;pool.splice(i,1);} });
+  return Math.round(hit/Math.max(aw.length,bw.length)*100);
+}
+function lev(a,b){
+  const m=a.length,n=b.length; if(!m)return n; if(!n)return m;
+  let prev=Array.from({length:n+1},(_,i)=>i);
+  for(let i=1;i<=m;i++){ const cur=[i];
+    for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    prev=cur; }
+  return prev[n];
+}
+
+/* ============ MORPHOLOGY ============ */
+const ROOTS=new Set();
+syncWords();
+['git','gid','gel','yap','et','ed','ol','bil','gör','bak','al','ver','de','di','ye','yi','iç','var','yok',
+ 'konuş','anla','çalış','öğren','iste','sev','otur','kalk','bekle','başla','bitir','aç','kapat','sor','söyle',
+ 'bul','dön','kal','gir','çık','oku','yaz','dinle','duy','izle','uyu','koş','yürü','bin','in','taşı','gönder',
+ 'unut','hatırla','öde','kazan','yaşa','büyü','hazırla','temizle','piş','yıka','giy','tut','koy','bırak','değiştir',
+ 'seç','dene','yardım','anlat','tanı','düşün','merak','fark','dikkat','karar','planla','ertele','tamamla','başar'
+].forEach(r=>ROOTS.add(r));
+function labelFor(piece){
+  for(const [forms,label] of SUFFIXES) if(forms.indexOf(piece)>-1) return label;
+  return null;
+}
+/* flat, longest-first list of [form,label] */
+const SUFLIST=[];
+SUFFIXES.forEach(([forms,label])=>forms.forEach(f=>SUFLIST.push([f,label])));
+SUFLIST.sort((a,b)=>b[0].length-a[0].length);
+const MUT={'b':'p','c':'ç','d':'t','ğ':'k'};
+/* small costs so an unlikely reading loses a tie to a likely one */
+const PENALTY={'question':6,'dative (to)':2,'aorist (-ır)':1,'reciprocal (-ış)':3,'-ly / in the manner of':3};
+function cost(parts){ let c=parts.length*100; parts.forEach(p=>c+=(PENALTY[p[1]]||0)); return c; }
+function rootInfo(r){
+  if(!r||r.length<2) return null;
+  if(ROOTS.has(r)) return {root:r,buffer:null};
+  const m=MUT[r[r.length-1]];
+  if(m && ROOTS.has(r.slice(0,-1)+m)) return {root:r,buffer:null,soft:r.slice(0,-1)+m};
+  if(/[yns]$/.test(r)){
+    const b=r.slice(0,-1);
+    if(ROOTS.has(b)) return {root:b,buffer:r[r.length-1]};
+    const m2=MUT[b[b.length-1]];
+    if(m2&&ROOTS.has(b.slice(0,-1)+m2)) return {root:b,buffer:r[r.length-1],soft:b.slice(0,-1)+m2};
+  }
+  return null;
+}
+/* minimal-morpheme decomposition, memoised */
+function decompose(word){
+  const memo=new Map();
+  function solve(rest){
+    if(memo.has(rest)) return memo.get(rest);
+    memo.set(rest,null);                       // guard
+    let best=null;
+    const ri=rootInfo(rest);
+    if(ri) best={parts:[],root:ri.root,buffer:ri.buffer,soft:ri.soft};
+    for(const [f,label] of SUFLIST){
+      if(rest.length<=f.length+1 || !rest.endsWith(f)) continue;
+      const sub=solve(rest.slice(0,-f.length));
+      if(!sub) continue;
+      const cand={parts:sub.parts.concat([[f,label]]),root:sub.root,buffer:sub.buffer,soft:sub.soft};
+      if(!best || cost(cand.parts)<cost(best.parts) ||
+         (cost(cand.parts)===cost(best.parts) && cand.root.length>best.root.length)) best=cand;
+    }
+    memo.set(rest,best);
+    return best;
+  }
+  return solve(word);
+}
+function analyse(word){
+  const w=word.toLowerCase().replace(/[.,!?;:'"«»]/g,'');
+  if(!w) return null;
+  let best=decompose(w);
+  let guess=false;
+  if(!best){
+    let rest=w, parts=[], guard=0;
+    while(guard++<5){
+      let hit=null;
+      for(const [f,label] of SUFLIST){ if(rest.length>f.length+2 && rest.endsWith(f)){ hit=[f,label]; break; } }
+      if(!hit) break;
+      parts.unshift(hit); rest=rest.slice(0,-hit[0].length);
+    }
+    if(!parts.length) return null;
+    best={parts,root:rest,buffer:null}; guess=true;
+  }
+  const key=best.soft||best.root;
+  const m=WORDS.find(x=>x[0]===key||x[0]===key+'mak'||x[0]===key+'mek');
+  return {root:best.root,parts:best.parts,buffer:best.buffer,soft:best.soft,
+          gloss:m?m[1]:null,guess};
+}
+function morphHTML(word){
+  const a=analyse(word);
+  if(!a||!a.parts.length) return '<p class="hint">No suffixes recognised in this word.</p>';
+  const rootLabel=a.gloss?a.gloss:(a.soft?'root of '+a.soft:'root');
+  const pieces=[`<span class="piece root">${a.root}<small>${rootLabel}</small></span>`]
+    .concat(a.parts.map(p=>`<span class="piece">${p[0]}<small>${p[1]}</small></span>`));
+  return `<div class="morph">${pieces.join('<span style="align-self:center">+</span>')}</div>`
+    + (a.guess?'<p class="hint">Root not in the dictionary, so this split is a best guess.</p>':'');
+}
+function linkWords(sentence){
+  return sentence.split(' ').map(w=>`<span class="wordlink" data-morph="${encodeURIComponent(w)}">${w}</span>`).join(' ');
+}
+function bindMorph(root){
+  root.addEventListener('click',e=>{
+    const w=e.target.dataset.morph; if(!w) return;
+    showMorph(decodeURIComponent(w));
+  });
+}
+function showMorph(word){
+  const box=document.getElementById('morphBox');
+  if(!box) return;
+  box.classList.remove('hidden');
+  box.innerHTML=`<h2>${word}</h2>${morphHTML(word)}
+    <div class="row"><button class="btn" id="mSay">🔊 Hear it</button><button class="btn ghost" id="mClose">Close</button></div>`;
+  box.querySelector('#mSay').onclick=()=>speak(word,0.8);
+  box.querySelector('#mClose').onclick=()=>box.classList.add('hidden');
+}
+
+/* ============ TABS ============ */
+const TABS=['today','practice','sentences','words','dialogues','grammar','mine','progress'];
+const RENDER={};
+document.querySelectorAll('nav button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    stopAll();
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    TABS.forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));
+    if(RENDER[b.dataset.tab]) RENDER[b.dataset.tab]();
+  });
+});
+function goTab(name){
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.tab===name));
+  TABS.forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==name));
+  if(RENDER[name]) RENDER[name]();
+}
+
+/* ============ MORPHOPHONOLOGY ENGINE ============ */
+const VOW='aeıioöuü', BACK='aıou', ROUND='oöuü', VOICELESS='pçtkfhsş';
+function lastVowel(s){ for(let i=s.length-1;i>=0;i--) if(VOW.indexOf(s[i])>-1) return s[i]; return 'a'; }
+function countVowels(s){ let n=0; for(const c of s) if(VOW.indexOf(c)>-1) n++; return n; }
+function A(s){ return BACK.indexOf(lastVowel(s))>-1?'a':'e'; }            // 2-way harmony
+function I(s){ const v=lastVowel(s), b=BACK.indexOf(v)>-1, r=ROUND.indexOf(v)>-1;
+  return b?(r?'u':'ı'):(r?'ü':'i'); }                                      // 4-way harmony
+function endsVowel(s){ return VOW.indexOf(s[s.length-1])>-1; }
+function D(s){ return VOICELESS.indexOf(s[s.length-1])>-1?'t':'d'; }
+function C(s){ return VOICELESS.indexOf(s[s.length-1])>-1?'ç':'c'; }
+
+/* verbs whose stem softens before a vowel-initial suffix */
+const SOFT_STEM={'git':'gid','et':'ed','tat':'tad','güt':'güd'};
+function stemOf(inf){ return inf.replace(/(mak|mek)$/,''); }
+function softBeforeVowel(stem){
+  const parts=stem.split(' ');
+  const last=parts[parts.length-1];
+  if(SOFT_STEM[last]){ parts[parts.length-1]=SOFT_STEM[last]; return parts.join(' '); }
+  return stem;
+}
+/* monosyllabic verbs that take -Ir in the aorist instead of -Ar */
+const AOR_IR=new Set(['al','bil','bul','dur','gel','gör','kal','ol','öl','san','var','ver','vur','er','kıl']);
+
+/* personal endings */
+function pers1(base,p){                       // -iyor, -ecek, aorist, -miş, -meli
+  const i=I(base), a=A(base), y=endsVowel(base)?'y':'';
+  return ['', y+i+'m', 's'+i+'n', '', y+i+'z', 's'+i+'n'+I(base)+'z', 'l'+a+'r'][p];
+}
+function pers2(base,p){                       // -di, -sa
+  const i=I(base), a=A(base);
+  return ['', 'm', 'n', '', 'k', 'n'+i+'z', 'l'+a+'r'][p];
+}
+/* future stem softening: gelecek + im -> geleceğim */
+function softK(base,ending){
+  if(ending && VOW.indexOf(ending[0])>-1 && /k$/.test(base)) return base.slice(0,-1)+'ğ';
+  return base;
+}
+
+/* tense builder. person: 1..6 (ben,sen,o,biz,siz,onlar), neg: bool */
+function conjugate(inf,tense,person,neg){
+  let stem=stemOf(inf).trim();
+  if(!stem) return '';
+  const vowelInitial=s=>VOW.indexOf(s[0])>-1;
+
+  if(tense==='pres'){                                   // -Iyor
+    let base;
+    if(neg){
+      const b = stem + 'm';                              // gel+me -> gelm, anla+ma -> anlam
+      base = b + I(b) + 'yor';
+    } else if(stem==='ye'){ base='yiyor'; }
+    else if(stem==='de'){ base='diyor'; }
+    else {
+      const s2 = softBeforeVowel(endsVowel(stem)? stem.slice(0,-1) : stem);
+      base = s2 + I(s2) + 'yor';
+    }
+    return base + pers1(base,person);
+  }
+
+  if(tense==='past'){                                   // -DI
+    let base;
+    if(neg){ const b=stem+'m'+A(stem); base = b + 'd' + I(b); }
+    else { base = stem + D(stem) + I(stem); }
+    return base + pers2(base,person);
+  }
+
+  if(tense==='fut'){                                    // -(y)AcAk
+    let st = neg ? stem : softBeforeVowel(stem);
+    let base;
+    if(neg){
+      const b = stem + 'm' + A(stem);                    // gelme
+      base = b + 'y' + A(b) + 'c' + A(b) + 'k';          // gelmeyecek
+    } else {
+      base = st + (endsVowel(st)?'y':'') + A(st) + 'c' + A(st) + 'k';
+    }
+    const end = pers1(base,person);
+    return softK(base,end) + end;
+  }
+
+  if(tense==='aor'){
+    if(neg){                                            // gelmem, gelmezsin, gelmez...
+      const b = stem + 'm' + A(stem);
+      const z = stem + 'm' + A(stem) + 'z';
+      if(person===1) return stem+'m'+A(stem)+'m';
+      if(person===4) return b+'y'+I(b)+'z';
+      return z + pers1(z,person);
+    }
+    const st = softBeforeVowel(stem);
+    let base;
+    if(endsVowel(stem)) base = stem + 'r';
+    else if(countVowels(stem)===1 && !AOR_IR.has(stem)) base = st + A(st) + 'r';
+    else base = st + I(st) + 'r';
+    return base + pers1(base,person);
+  }
+
+  if(tense==='mis'){                                    // -mIş
+    const b = neg ? stem+'m'+A(stem) : stem;
+    const base = b + 'm' + I(b) + 'ş';
+    return base + pers1(base,person);
+  }
+
+  if(tense==='meli'){                                   // -mAlI
+    const b = neg ? stem+'m'+A(stem) : stem;
+    const base = b + 'm' + A(b) + 'l' + (A(b)==='a'?'ı':'i');   // -malı / -meli only
+    return base + pers1(base,person);
+  }
+
+  if(tense==='abil'){                                   // ability
+    if(neg){                                            // gelemem / gelemezsin
+      const st=stem;
+      const b = st + (endsVowel(st)?'y':'') + A(st) + 'm' + A(st);
+      if(person===1) return b.slice(0,-1)+A(st)+'m';
+      const z = b + 'z';
+      if(person===4) return b + 'y' + I(b) + 'z';
+      return z + pers1(z,person);
+    }
+    const st=softBeforeVowel(stem);
+    const b = st + (endsVowel(st)?'y':'') + A(st) + 'bil';
+    const base = b + I(b) + 'r';
+    return base + pers1(base,person);
+  }
+  return '';
+}
+const TENSES=[['pres','present continuous','-İyor'],['past','witnessed past','-DI'],
+  ['fut','future','-AcAk'],['aor','aorist / habitual','-İr'],['mis','reported past','-mİş'],
+  ['meli','necessity','-mAlI'],['abil','ability','-Abil']];
+const PERSONS=['','ben','sen','o','biz','siz','onlar'];
+
+/* ---- noun suffixes, for the harmony trainer ---- */
+function nounSuffix(noun,kind){
+  const n=noun.trim(), v=endsVowel(n);
+  switch(kind){
+    case 'loc': return n + D(n) + A(n);                       // -DA
+    case 'abl': return n + D(n) + A(n) + 'n';                 // -DAn
+    case 'dat': return n + (v?'y':'') + A(n);                 // -(y)A
+    case 'acc': return n + (v?'y':'') + I(n);                 // -(y)I
+    case 'gen': return n + (v?'n':'') + I(n) + 'n';           // -(n)In
+    case 'plu': return n + 'l' + A(n) + 'r';                  // -lAr
+    case 'with': return n + 'l' + A(n);                       // -lA
+    case 'having': return n + 'l' + I(n);                     // -lI
+    case 'without': return n + 's' + I(n) + 'z';              // -sIz
+    case 'poss1': return n + (v?'m':I(n)+'m');                // my
+    case 'agent': return n + (v?'c':C(n)) + I(n);             // -CI
+    case 'ness': return n + 'l' + I(n) + 'k';                 // -lIk
+  }
+  return n;
+}
+const NOUN_SUF=[['loc','in / at (-DA)'],['abl','from (-DAn)'],['dat','to (-A)'],['acc','definite object (-I)'],
+  ['gen','of (-In)'],['plu','plural (-lAr)'],['with','with (-lA)'],['having','having (-lI)'],
+  ['without','without (-sIz)'],['poss1','my (-Im)'],['agent','the one who (-CI)'],['ness','-ness (-lIk)']];
+/* all four harmony variants of a suffix, for multiple choice */
+function harmonyOptions(noun,kind){
+  const right=nounSuffix(noun,kind);
+  const set=new Set([right]);
+  const fakes=[];
+  const n=noun.trim(), v=endsVowel(n);
+  const pairs={loc:['da','de','ta','te'],abl:['dan','den','tan','ten'],dat:['a','e','ya','ye'],
+    acc:['ı','i','u','ü'],gen:['ın','in','un','ün'],plu:['lar','ler'],with:['la','le'],
+    having:['lı','li','lu','lü'],without:['sız','siz','suz','süz'],poss1:['ım','im','um','üm'],
+    agent:['cı','ci','çı','çi'],ness:['lık','lik','luk','lük']};
+  (pairs[kind]||[]).forEach(s=>{
+    let cand=n+s;
+    if(kind==='acc'&&v) cand=n+'y'+s;
+    if(kind==='gen'&&v) cand=n+'n'+s;
+    if(kind==='poss1'&&v) cand=n+'m';
+    if(!set.has(cand)){ set.add(cand); fakes.push(cand); }
+  });
+  const out=[right].concat(fakes.sort(()=>Math.random()-0.5).slice(0,3));
+  return {right,opts:out.sort(()=>Math.random()-0.5)};
+}
+
+/* ============ TODAY ============ */
+RENDER.today=function(){
+  const sec=document.getElementById('today');
+  const d=dueCount(), tc=todayCount(), lk=leeches();
+  const gw=S.goal.w, gs=S.goal.s;
+  const pw=Math.min(100,Math.round(tc.w/gw*100)), ps=Math.min(100,Math.round(tc.s/gs*100));
+  const knownW=WORDS.filter(w=>isKnown(wid(w[0]))).length;
+  const knownS=allSents().filter(s=>isKnown(sid(s.tr))).length;
+  sec.innerHTML=`
+  <div class="card">
+    <h2>Today's goal</h2>
+    <div class="stat">Words ${tc.w} / ${gw}</div><div class="bar"><i style="width:${pw}%"></i></div>
+    <div class="stat">Sentences ${tc.s} / ${gs}</div><div class="bar blue"><i style="width:${ps}%"></i></div>
+    <div class="row" style="margin-top:10px">
+      <label>word goal <input type="number" id="gw" value="${gw}" min="5" max="200" style="width:70px"></label>
+      <label>sentence goal <input type="number" id="gs" value="${gs}" min="3" max="100" style="width:70px"></label>
+    </div>
+    <p class="hint">${S.streak>0?`You're on a ${S.streak}-day streak. Practise anything today to keep it.`:'Practise anything today to start a streak.'}</p>
+  </div>
+  <div class="card">
+    <h2>Study timer</h2>
+    <p class="bigTR" id="tClock" style="margin:6px 0">${fmt(T.left)}</p>
+    <div class="row center">
+      ${[5,10,15,25,45].map(m=>`<button class="btn" data-min="${m}">${m} min</button>`).join('')}
+    </div>
+    <div class="row center" style="margin-top:8px">
+      <button class="btn primary" id="tPause" ${T.total?'':'disabled'}>${T.running?'Pause':'Resume'}</button>
+      <button class="btn ghost" id="tReset" ${T.total?'':'disabled'}>Reset</button>
+    </div>
+    <p class="hint">${minsToday()} minutes studied today. The clock keeps running while you move between tabs, and it tells you when the time is up.</p>
+  </div>
+  <div class="card">
+    <h2>Due for review</h2>
+    <div class="stat">${d.w} words and ${d.s} sentences are due. Spaced repetition brings each item back right before you'd forget it: 1 day, then 3, 7, 16, 35, 75, 150.</div>
+    <div class="row">
+      <button class="btn primary big" id="tRevW" ${d.w?'':'disabled'}>Review ${d.w} words</button>
+      <button class="btn primary big" id="tRevS" ${d.s?'':'disabled'}>Review ${d.s} sentences</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Jump into a drill</h2>
+    <div class="grid">
+      <div class="tile" data-go="guess">Guess meaning<small>read &amp; recall</small></div>
+      <div class="tile" data-go="listen">Listening only<small>no text</small></div>
+      <div class="tile" data-go="speak">Say it out loud<small>mic check</small></div>
+      <div class="tile" data-go="build">Build the sentence<small>word order</small></div>
+      <div class="tile" data-go="suffix">Fill the suffix<small>grammar drill</small></div>
+      <div class="tile" data-go="recall">Produce Turkish<small>type it</small></div>
+      <div class="tile" data-go="sprint">60-second sprint<small>beat the clock</small></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Mixed session</h2>
+    <p class="en">One button, and the app interleaves modes and items for you. Switching types as you go retains better than drilling one thing at a time.</p>
+    <div class="row">${[10,15,25].map(m=>`<button class="btn primary" data-mix="${m}">${m} min</button>`).join('')}</div>
+  </div>
+  ${lk.length?`<div class="card" style="border-color:var(--warn)">
+    <h2>Sticking points (${lk.length})</h2>
+    <div class="stat">These keep slipping away from you. They get extra help when they come up.</div>
+    <div class="scroll">${lk.slice(0,8).map(x=>`<div class="listline"><span>${x.tr} — <span style="color:var(--muted)">${x.en}</span></span><span class="badge learning">missed ${rec(x.id).lapse}×</span></div>`).join('')}</div>
+  </div>`:''}
+  <div class="card">
+    <h2>Coming up</h2>
+    <div class="stat">Reviews due over the next 14 days</div>
+    <div class="row" style="gap:3px;align-items:flex-end;height:60px">
+      ${(()=>{const f=forecast(14),mx=Math.max(1,...f);return f.map((n,i)=>`<span title="${i===0?'today':'in '+i+' days'}: ${n}" style="flex:1;background:${i===0?'var(--accent)':'var(--accent2)'};height:${Math.max(3,Math.round(n/mx*56))}px;border-radius:3px 3px 0 0"></span>`).join('')})()}
+    </div>
+    <p class="hint">Tallest bar is the heaviest day. Nothing piles up if you keep clearing what's due.</p>
+  </div>
+  <div class="card">
+    <h2>Dialogues</h2>
+    <div class="stat">${DIALOGUES.length} full conversations with a role-play mode, so you practise the replies and not just the lines.</div>
+    <div class="row"><button class="btn primary" id="tDlg">Open dialogues</button></div>
+  </div>
+  <div class="card">
+    <h2>Where you are</h2>
+    <div class="stat">Words known ${knownW} / ${WORDS.length}</div><div class="bar"><i style="width:${Math.round(knownW/WORDS.length*100)}%"></i></div>
+    <div class="stat">Sentences known ${knownS} / ${allSents().length}</div><div class="bar blue"><i style="width:${Math.round(knownS/allSents().length*100)}%"></i></div>
+  </div>`;
+  sec.querySelector('#gw').onchange=e=>{S.goal.w=Math.max(5,parseInt(e.target.value,10)||20);save();RENDER.today();};
+  sec.querySelector('#gs').onchange=e=>{S.goal.s=Math.max(3,parseInt(e.target.value,10)||10);save();RENDER.today();};
+  sec.querySelector('#tRevW').onclick=()=>{pMode='recall';pDueOnly=true;goTab('practice');};
+  sec.querySelector('#tRevS').onclick=()=>{pMode='guess';pDueOnly=true;goTab('practice');};
+  sec.querySelector('#tDlg').onclick=()=>goTab('dialogues');
+  sec.querySelectorAll('[data-min]').forEach(x=>x.onclick=()=>startTimer(+x.dataset.min));
+  sec.querySelectorAll('[data-mix]').forEach(x=>x.onclick=()=>{goTab('practice');startMix(+x.dataset.mix);});
+  sec.querySelector('#tPause').onclick=pauseTimer;
+  sec.querySelector('#tReset').onclick=resetTimer;
+  sec.onclick=e=>{ const g=e.target.closest('[data-go]'); if(g){ pMode=g.dataset.go; pDueOnly=false; goTab('practice'); } };
+};
+
+/* ============ PRACTICE ============ */
+let pMode='guess', pDueOnly=false, pCur=null, pState={}, pQueue=[];
+const MODES=[['guess','Guess meaning'],['listen','Listening only'],['speak','Say it out loud'],
+             ['build','Build the sentence'],['suffix','Fill the suffix'],['recall','Produce Turkish'],['sprint','60-second sprint'],['conj','Conjugate it'],['case','Which case?'],
+             ['dictation','Dictation'],['harmony','Vowel harmony'],['shadow','Shadowing']];
+RENDER.practice=function(){
+  const sec=document.getElementById('practice');
+  sec.innerHTML=`
+    <div class="card">
+      <div class="grid">${MODES.map(m=>`<div class="tile ${m[0]===pMode?'on':''}" data-m="${m[0]}">${m[1]}</div>`).join('')}</div>
+      <div class="row" style="margin-top:10px">
+        <label><input type="checkbox" id="pDue" ${pDueOnly?'checked':''}> only items due for review</label>
+        <label>speed <select id="pRate">
+          <option value="0.7" ${rate==0.7?'selected':''}>slow</option>
+          <option value="0.9" ${rate==0.9?'selected':''}>normal</option>
+          <option value="1.05" ${rate==1.05?'selected':''}>fast</option>
+        </select></label>
+        <label>answer timer <select id="pAns">
+          <option value="0" ${ansSecs==0?'selected':''}>off</option>
+          <option value="10" ${ansSecs==10?'selected':''}>10s</option>
+          <option value="20" ${ansSecs==20?'selected':''}>20s</option>
+          <option value="30" ${ansSecs==30?'selected':''}>30s</option>
+        </select></label>
+        <button class="btn" id="pStop">■ Stop audio</button>
+      </div>
+    </div>
+    <div id="pBody"></div>
+    <div class="card hidden" id="morphBox"></div>`;
+  sec.querySelector('.grid').onclick=e=>{const t=e.target.closest('[data-m]');if(t){pMode=t.dataset.m;pCur=null;RENDER.practice();}};
+  sec.querySelector('#pDue').onchange=e=>{pDueOnly=e.target.checked;pCur=null;RENDER.practice();};
+  sec.querySelector('#pRate').onchange=e=>{rate=parseFloat(e.target.value);};
+  sec.querySelector('#pAns').onchange=e=>{ansSecs=+e.target.value;save();nextItem();};
+  sec.querySelector('#pStop').onclick=stopAll;
+  bindMorph(sec);
+  nextItem();
+};
+function pickSent(){
+  const pool=pDueOnly ? allSents().filter(s=>isDue(sid(s.tr))) : activeSents(true);
+  if(!pool.length) return null;
+  let p; let guard=0;
+  do{ p=pool[Math.floor(Math.random()*pool.length)]; }while(++guard<6&&pCur&&pool.length>1&&p.tr===pCur.tr);
+  return p;
+}
+function pickWord(){
+  const pool=pDueOnly ? WORDS.filter(w=>isDue(wid(w[0]))) : activeWords(true);
+  if(!pool.length) return null;
+  let p; let guard=0;
+  do{ p=pool[Math.floor(Math.random()*pool.length)]; }while(++guard<6&&pCur&&pool.length>1&&p[0]===pCur[0]);
+  return p;
+}
+function emptyMsg(what){
+  return `<div class="card"><h2>Nothing queued</h2><p class="en">${what}</p>
+    <div class="row"><button class="btn" onclick="pDueOnly=false;RENDER.practice()">Turn off the due-only filter</button></div></div>`;
+}
+function nextItem(){
+  pState={};
+  clearInterval(spTimer);
+  if(pMode!=='sprint') spState=null;
+  const body=document.getElementById('pBody'); if(!body) return;
+  if(pMode==='sprint'){ spState=null; drawSprint(); return; }
+  if(pMode==='conj'){ pCur=null; drawConj(); return; }
+  if(pMode==='case'){ pCur=null; drawCase(); return; }
+  if(pMode==='harmony'){ pCur=null; drawHarmony(); return; }
+  if(pMode==='shadow'){ pCur=null; drawShadow(); return; }
+  if(pMode==='suffix'){ pCur=SUFFIX_DRILLS[Math.floor(Math.random()*SUFFIX_DRILLS.length)]; armAnswerTimer(); drawSuffix(); return; }
+  if(pMode==='recall'){ pCur=pickWord(); armAnswerTimer(); pCur?drawRecall():body.innerHTML=emptyMsg('No words are due right now.'); return; }
+  pCur=pickSent();
+  if(!pCur){ body.innerHTML=emptyMsg('No sentences are due right now.'); return; }
+  armAnswerTimer();
+  if(pMode==='dictation'){ drawDictation(); return; }
+  if(pMode==='guess') drawGuess();
+  else if(pMode==='listen') drawListen();
+  else if(pMode==='speak') drawSpeak();
+  else if(pMode==='build') drawBuild();
+}
+function srsButtons(id,kind,extra){
+  return `<div class="row center" style="margin-top:12px">
+    <button class="btn ok" data-g="know">I already know this</button>
+    <button class="btn warn" data-g="got">Didn't know, but now I do</button>
+    <button class="btn ghost" data-g="skip">Skip →</button>
+  </div>${extra||''}`;
+}
+function bindSrs(scope,id,kind,onMissText){
+  scope.querySelectorAll('[data-g]').forEach(b=>{
+    b.onclick=()=>{
+      const g=b.dataset.g;
+      if(g!=='skip') grade(id,g,kind);
+      if(g==='got'&&onMissText) logError(onMissText,pMode);
+      if(mixOn) nextMix(); else nextItem();
+    };
+  });
+  if(isLeech(id)){
+    const t=document.createElement('div');
+    t.innerHTML=leechHelp({tr:(pCur&&pCur.tr)||(pCur&&pCur[0])||'',en:(pCur&&pCur.en)||(pCur&&pCur[1])||'',id});
+    scope.insertBefore(t.firstChild,scope.firstChild);
+  }
+}
+function statusLine(id){
+  const r=rec(id); if(!r) return '';
+  if(r.st==='known') return '<span class="badge">known</span>';
+  const days=Math.max(0,Math.round((r.due-Date.now())/DAY));
+  return `<span class="badge ${isDue(id)?'due':'learning'}">${isDue(id)?'due now':'next in '+days+'d'}</span>`;
+}
+
+/* ---- guess ---- */
+function drawGuess(){
+  const b=document.getElementById('pBody'), id=sid(pCur.tr);
+  b.innerHTML=`<div class="card">
+    <div class="cat">${pCur.cat} · ${pCur.lvl} ${statusLine(id)} ${clockChip()}</div>
+    <p class="bigTR">${linkWords(pCur.tr)}</p>
+    <div class="row center"><button class="btn" id="a1">▶ Play</button><button class="btn" id="a2" data-loopbtn>🔁 Loop</button></div>
+    <p class="bigEN" id="rev">${pState.open?pCur.en:'Guess the meaning, then reveal'}</p>
+    ${pState.open?srsButtons(id,'s'):'<div class="row center"><button class="btn primary big" id="rb">Reveal</button></div>'}
+    <p class="hint">Tap any Turkish word to see its suffixes broken down.</p>
+  </div>`;
+  b.querySelector('#a1').onclick=()=>{stopAll();speak(pCur.tr);};
+  b.querySelector('#a2').onclick=e=>loopText(pCur.tr,e.target,10);
+  const rb=b.querySelector('#rb'); if(rb) rb.onclick=()=>{pState.open=true;drawGuess();};
+  bindSrs(b,id,'s',pCur.tr+' — '+pCur.en);
+}
+/* ---- listen ---- */
+function drawListen(){
+  const b=document.getElementById('pBody'), id=sid(pCur.tr);
+  b.innerHTML=`<div class="card">
+    <div class="cat">listening only ${statusLine(id)} ${clockChip()}</div>
+    <p class="bigTR">${pState.open?linkWords(pCur.tr):'🎧'}</p>
+    <div class="row center">
+      <button class="btn primary big" id="a1">▶ Play</button>
+      <button class="btn" id="a2" data-loopbtn>🔁 Loop</button>
+      <button class="btn" id="a3">🐢 Slow</button>
+    </div>
+    <p class="bigEN">${pState.open?pCur.en:'Listen first. What did you hear?'}</p>
+    ${pState.open?srsButtons(id,'s'):'<div class="row center"><button class="btn primary big" id="rb">Show the text</button></div>'}
+    <p class="hint">No text until you reveal. This is the closest drill to a real conversation.</p>
+  </div>`;
+  b.querySelector('#a1').onclick=()=>{stopAll();speak(pCur.tr);};
+  b.querySelector('#a2').onclick=e=>loopText(pCur.tr,e.target,10);
+  b.querySelector('#a3').onclick=()=>{stopAll();speak(pCur.tr,0.6);};
+  const rb=b.querySelector('#rb'); if(rb) rb.onclick=()=>{pState.open=true;drawListen();};
+  bindSrs(b,id,'s',pCur.tr+' — '+pCur.en);
+  if(!pState.played){ pState.played=true; setTimeout(()=>speak(pCur.tr),250); }
+}
+/* ---- speak ---- */
+function drawSpeak(){
+  const b=document.getElementById('pBody'), id=sid(pCur.tr);
+  const sup=recSupported();
+  let result='';
+  if(pState.heard!==undefined){
+    if(pState.heard===null) result=`<p class="bad-text" style="text-align:center">Microphone didn't work (${pState.err||'no input'}). You can still mark it yourself.</p>`;
+    else{
+      const sc=pState.score;
+      result=`<p style="text-align:center" class="${sc>=70?'ok-text':'bad-text'}">${sc}% match</p>
+        <p class="bigEN">heard: ${pState.heard}</p>`;
+    }
+  }
+  b.innerHTML=`<div class="card">
+    <div class="cat">say it out loud ${statusLine(id)}</div>
+    <p class="bigTR">${linkWords(pCur.tr)}</p>
+    <p class="bigEN">${pCur.en}</p>
+    <div class="row center">
+      <button class="btn" id="a1">▶ Hear it</button>
+      <button class="btn primary big" id="mic" ${sup?'':'disabled'}>${recActive?'● Listening…':'🎤 Record me'}</button>
+    </div>
+    ${sup?'':'<p class="hint">Your browser doesn\'t support speech recognition. Chrome on desktop or Android works best; Safari is hit and miss.</p>'}
+    ${result}
+    ${srsButtons(id,'s')}
+    <p class="hint">Listen first, then repeat it half a second behind the audio. Matching the rhythm matters more than individual sounds.</p>
+  </div>`;
+  b.querySelector('#a1').onclick=()=>{stopAll();speak(pCur.tr);};
+  const mic=b.querySelector('#mic');
+  if(sup) mic.onclick=()=>{
+    mic.textContent='● Listening…';
+    startRec((alts,err)=>{
+      if(!alts){ pState.heard=null; pState.err=err; }
+      else{
+        let best=alts[0],bs=0;
+        alts.forEach(a=>{const s=similarity(a,pCur.tr); if(s>bs){bs=s;best=a;}});
+        pState.heard=best; pState.score=bs;
+        if(bs<70) logError(pCur.tr+' — said: '+best,'pronunciation');
+      }
+      drawSpeak();
+    },()=>{ if(pState.heard===undefined){ pState.heard=null; pState.err='no speech'; drawSpeak(); } });
+  };
+  bindSrs(b,id,'s',pCur.tr+' — '+pCur.en);
+}
+/* ---- build ---- */
+function drawBuild(){
+  const b=document.getElementById('pBody'), id=sid(pCur.tr);
+  const target=pCur.tr.split(' ');
+  if(!pState.pool){
+    pState.pool=target.map((w,i)=>({w,i})).sort(()=>Math.random()-0.5);
+    pState.picked=[];
+  }
+  const built=pState.picked.map(p=>p.w).join(' ');
+  const done=pState.picked.length===target.length;
+  const correct=done && built===pCur.tr;
+  b.innerHTML=`<div class="card">
+    <div class="cat">build the sentence ${statusLine(id)}</div>
+    <p class="bigEN" style="font-size:1.1rem;color:var(--text)">${pCur.en}</p>
+    <div class="slot">${pState.picked.length?pState.picked.map((p,n)=>`<span class="chip" data-un="${n}">${p.w}</span>`).join(''):'<span style="color:var(--muted);font-size:.85rem">tap the words in the right order</span>'}</div>
+    <div class="chips">${pState.pool.map((p,n)=>`<span class="chip ${pState.picked.indexOf(p)>-1?'used':''}" data-pick="${n}">${p.w}</span>`).join('')}</div>
+    ${done?`<p style="text-align:center" class="${correct?'ok-text':'bad-text'}">${correct?'Correct!':'Not quite — the answer is:'}</p>${correct?'':`<p class="bigTR">${linkWords(pCur.tr)}</p>`}
+      <div class="row center"><button class="btn" id="a1">▶ Hear it</button><button class="btn ghost" id="again">Try again</button></div>
+      ${srsButtons(id,'s')}`:`<div class="row center"><button class="btn ghost" id="clear">Clear</button><button class="btn" id="a1">▶ Hear it</button></div>`}
+    <p class="hint">Turkish word order is flexible, but the verb almost always comes last. This drill trains exactly that instinct.</p>
+  </div>`;
+  b.querySelector('.chips').onclick=e=>{
+    const t=e.target.closest('[data-pick]'); if(!t) return;
+    const p=pState.pool[+t.dataset.pick];
+    if(pState.picked.indexOf(p)>-1) return;
+    pState.picked.push(p); drawBuild();
+  };
+  b.querySelector('.slot').onclick=e=>{
+    const t=e.target.closest('[data-un]'); if(!t) return;
+    pState.picked.splice(+t.dataset.un,1); drawBuild();
+  };
+  const cl=b.querySelector('#clear'); if(cl) cl.onclick=()=>{pState.picked=[];drawBuild();};
+  const ag=b.querySelector('#again'); if(ag) ag.onclick=()=>{pState.picked=[];drawBuild();};
+  b.querySelector('#a1').onclick=()=>{stopAll();speak(pCur.tr);};
+  if(done&&!correct&&!pState.logged){ pState.logged=true; logError(pCur.tr+' — built: '+built,'word order'); }
+  bindSrs(b,id,'s',pCur.tr);
+}
+/* ---- suffix ---- */
+function drawSuffix(){
+  const b=document.getElementById('pBody');
+  const [q,ans,en,opts,note]=pCur;
+  const id='x:'+q;
+  if(!pState.opts) pState.opts=opts.slice().sort(()=>Math.random()-0.5);
+  const picked=pState.pick;
+  b.innerHTML=`<div class="card">
+    <div class="cat">fill the suffix ${statusLine(id)} ${clockChip()}</div>
+    <p class="bigTR">${picked?q.replace('___','<u>'+ans+'</u>'):q}</p>
+    <div class="opts">${pState.opts.map(o=>`<div class="opt ${picked?(o===ans?'correct':(o===picked?'wrong':'')):''}" data-o="${encodeURIComponent(o)}">${o}</div>`).join('')}</div>
+    ${picked?`<p class="bigEN">${en}</p><p style="text-align:center"><span class="form">${note}</span></p>
+      ${srsButtons(id,'s')}`:''}
+    <p class="hint">These come straight from the A2–B1 grammar list. Getting one wrong adds it to your mistake log.</p>
+  </div>`;
+  b.querySelector('.opts').onclick=e=>{
+    const t=e.target.closest('[data-o]'); if(!t||pState.pick) return;
+    const v=decodeURIComponent(t.dataset.o);
+    pState.pick=v;
+    if(v!==ans) logError(q.replace('___','['+ans+']'),'suffix');
+    drawSuffix();
+  };
+  bindSrs(b,id,'s');
+}
+/* ---- recall (type the Turkish) ---- */
+function drawRecall(){
+  const b=document.getElementById('pBody');
+  const [tr,en]=pCur, id=wid(tr);
+  const checked=pState.checked;
+  const ok=checked && norm(pState.val)===norm(tr);
+  b.innerHTML=`<div class="card">
+    <div class="cat">produce the Turkish ${statusLine(id)} ${clockChip()}</div>
+    <p class="bigTR" style="font-size:1.25rem">${en}</p>
+    <div class="row center"><input type="text" id="inp" class="wide" placeholder="type it in Turkish" value="${pState.val||''}" ${checked?'disabled':''} style="max-width:360px"></div>
+    <div class="row center" style="margin-top:8px">
+      ${checked?'':'<button class="btn primary" id="chk">Check</button>'}
+      ${checked?'':'<button class="btn ghost" id="dk">I don\'t know</button>'}
+      <button class="btn" id="say">🔊 Hear it</button>
+    </div>
+    ${checked?`<p style="text-align:center" class="${ok?'ok-text':'bad-text'}">${ok?'Correct!':'Answer: '+tr}</p>
+      <div class="row center"><button class="btn" id="morphb">Break it down</button></div>${srsButtons(id,'w')}`:''}
+    <p class="hint">Producing a word from scratch is much harder than recognising it, and it's what actually shows up when you speak.</p>
+  </div>`;
+  const inp=b.querySelector('#inp');
+  const check=()=>{pState.val=inp.value;pState.checked=true;
+    if(norm(inp.value)!==norm(tr)) logError(en+' → '+tr+(inp.value?' (you: '+inp.value+')':''),'recall');
+    drawRecall();};
+  if(!checked){
+    inp.focus();
+    inp.onkeydown=e=>{ if(e.key==='Enter') check(); };
+    b.querySelector('#chk').onclick=check;
+    b.querySelector('#dk').onclick=()=>{pState.val='';pState.checked=true;logError(en+' → '+tr,'recall');drawRecall();};
+  }
+  b.querySelector('#say').onclick=()=>speak(tr,0.85);
+  const mb=b.querySelector('#morphb'); if(mb) mb.onclick=()=>showMorph(tr.split(' ')[0]);
+  bindSrs(b,id,'w');
+}
+
+/* ============ SENTENCES ============ */
+let sCat=Object.keys(SENTENCES)[0], sShow='new', sLoops=10, sHide=false;
+RENDER.sentences=function(){
+  const sec=document.getElementById('sentences');
+  const cats=Object.keys(SENTENCES).concat((S.custom&&S.custom.length)?['My sentences']:[]);
+  if(cats.indexOf(sCat)===-1) sCat=cats[0];
+  const src = sCat==='My sentences'
+    ? (S.custom||[]).map(c=>({tr:c.tr,en:c.en,lvl:'mine'}))
+    : SENTENCES[sCat].map(x=>({tr:x[0],en:x[1],lvl:x[2]}));
+  const pool=src.filter(s=>{
+    const id=sid(s.tr), r=rec(id);
+    if(sShow==='new') return !r;
+    if(sShow==='learning') return r&&r.st==='srs';
+    if(sShow==='due') return isDue(id);
+    return true;
+  });
+  sec.innerHTML=`
+  <div class="card">
+    <div class="row">
+      <label>Situation <select id="c">${cats.map(c=>`<option ${c===sCat?'selected':''}>${c}</option>`).join('')}</select></label>
+      <label>Show <select id="sh">
+        <option value="new" ${sShow==='new'?'selected':''}>New only</option>
+        <option value="learning" ${sShow==='learning'?'selected':''}>In review</option>
+        <option value="due" ${sShow==='due'?'selected':''}>Due now</option>
+        <option value="all" ${sShow==='all'?'selected':''}>Everything</option>
+      </select></label>
+      <label>Loops <input type="number" id="lp" value="${sLoops}" min="1" max="100" style="width:66px"></label>
+      <label><input type="checkbox" id="hd" ${sHide?'checked':''}> hide English</label>
+      <button class="btn" id="st">■ Stop</button>
+    </div>
+    <p class="hint">${src.length} in this situation · showing ${pool.length}</p>
+  </div>
+  <div id="ls"></div>
+  <div class="card hidden" id="morphBox"></div>`;
+  const ls=sec.querySelector('#ls');
+  if(!pool.length) ls.innerHTML='<div class="card"><p class="en">Nothing here with this filter.</p></div>';
+  pool.forEach(s=>{
+    const id=sid(s.tr), d=document.createElement('div'); d.className='card';
+    d.innerHTML=`<p class="tr">${linkWords(s.tr)}<span class="badge">${s.lvl}</span>${statusLine(id)}</p>
+      <p class="en" style="${sHide?'visibility:hidden':''}">${s.en}</p>
+      <div class="row">
+        <button class="btn primary" data-p="${encodeURIComponent(s.tr)}">▶</button>
+        <button class="btn" data-l="${encodeURIComponent(s.tr)}" data-loopbtn>🔁 Loop</button>
+        <button class="btn" data-e="1">${sHide?'Show English':'Hide English'}</button>
+        <button class="btn ok" data-k="${encodeURIComponent(s.tr)}">Know it</button>
+        <button class="btn warn" data-g2="${encodeURIComponent(s.tr)}">Now I do</button>
+        ${rec(id)?`<button class="btn ghost" data-r="${encodeURIComponent(s.tr)}">Reset</button>`:''}
+      </div>`;
+    ls.appendChild(d);
+  });
+  sec.querySelector('#c').onchange=e=>{stopAll();sCat=e.target.value;RENDER.sentences();};
+  sec.querySelector('#sh').onchange=e=>{stopAll();sShow=e.target.value;RENDER.sentences();};
+  sec.querySelector('#lp').onchange=e=>{sLoops=Math.max(1,parseInt(e.target.value,10)||10);};
+  sec.querySelector('#hd').onchange=e=>{sHide=e.target.checked;RENDER.sentences();};
+  sec.querySelector('#st').onclick=stopAll;
+  bindMorph(sec);
+  ls.addEventListener('click',e=>{
+    const t=e.target, dec=decodeURIComponent;
+    if(t.dataset.p){stopAll();speak(dec(t.dataset.p));}
+    else if(t.dataset.l){loopText(dec(t.dataset.l),t,sLoops);}
+    else if(t.dataset.e){const p=t.closest('.card').querySelector('.en');const h=p.style.visibility==='hidden';
+      p.style.visibility=h?'visible':'hidden';t.textContent=h?'Hide English':'Show English';}
+    else if(t.dataset.k){grade(sid(dec(t.dataset.k)),'know','s');RENDER.sentences();}
+    else if(t.dataset.g2){grade(sid(dec(t.dataset.g2)),'got','s');RENDER.sentences();}
+    else if(t.dataset.r){unmark(sid(dec(t.dataset.r)));RENDER.sentences();}
+  });
+};
+
+/* ============ WORDS ============ */
+const BAND=50;
+let wBand=0,wMode='new',wDeck=[],wIdx=0,wShow=false,wDir='tr';
+function buildDeck(){
+  const src = wBand===-1?WORDS.slice():WORDS.slice(wBand*BAND,(wBand+1)*BAND);
+  wDeck=src.filter(w=>{
+    const id=wid(w[0]), r=rec(id);
+    if(wMode==='new') return !r;
+    if(wMode==='learning') return r&&r.st==='srs';
+    if(wMode==='due') return isDue(id);
+    return !isKnown(id);
+  });
+  wIdx=0;wShow=false;
+}
+RENDER.words=function(){
+  const sec=document.getElementById('words');
+  if(!wDeck.length) buildDeck();
+  const bands=[];for(let i=0;i<Math.ceil(WORDS.length/BAND);i++)bands.push(i);
+  const known=WORDS.filter(w=>isKnown(wid(w[0]))).length;
+  const inrev=WORDS.filter(w=>inSrs(wid(w[0]))).length;
+  const cur=wDeck[wIdx];
+  const front=cur?(wDir==='tr'?cur[0]:cur[1]):'';
+  const back=cur?(wDir==='tr'?cur[1]:cur[0]):'';
+  sec.innerHTML=`
+  <div class="card">
+    <div class="row">
+      <label>Band <select id="bd">
+        ${bands.map(i=>`<option value="${i}" ${i===wBand?'selected':''}>${i*BAND+1}–${Math.min((i+1)*BAND,WORDS.length)}</option>`).join('')}
+        <option value="-1" ${wBand===-1?'selected':''}>All ${WORDS.length}</option>
+      </select></label>
+      <label>Show <select id="md">
+        <option value="new" ${wMode==='new'?'selected':''}>New only</option>
+        <option value="learning" ${wMode==='learning'?'selected':''}>In review</option>
+        <option value="due" ${wMode==='due'?'selected':''}>Due now</option>
+        <option value="all" ${wMode==='all'?'selected':''}>Everything unknown</option>
+      </select></label>
+      <label>Side <select id="dr">
+        <option value="tr" ${wDir==='tr'?'selected':''}>Turkish first</option>
+        <option value="en" ${wDir==='en'?'selected':''}>English first</option>
+      </select></label>
+      <button class="btn" id="sf">Shuffle</button>
+    </div>
+    <div class="bar"><i style="width:${Math.round(known/WORDS.length*100)}%"></i></div>
+    <div class="stat">Known ${known} / ${WORDS.length} · in review ${inrev} · this deck ${wDeck.length}</div>
+    <div class="card flash" id="fc" style="margin:0">
+      <div class="big">${cur?front:'Deck empty'}</div>
+      <div class="small">${cur?(wShow?back:'Tap to reveal'):'Change band or filter.'}</div>
+    </div>
+    ${cur?`<div class="row center" style="margin-top:10px">
+      <button class="btn" id="sy">🔊 Hear it</button>
+      <button class="btn" id="mo">Break it down</button>
+      <button class="btn ghost" id="nx">Skip →</button>
+    </div>
+    <div class="row center" style="margin-top:8px">
+      <button class="btn ok" id="kn">I already know this</button>
+      <button class="btn warn" id="lr">Didn't know, but now I do</button>
+    </div>
+    <p class="hint">${statusLine(wid(cur[0]))?'Scheduled: ':''}${statusLine(wid(cur[0]))||'New word.'}</p>`:''}
+  </div>
+  <div class="card hidden" id="morphBox"></div>`;
+  sec.querySelector('#bd').onchange=e=>{wBand=parseInt(e.target.value,10);buildDeck();RENDER.words();};
+  sec.querySelector('#md').onchange=e=>{wMode=e.target.value;buildDeck();RENDER.words();};
+  sec.querySelector('#dr').onchange=e=>{wDir=e.target.value;wShow=false;RENDER.words();};
+  sec.querySelector('#sf').onclick=()=>{for(let i=wDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[wDeck[i],wDeck[j]]=[wDeck[j],wDeck[i]];}wIdx=0;wShow=false;RENDER.words();};
+  const fc=sec.querySelector('#fc'); if(fc) fc.onclick=()=>{wShow=!wShow;RENDER.words();};
+  if(cur){
+    sec.querySelector('#sy').onclick=()=>speak(cur[0],0.85);
+    sec.querySelector('#mo').onclick=()=>showMorph(cur[0].split(' ')[0]);
+    sec.querySelector('#nx').onclick=()=>{wIdx=(wIdx+1)%wDeck.length;wShow=false;RENDER.words();};
+    sec.querySelector('#kn').onclick=()=>{grade(wid(cur[0]),'know','w');wDeck.splice(wIdx,1);if(wIdx>=wDeck.length)wIdx=0;wShow=false;RENDER.words();};
+    sec.querySelector('#lr').onclick=()=>{grade(wid(cur[0]),'got','w');wIdx=(wIdx+1)%wDeck.length;wShow=false;RENDER.words();};
+  }
+};
+
+/* ============ GRAMMAR ============ */
+let gLvl='all';
+RENDER.grammar=function(){
+  const sec=document.getElementById('grammar');
+  sec.innerHTML=`<div class="card"><div class="row">
+    <label>Level <select id="gl">
+      <option value="all" ${gLvl==='all'?'selected':''}>A2 + B1</option>
+      <option value="A2" ${gLvl==='A2'?'selected':''}>A2 only</option>
+      <option value="B1" ${gLvl==='B1'?'selected':''}>B1 only</option>
+    </select></label>
+    <button class="btn" id="gd">Drill these</button>
+    <button class="btn ghost" id="gs">■ Stop</button>
+  </div></div><div id="gl2"></div><div class="card hidden" id="morphBox"></div>`;
+  const list=sec.querySelector('#gl2');
+  GRAMMAR.filter(g=>gLvl==='all'||g.l===gLvl).forEach(g=>{
+    const d=document.createElement('div');d.className='card';
+    d.innerHTML=`<h2>${g.n}<span class="badge">${g.l}</span></h2><div class="form">${g.f}</div><p>${g.t}</p>
+      ${g.e.map(x=>`<div class="ex"><p class="tr">${linkWords(x[0])} <button class="btn" data-s="${encodeURIComponent(x[0])}" style="padding:1px 7px;font-size:.76rem">🔊</button></p><p class="en" style="margin:0">${x[1]}</p></div>`).join('')}`;
+    list.appendChild(d);
+  });
+  sec.querySelector('#gl').onchange=e=>{gLvl=e.target.value;RENDER.grammar();};
+  sec.querySelector('#gs').onclick=stopAll;
+  sec.querySelector('#gd').onclick=()=>{pMode='suffix';pDueOnly=false;goTab('practice');};
+  bindMorph(sec);
+  list.addEventListener('click',e=>{ if(e.target.dataset.s){stopAll();speak(decodeURIComponent(e.target.dataset.s),0.85);} });
+};
+
+/* ============ MY WORDS & SENTENCES ============ */
+let mineView='words';
+RENDER.mine=function(){
+  const sec=document.getElementById('mine');
+  const mw=S.mywords||[], ms=S.custom||[];
+  sec.innerHTML=`
+  <div class="card">
+    <div class="grid">
+      <div class="tile ${mineView==='words'?'on':''}" data-v="words">My words<small>${mw.length} added</small></div>
+      <div class="tile ${mineView==='sents'?'on':''}" data-v="sents">My sentences<small>${ms.length} added</small></div>
+    </div>
+  </div>
+  ${mineView==='words'?`
+  <div class="card">
+    <h2>Add words you came across</h2>
+    <p class="en">They join the flashcards, the 60-second sprint, and the typing drill, on the same review schedule as everything else. One per line also works: <b>çerçeve = frame</b></p>
+    <div class="row"><input type="text" id="ntr" placeholder="Turkish word" style="flex:1 1 180px"></div>
+    <div class="row" style="margin-top:8px"><input type="text" id="nen" placeholder="What it means" style="flex:1 1 180px"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn primary" id="addw">Add word</button>
+      <button class="btn ghost" id="bulkt">Paste a list instead</button>
+    </div>
+    <div id="bulkbox" class="hidden" style="margin-top:10px">
+      <p class="en">One per line, as <b>turkish = english</b></p>
+      <textarea id="bulk" rows="5" style="width:100%;padding:8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:.9rem"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn primary" id="addbulk">Add them all</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>My words (${mw.length})</h2>
+    ${mw.length?`<div class="scroll">${mw.map((w,i)=>`<div class="listline">
+      <span><b>${w.tr}</b> — <span style="color:var(--muted)">${w.en}</span>${statusLine(wid(w.tr))}</span>
+      <span style="white-space:nowrap">
+        <button class="btn ghost" data-spw="${i}" style="padding:2px 8px">🔊</button>
+        <button class="btn ghost" data-delw="${i}" style="padding:2px 8px">✕</button>
+      </span></div>`).join('')}</div>`:'<p class="en">Nothing yet. The five words you sent me are already in the main deck, at the very end of the word list.</p>'}
+  </div>`:`
+  <div class="card">
+    <h2>Add a sentence you heard</h2>
+    <p class="en">Anything from work, the street, a friend. It joins guess mode, listening, building and speaking.</p>
+    <div class="row"><input type="text" id="str" placeholder="Turkish sentence" style="flex:1 1 240px"></div>
+    <div class="row" style="margin-top:8px"><input type="text" id="sen" placeholder="What it means in English" style="flex:1 1 240px"></div>
+    <div class="row" style="margin-top:8px"><button class="btn primary" id="adds">Add it</button></div>
+  </div>
+  <div class="card">
+    <h2>My sentences (${ms.length})</h2>
+    ${ms.length?`<div class="scroll">${ms.map((c,i)=>`<div class="listline">
+      <span><b>${c.tr}</b><br><span style="color:var(--muted);font-size:.85rem">${c.en}</span></span>
+      <span style="white-space:nowrap">
+        <button class="btn ghost" data-sp="${i}" style="padding:2px 8px">🔊</button>
+        <button class="btn ghost" data-del="${i}" style="padding:2px 8px">✕</button>
+      </span></div>`).join('')}</div>`:'<p class="en">Nothing yet.</p>'}
+  </div>`}`;
+  sec.querySelector('.grid').onclick=e=>{const t=e.target.closest('[data-v]');if(t){mineView=t.dataset.v;RENDER.mine();}};
+  if(mineView==='words'){
+    const addw=()=>{
+      const tr=sec.querySelector('#ntr').value.trim(), en=sec.querySelector('#nen').value.trim();
+      if(!tr) return;
+      S.mywords=S.mywords||[]; S.mywords.push({tr,en:en||'(no translation yet)'});
+      save(); syncWords(); wDeck=[]; RENDER.mine();
+    };
+    sec.querySelector('#addw').onclick=addw;
+    sec.querySelector('#nen').onkeydown=e=>{if(e.key==='Enter')addw();};
+    sec.querySelector('#bulkt').onclick=()=>sec.querySelector('#bulkbox').classList.toggle('hidden');
+    sec.querySelector('#addbulk').onclick=()=>{
+      const lines=sec.querySelector('#bulk').value.split('\n');
+      S.mywords=S.mywords||[];
+      lines.forEach(l=>{
+        const m=l.split(/[=\u2014:\t]|\s-\s/);
+        const tr=(m[0]||'').trim(); if(!tr) return;
+        S.mywords.push({tr,en:(m.slice(1).join(' ')||'(no translation yet)').trim()});
+      });
+      save(); syncWords(); wDeck=[]; RENDER.mine();
+    };
+  } else {
+    const adds=()=>{
+      const tr=sec.querySelector('#str').value.trim(), en=sec.querySelector('#sen').value.trim();
+      if(!tr) return;
+      S.custom=S.custom||[]; S.custom.push({tr,en:en||'(no translation yet)'}); save(); RENDER.mine();
+    };
+    sec.querySelector('#adds').onclick=adds;
+    sec.querySelector('#sen').onkeydown=e=>{if(e.key==='Enter')adds();};
+  }
+  sec.addEventListener('click',e=>{
+    const d=e.target.dataset;
+    if(d.sp!==undefined) speak(S.custom[+d.sp].tr);
+    if(d.spw!==undefined) speak(S.mywords[+d.spw].tr,0.85);
+    if(d.del!==undefined){ S.custom.splice(+d.del,1); save(); RENDER.mine(); }
+    if(d.delw!==undefined){ S.mywords.splice(+d.delw,1); save(); syncWords(); wDeck=[]; RENDER.mine(); }
+  });
+};
+
+/* ============ PROGRESS ============ */
+RENDER.progress=function(){
+  const sec=document.getElementById('progress');
+  const sents=allSents();
+  const kw=WORDS.filter(w=>isKnown(wid(w[0]))), lw=WORDS.filter(w=>inSrs(wid(w[0])));
+  const ks=sents.filter(s=>isKnown(sid(s.tr))), lsx=sents.filter(s=>inSrs(sid(s.tr)));
+  const d=dueCount();
+  const last14=[];
+  for(let i=13;i>=0;i--){ const k=new Date(Date.now()-i*DAY).toISOString().slice(0,10);
+    last14.push({k,v:(S.days[k]||{w:0,s:0})}); }
+  const errs=(S.errors||[]).slice(0,40);
+  const byWhy={}; (S.errors||[]).forEach(e=>byWhy[e.w]=(byWhy[e.w]||0)+1);
+  const row=(x,id)=>`<div class="listline"><span>${x}</span><button class="btn ghost" data-un="${encodeURIComponent(id)}" style="padding:2px 8px;font-size:.76rem">reset</button></div>`;
+  sec.innerHTML=`
+  <div class="card">
+    <h2>Overview</h2>
+    <div class="stat">Words known ${kw.length} / ${WORDS.length} · in review ${lw.length} · due ${d.w}</div>
+    <div class="bar"><i style="width:${Math.round(kw.length/WORDS.length*100)}%"></i></div>
+    <div class="stat">Sentences known ${ks.length} / ${sents.length} · in review ${lsx.length} · due ${d.s}</div>
+    <div class="bar blue"><i style="width:${Math.round(ks.length/sents.length*100)}%"></i></div>
+    <div class="stat" style="margin-top:12px">Minutes studied today: ${minsToday()}</div>
+    <div class="stat">Last 14 days</div>
+    <div class="row" style="gap:4px">${last14.map(x=>`<span class="dot ${(x.v.w+x.v.s)>0?'done':''}" title="${x.k}: ${x.v.w} words, ${x.v.s} sentences, ${Math.round(x.v.m||0)} min"></span>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn warn" id="rs">Reset everything</button></div>
+    <p class="hint">Saved automatically after every answer, and it survives app updates. Last write: <span id="lastSave">just now</span>.</p>
+  </div>
+  <div class="card">
+    <h2>Backup</h2>
+    <p class="en">Your progress lives in this browser. Copy this text somewhere safe, and you can paste it back any time, or move it to another device.</p>
+    <textarea id="bk" rows="4" readonly style="width:100%;padding:8px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-size:.78rem"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="bkCopy">Copy backup</button>
+      <button class="btn ghost" id="bkShow">Paste one back in</button>
+    </div>
+    <div id="bkIn" class="hidden" style="margin-top:8px">
+      <textarea id="bkTxt" rows="4" placeholder="paste your backup text here" style="width:100%;padding:8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:.78rem"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn warn" id="bkGo">Restore it</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Weak spots</h2>
+    ${(()=>{const w=weakSpots();
+      const line=(t,arr,f)=>arr.length?`<div class="stat"><b>${t}</b> ${arr.map(x=>(f?f(x[0]):x[0])+' ('+x[1]+')').join(' · ')}</div>`:'';
+      const any=w.tag.length||w.cat.length||w.cse.length;
+      return any?line('Drill types you miss most:',w.tag)+line('Situations:',w.cat)+line('Verb cases:',w.cse,k=>CASE_NAMES[k]||k)
+        :'<p class="en">Not enough data yet. Keep drilling and this will tell you exactly where you are losing marks.</p>';})()}
+  </div>
+  <div class="card">
+    <h2>Mistake log (${(S.errors||[]).length})</h2>
+    ${Object.keys(byWhy).length?`<p class="en">${Object.keys(byWhy).map(k=>`${k}: ${byWhy[k]}`).join(' · ')}</p>`:''}
+    ${errs.length?`<div class="scroll">${errs.map(e=>`<div class="listline"><span>${e.t}<br><span style="color:var(--muted);font-size:.78rem">${e.w} · ${e.d}</span></span></div>`).join('')}</div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" id="ce">Clear log</button></div>`:'<p class="en">Nothing logged yet. Missed items land here with the reason.</p>'}
+  </div>
+  <div class="card"><h2>Words in review (${lw.length})</h2><div class="scroll">${lw.length?lw.map(w=>row(w[0]+' — '+w[1],wid(w[0]))).join(''):'<p class="en">None.</p>'}</div></div>
+  <div class="card"><h2>Sentences in review (${lsx.length})</h2><div class="scroll">${lsx.length?lsx.map(s=>row(s.tr,sid(s.tr))).join(''):'<p class="en">None.</p>'}</div></div>
+  <div class="card"><h2>Words retired as known (${kw.length})</h2><div class="scroll">${kw.length?kw.map(w=>row(w[0],wid(w[0]))).join(''):'<p class="en">None.</p>'}</div></div>
+  <div class="card"><h2>Sentences retired as known (${ks.length})</h2><div class="scroll">${ks.length?ks.map(s=>row(s.tr,sid(s.tr))).join(''):'<p class="en">None.</p>'}</div></div>`;
+  sec.querySelector('#rs').onclick=()=>{ if(confirm('Reset all progress, streaks and marks?')){
+    S={items:{},custom:S.custom||[],streak:0,last:null,days:{},goal:S.goal,errors:[]}; save(); wDeck=[]; paintStreak(); RENDER.progress(); } };
+  const ce=sec.querySelector('#ce'); if(ce) ce.onclick=()=>{S.errors=[];save();RENDER.progress();};
+  const bk=sec.querySelector('#bk'); if(bk) bk.value=exportData();
+  const bc=sec.querySelector('#bkCopy'); if(bc) bc.onclick=()=>{
+    bk.select(); try{document.execCommand('copy');bc.textContent='Copied ✓';setTimeout(()=>bc.textContent='Copy backup',1500);}catch(e){}
+  };
+  const bs=sec.querySelector('#bkShow'); if(bs) bs.onclick=()=>sec.querySelector('#bkIn').classList.toggle('hidden');
+  const bg=sec.querySelector('#bkGo'); if(bg) bg.onclick=()=>{
+    if(importData(sec.querySelector('#bkTxt').value.trim())) RENDER.progress();
+    else bg.textContent='That text could not be read';
+  };
+  sec.addEventListener('click',e=>{
+    const u=e.target.dataset.un; if(!u) return;
+    unmark(decodeURIComponent(u)); wDeck=[]; RENDER.progress();
+  });
+};
+
+
+/* ============ 60-SECOND SPRINT ============ */
+let spState=null, spTimer=null;
+function sprintPool(){
+  const p=pDueOnly?WORDS.filter(w=>isDue(wid(w[0]))):activeWords(true);
+  return p.length>=4?p:WORDS.filter(w=>!isKnown(wid(w[0])));
+}
+function startSprint(){
+  const pool=sprintPool();
+  if(pool.length<4){ document.getElementById('pBody').innerHTML=emptyMsg('Not enough words left in this pool.'); return; }
+  spState={pool,score:0,miss:0,t:60,cur:null,opts:[],pick:null,done:false};
+  nextSprintQ();
+  clearInterval(spTimer);
+  spTimer=setInterval(()=>{
+    if(!spState||spState.done){ clearInterval(spTimer); return; }
+    spState.t--;
+    const el=document.getElementById('spClock');
+    if(el) el.textContent=spState.t+'s';
+    if(spState.t<=0){ spState.done=true; clearInterval(spTimer); touchDay(null); drawSprint(); }
+  },1000);
+  drawSprint();
+}
+function nextSprintQ(){
+  const p=spState.pool;
+  const cur=p[Math.floor(Math.random()*p.length)];
+  const opts=[cur];
+  let guard=0;
+  while(opts.length<4 && guard++<60){
+    const c=WORDS[Math.floor(Math.random()*WORDS.length)];
+    if(!opts.some(o=>o[1]===c[1])) opts.push(c);
+  }
+  spState.cur=cur;
+  spState.opts=opts.sort(()=>Math.random()-0.5);
+  spState.pick=null;
+}
+function drawSprint(){
+  const b=document.getElementById('pBody'); if(!b) return;
+  if(!spState){
+    b.innerHTML=`<div class="card" style="text-align:center">
+      <h2>60-second sprint</h2>
+      <p class="en">As many words as you can in a minute. Pick the right meaning. Misses go into your review queue and mistake log.</p>
+      <div class="row center"><button class="btn primary big" id="spGo">Start</button></div>
+    </div>`;
+    b.querySelector('#spGo').onclick=startSprint; return;
+  }
+  if(spState.done){
+    const total=spState.score+spState.miss;
+    b.innerHTML=`<div class="card" style="text-align:center">
+      <h2>Time!</h2>
+      <p class="bigTR">${spState.score} correct</p>
+      <p class="en">${total?Math.round(spState.score/total*100):0}% accuracy over ${total} words${spState.miss?` · ${spState.miss} went back into review`:''}</p>
+      <div class="row center"><button class="btn primary big" id="spGo">Go again</button></div>
+    </div>`;
+    b.querySelector('#spGo').onclick=startSprint; return;
+  }
+  const c=spState.cur, pick=spState.pick;
+  b.innerHTML=`<div class="card">
+    <div class="row" style="justify-content:space-between">
+      <span class="badge">${spState.score} correct</span>
+      <span class="badge due" id="spClock">${spState.t}s</span>
+    </div>
+    <p class="bigTR">${c[0]}</p>
+    <div class="opts">${spState.opts.map((o,i)=>`<div class="opt ${pick?(o[1]===c[1]?'correct':(i===pick.i?'wrong':'')):''}" data-i="${i}">${o[1]}</div>`).join('')}</div>
+    <div class="row center"><button class="btn ghost" id="spStop">End early</button></div>
+  </div>`;
+  b.querySelector('#spStop').onclick=()=>{spState.done=true;clearInterval(spTimer);drawSprint();};
+  if(!pick) b.querySelector('.opts').onclick=e=>{
+    const t=e.target.closest('[data-i]'); if(!t||spState.pick) return;
+    const i=+t.dataset.i, o=spState.opts[i];
+    spState.pick={i};
+    if(o[1]===c[1]){ spState.score++; grade(wid(c[0]),'got','w'); }
+    else { spState.miss++; grade(wid(c[0]),'miss','w'); logError(c[0]+' — '+c[1],'sprint'); }
+    drawSprint();
+    setTimeout(()=>{ if(spState&&!spState.done){ nextSprintQ(); drawSprint(); } },550);
+  };
+}
+
+/* ============ DIALOGUES ============ */
+let dIdx=0, dHide=false, dRole=null, dStep=-1;
+RENDER.dialogues=function(){
+  const sec=document.getElementById('dialogues');
+  const d=DIALOGUES[dIdx];
+  const roles=[...new Set(d.lines.map(l=>l[0]))];
+  const inRole=dRole!==null;
+  sec.innerHTML=`
+  <div class="card">
+    <div class="row">
+      <label>Dialogue <select id="dsel">${DIALOGUES.map((x,i)=>`<option value="${i}" ${i===dIdx?'selected':''}>${x.t}</option>`).join('')}</select></label>
+      <button class="btn primary" id="dplay">▶ Play all</button>
+      <label><input type="checkbox" id="dhide" ${dHide?'checked':''}> hide English</label>
+      <button class="btn" id="dstop">■ Stop</button>
+    </div>
+    <p class="hint">${d.e}</p>
+  </div>
+  <div class="card">
+    <h2>Take a part</h2>
+    <p class="en">Your lines get hidden. Listen to the other person, say your line out loud, then reveal it to check.</p>
+    <div class="row">
+      ${roles.map(r=>`<button class="btn ${dRole===r?'primary':''}" data-role="${encodeURIComponent(r)}">${r}</button>`).join('')}
+      ${inRole?'<button class="btn ghost" id="drx">Exit role-play</button>':''}
+    </div>
+  </div>
+  <div id="dlines"></div>
+  <div class="card hidden" id="morphBox"></div>`;
+  const wrap=sec.querySelector('#dlines');
+  d.lines.forEach((l,i)=>{
+    const mine = inRole && l[0]===dRole;
+    const hidden = mine && i>dStep;
+    const el=document.createElement('div'); el.className='card';
+    el.innerHTML=`<div class="cat" style="text-align:left">${l[0]}${mine?' · your line':''}</div>
+      <p class="tr">${hidden?'<span style="color:var(--muted)">— your turn —</span>':linkWords(l[1])}</p>
+      <p class="en" style="${(dHide||hidden)?'visibility:hidden':''}">${l[2]}</p>
+      <div class="row">
+        <button class="btn" data-p="${encodeURIComponent(l[1])}" ${hidden?'disabled':''}>▶</button>
+        <button class="btn" data-l="${encodeURIComponent(l[1])}" data-loopbtn ${hidden?'disabled':''}>🔁 Loop</button>
+        ${hidden?`<button class="btn primary" data-rv="${i}">Reveal my line</button>`:''}
+        <button class="btn ok" data-k="${encodeURIComponent(l[1])}">Know it</button>
+        <button class="btn warn" data-g2="${encodeURIComponent(l[1])}">Now I do</button>
+      </div>`;
+    wrap.appendChild(el);
+  });
+  sec.querySelector('#dsel').onchange=e=>{stopAll();dIdx=+e.target.value;dStep=-1;RENDER.dialogues();};
+  sec.querySelector('#dhide').onchange=e=>{dHide=e.target.checked;RENDER.dialogues();};
+  sec.querySelector('#dstop').onclick=stopAll;
+  sec.querySelector('#dplay').onclick=()=>playDialogue(d);
+  const rx=sec.querySelector('#drx'); if(rx) rx.onclick=()=>{dRole=null;dStep=-1;RENDER.dialogues();};
+  sec.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{dRole=decodeURIComponent(b.dataset.role);dStep=-1;RENDER.dialogues();});
+  bindMorph(sec);
+  wrap.addEventListener('click',e=>{
+    const t=e.target, dec=decodeURIComponent;
+    if(t.dataset.p){stopAll();speak(dec(t.dataset.p));}
+    else if(t.dataset.l){loopText(dec(t.dataset.l),t,8);}
+    else if(t.dataset.rv!==undefined){dStep=+t.dataset.rv;RENDER.dialogues();}
+    else if(t.dataset.k){grade(sid(dec(t.dataset.k)),'know','s');RENDER.dialogues();}
+    else if(t.dataset.g2){grade(sid(dec(t.dataset.g2)),'got','s');RENDER.dialogues();}
+  });
+};
+function playDialogue(d){
+  stopAll(); const my=loopToken; let i=0;
+  const step=()=>{ if(my!==loopToken||i>=d.lines.length) return;
+    const line=d.lines[i++]; speak(line[1],rate,()=>setTimeout(step,650)); };
+  step();
+}
+
+/* ============ GRAMMAR (forms + families + confusions) ============ */
+let gView='forms';
+RENDER.grammar=function(){
+  const sec=document.getElementById('grammar');
+  sec.innerHTML=`<div class="card">
+    <div class="grid">
+      <div class="tile ${gView==='forms'?'on':''}" data-v="forms">Grammar forms<small>${GRAMMAR.length} topics</small></div>
+      <div class="tile ${gView==='fam'?'on':''}" data-v="fam">Word families<small>${FAMILIES.length} roots</small></div>
+      <div class="tile ${gView==='con'?'on':''}" data-v="con">Easy to confuse<small>${CONFUSE.length} pairs</small></div>
+      <div class="tile ${gView==='case'?'on':''}" data-v="case">Verb cases<small>${VCASE.length} verbs</small></div>
+      <div class="tile ${gView==='ph'?'on':''}" data-v="ph">Set phrases<small>${PHRASES.length} expressions</small></div>
+      <div class="tile ${gView==='pr'?'on':''}" data-v="pr">Pronunciation<small>${PRON.length} sounds</small></div>
+    </div>
+    ${gView==='forms'?`<div class="row" style="margin-top:10px">
+      <label>Level <select id="gl">
+        <option value="all" ${gLvl==='all'?'selected':''}>A2 + B1</option>
+        <option value="A2" ${gLvl==='A2'?'selected':''}>A2 only</option>
+        <option value="B1" ${gLvl==='B1'?'selected':''}>B1 only</option>
+      </select></label>
+      <button class="btn" id="gd">Drill these</button>
+      <button class="btn ghost" id="gs">■ Stop</button>
+    </div>`:''}
+  </div>
+  <div id="gl2"></div>
+  <div class="card hidden" id="morphBox"></div>`;
+  const list=sec.querySelector('#gl2');
+  if(gView==='forms'){
+    GRAMMAR.filter(g=>gLvl==='all'||g.l===gLvl).forEach(g=>{
+      const d=document.createElement('div');d.className='card';
+      d.innerHTML=`<h2>${g.n}<span class="badge">${g.l}</span></h2><div class="form">${g.f}</div><p>${g.t}</p>
+        ${g.e.map(x=>`<div class="ex"><p class="tr">${linkWords(x[0])} <button class="btn" data-s="${encodeURIComponent(x[0])}" style="padding:1px 7px;font-size:.76rem">🔊</button></p><p class="en" style="margin:0">${x[1]}</p></div>`).join('')}`;
+      list.appendChild(d);
+    });
+    sec.querySelector('#gl').onchange=e=>{gLvl=e.target.value;RENDER.grammar();};
+    sec.querySelector('#gs').onclick=stopAll;
+    sec.querySelector('#gd').onclick=()=>{pMode='suffix';pDueOnly=false;goTab('practice');};
+  }
+  else if(gView==='fam'){
+    const note=document.createElement('div'); note.className='card';
+    note.innerHTML=`<h2>The suffixes that build new words</h2>
+      <p class="en">Turkish grows vocabulary from roots. Learn one root and these endings, and a dozen words come for free.</p>
+      ${FAM_NOTE.map(n=>`<div class="ex"><p class="tr" style="font-size:.95rem">${n[0]}</p><p class="en" style="margin:0">${n[1]}</p></div>`).join('')}`;
+    list.appendChild(note);
+    FAMILIES.forEach(f=>{
+      const d=document.createElement('div');d.className='card';
+      d.innerHTML=`<h2>${f[0]}<span class="badge">${f[1]}</span></h2>
+        ${f[2].map(w=>`<div class="listline"><span><b>${w[0]}</b> — <span style="color:var(--muted)">${w[1]}</span></span>
+          <button class="btn ghost" data-s="${encodeURIComponent(w[0])}" style="padding:2px 8px;font-size:.76rem">🔊</button></div>`).join('')}`;
+      list.appendChild(d);
+    });
+  }
+  else if(gView==='case'){
+    const groups={};
+    VCASE.forEach(v=>{ (groups[v[1]]=groups[v[1]]||[]).push(v); });
+    const intro=document.createElement('div'); intro.className='card';
+    intro.innerHTML=`<h2>Every verb demands a case</h2>
+      <p class="en">Turkish verbs govern a specific ending, and it often disagrees with English. You are not angry <i>at</i> someone, you are angry <i>to</i> them. You are not afraid <i>of</i> dogs, you are afraid <i>from</i> dogs. Learn the verb and its case as one unit.</p>
+      <div class="row"><button class="btn primary" id="cdr">Drill these</button></div>`;
+    list.appendChild(intro);
+    Object.keys(groups).forEach(k=>{
+      const d2=document.createElement('div'); d2.className='card';
+      d2.innerHTML=`<h2>${CASE_NAMES[k]}</h2><p class="en">${CASE_HINT[k]}</p>
+        ${groups[k].map(v=>`<div class="ex"><p class="tr" style="font-size:.98rem">${v[0]} <span style="color:var(--muted);font-weight:400">— ${v[2]}</span></p>
+          <p class="en" style="margin:0">${linkWords(v[3])} <button class="btn ghost" data-s="${encodeURIComponent(v[3])}" style="padding:0 6px;font-size:.72rem">🔊</button><br><span style="font-size:.84rem">${v[4]}</span></p></div>`).join('')}`;
+      list.appendChild(d2);
+    });
+    intro.querySelector('#cdr').onclick=()=>{pMode='case';pDueOnly=false;goTab('practice');};
+  }
+  else if(gView==='ph'){
+    const intro=document.createElement('div'); intro.className='card';
+    intro.innerHTML=`<h2>What to say when English has nothing</h2>
+      <p class="en">Turkish has a fixed phrase for most social situations. Using them correctly makes you sound far more at home than extra vocabulary does.</p>`;
+    list.appendChild(intro);
+    PHRASES.forEach(p=>{
+      const d2=document.createElement('div'); d2.className='card';
+      d2.innerHTML=`<p class="tr">${linkWords(p[0])} <button class="btn ghost" data-s="${encodeURIComponent(p[0])}" style="padding:1px 7px;font-size:.76rem">🔊</button></p>
+        <p class="en" style="margin:0 0 6px">${p[1]}</p><p style="margin:0;font-size:.9rem">${p[2]}</p>`;
+      list.appendChild(d2);
+    });
+  }
+  else if(gView==='pr'){
+    PRON.forEach(p=>{
+      const d2=document.createElement('div'); d2.className='card';
+      d2.innerHTML=`<h2>${p[0]}</h2><p>${p[1]}</p>
+        <div class="row">${p[2].map(w=>`<button class="btn" data-s="${encodeURIComponent(w)}">${w} 🔊</button>`).join('')}</div>`;
+      list.appendChild(d2);
+    });
+  }
+  else {
+    CONFUSE.forEach(c=>{
+      const d=document.createElement('div');d.className='card';
+      d.innerHTML=`<h2>${c.a} <span style="color:var(--muted);font-weight:400">vs</span> ${c.b}</h2>
+        <p>${c.t}</p>
+        ${c.e.map(x=>`<div class="ex"><p class="tr">${linkWords(x[0])} <button class="btn" data-s="${encodeURIComponent(x[0])}" style="padding:1px 7px;font-size:.76rem">🔊</button></p><p class="en" style="margin:0">${x[1]}</p></div>`).join('')}`;
+      list.appendChild(d);
+    });
+  }
+  sec.querySelector('.grid').onclick=e=>{const t=e.target.closest('[data-v]');if(t){gView=t.dataset.v;RENDER.grammar();}};
+  bindMorph(sec);
+  list.addEventListener('click',e=>{ if(e.target.dataset.s){stopAll();speak(decodeURIComponent(e.target.dataset.s),0.85);} });
+};
+
+
+/* ============ LEECHES ============ */
+const LEECH_AT=4;
+function isLeech(id){ const r=rec(id); return r&&r.st==='srs'&&(r.lapse||0)>=LEECH_AT; }
+function leeches(){
+  const out=[];
+  WORDS.forEach(w=>{ if(isLeech(wid(w[0]))) out.push({kind:'w',tr:w[0],en:w[1],id:wid(w[0])}); });
+  allSents().forEach(s=>{ if(isLeech(sid(s.tr))) out.push({kind:'s',tr:s.tr,en:s.en,id:sid(s.tr)}); });
+  return out;
+}
+function leechHelp(item){
+  const first=item.tr.split(' ')[0];
+  const a=analyse(first);
+  let extra='';
+  if(a&&a.parts.length) extra=morphHTML(first);
+  const fam=FAMILIES.find(f=>f[2].some(x=>x[0]===item.tr));
+  if(fam) extra+=`<p class="hint">Family: ${fam[2].map(x=>'<b>'+x[0]+'</b> '+x[1]).join(' · ')}</p>`;
+  const vc=VCASE.filter(v=>v[0]===item.tr);
+  if(vc.length) extra+=`<p class="hint">Takes ${CASE_NAMES[vc[0][1]]} — ${vc[0][3]}</p>`;
+  return `<div class="card" style="border-color:var(--warn)">
+    <h2>You keep missing this one</h2>
+    <p class="bigTR">${linkWords(item.tr)}</p><p class="bigEN">${item.en}</p>
+    ${extra||'<p class="hint">Try saying it out loud five times before moving on.</p>'}
+  </div>`;
+}
+
+/* ============ REVIEW FORECAST ============ */
+function forecast(days){
+  const out=[]; const now=Date.now();
+  for(let i=0;i<days;i++){
+    const from=now+(i-1)*DAY, to=now+i*DAY;
+    let n=0;
+    Object.keys(S.items).forEach(k=>{ const r=S.items[k];
+      if(r.st!=='srs') return;
+      if(i===0 ? r.due<=to : (r.due>from&&r.due<=to)) n++; });
+    out.push(n);
+  }
+  return out;
+}
+
+/* ============ WEAK SPOTS ============ */
+function weakSpots(){
+  const byTag={}, byCat={}, byCase={};
+  (S.errors||[]).forEach(e=>{ byTag[e.w]=(byTag[e.w]||0)+1; });
+  allSents().forEach(s=>{ const r=rec(sid(s.tr));
+    if(r&&r.lapse) byCat[s.cat]=(byCat[s.cat]||0)+r.lapse; });
+  VCASE.forEach(v=>{ const r=rec('vc:'+v[0]+v[1]); if(r&&r.lapse) byCase[v[1]]=(byCase[v[1]]||0)+r.lapse; });
+  const top=o=>Object.keys(o).sort((a,b)=>o[b]-o[a]).slice(0,4).map(k=>[k,o[k]]);
+  return {tag:top(byTag),cat:top(byCat),cse:top(byCase)};
+}
+
+/* ============ NEW PRACTICE MODES ============ */
+/* ---- conjugation ---- */
+const DRILL_VERBS=WORDS_BASE.concat(WORDS_EXTRA).filter(w=>/(mak|mek)$/.test(w[0])&&w[0].indexOf(' ')===-1);
+function drawConj(){
+  const b=document.getElementById('pBody');
+  if(!pState.q){
+    const v=DRILL_VERBS[Math.floor(Math.random()*DRILL_VERBS.length)];
+    const t=TENSES[Math.floor(Math.random()*TENSES.length)];
+    const p=1+Math.floor(Math.random()*6);
+    const neg=Math.random()<0.3;
+    pState.q={v,t,p,neg,ans:conjugate(v[0],t[0],p,neg)};
+    armAnswerTimer();
+  }
+  const q=pState.q, done=pState.checked;
+  const ok=done && norm(pState.val)===norm(q.ans);
+  b.innerHTML=`<div class="card">
+    <div class="cat">conjugation ${clockChip()}</div>
+    <p class="bigTR" style="font-size:1.3rem">${q.v[0]}</p>
+    <p class="bigEN">${q.v[1]}</p>
+    <div class="row center" style="margin-top:6px">
+      <span class="badge">${q.t[1]}</span><span class="badge">${q.t[2]}</span>
+      <span class="badge due">${PERSONS[q.p]}</span>${q.neg?'<span class="badge learning">negative</span>':''}
+    </div>
+    <div class="row center" style="margin-top:10px">
+      <input type="text" id="inp" placeholder="write the form" value="${pState.val||''}" ${done?'disabled':''} style="max-width:320px;flex:1 1 220px">
+    </div>
+    <div class="row center" style="margin-top:8px">
+      ${done?'':'<button class="btn primary" id="chk">Check</button><button class="btn ghost" id="dk">Show me</button>'}
+    </div>
+    ${done?`<p style="text-align:center" class="${ok?'ok-text':'bad-text'}">${ok?'Correct!':q.ans}</p>
+      <div class="row center"><button class="btn" id="say">🔊 Hear it</button><button class="btn" id="mo">Break it down</button></div>
+      <div class="row center" style="margin-top:10px"><button class="btn primary big" id="nx">Next →</button></div>
+      <div class="card" style="margin:12px 0 0;background:var(--soft)">
+        <p class="hint" style="margin:0">Full set for <b>${q.v[0]}</b>${q.neg?' (negative)':''} in the ${q.t[1]}:<br>
+        ${[1,2,3,4,5,6].map(p=>`${PERSONS[p]} <b>${conjugate(q.v[0],q.t[0],p,q.neg)}</b>`).join(' · ')}</p>
+      </div>`:''}
+    <p class="hint">Generated fresh each time, so you will never run out. Every form follows the vowel harmony rules.</p>
+  </div>`;
+  const inp=b.querySelector('#inp');
+  const check=()=>{pState.val=inp.value;pState.checked=true;
+    if(norm(inp.value)!==norm(q.ans)) logError(q.v[0]+' → '+q.ans,'conjugation');
+    drawConj();};
+  if(!done){
+    inp.focus(); inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    b.querySelector('#chk').onclick=check;
+    b.querySelector('#dk').onclick=()=>{pState.val='';pState.checked=true;logError(q.v[0]+' → '+q.ans,'conjugation');drawConj();};
+  } else {
+    b.querySelector('#say').onclick=()=>speak(q.ans,0.85);
+    b.querySelector('#mo').onclick=()=>showMorph(q.ans);
+    b.querySelector('#nx').onclick=()=>nextItem();
+  }
+}
+/* ---- verb case ---- */
+function drawCase(){
+  const b=document.getElementById('pBody');
+  if(!pState.q){
+    const v=VCASE[Math.floor(Math.random()*VCASE.length)];
+    const keys=['dat','abl','acc','ile','loc'];
+    const opts=[v[1]].concat(keys.filter(k=>k!==v[1]).sort(()=>Math.random()-0.5).slice(0,3)).sort(()=>Math.random()-0.5);
+    pState.q={v,opts}; armAnswerTimer();
+  }
+  const {v,opts}=pState.q, pick=pState.pick;
+  const id='vc:'+v[0]+v[1];
+  b.innerHTML=`<div class="card">
+    <div class="cat">which case does this verb take? ${statusLine(id)} ${clockChip()}</div>
+    <p class="bigTR">${v[0]}</p>
+    <p class="bigEN">${v[2]}</p>
+    <div class="opts">${opts.map(o=>`<div class="opt ${pick?(o===v[1]?'correct':(o===pick?'wrong':'')):''}" data-o="${o}">${CASE_NAMES[o]}</div>`).join('')}</div>
+    ${pick?`<p style="text-align:center" class="${pick===v[1]?'ok-text':'bad-text'}">${CASE_HINT[v[1]]}</p>
+      <div class="ex"><p class="tr">${linkWords(v[3])} <button class="btn" id="say" style="padding:1px 7px;font-size:.76rem">🔊</button></p><p class="en" style="margin:0">${v[4]}</p></div>
+      ${srsButtons(id,'w')}`:''}
+    <p class="hint">Turkish verbs each demand a case, and it rarely matches English. This is the most common intermediate mistake.</p>
+  </div>`;
+  b.querySelector('.opts').onclick=e=>{
+    const t=e.target.closest('[data-o]'); if(!t||pState.pick) return;
+    pState.pick=t.dataset.o;
+    if(pState.pick!==v[1]){ grade(id,'miss','w'); logError(v[0]+' takes '+CASE_NAMES[v[1]],'verb case'); }
+    drawCase();
+  };
+  const sy=b.querySelector('#say'); if(sy) sy.onclick=()=>speak(v[3],0.85);
+  bindSrs(b,id,'w');
+}
+/* ---- vowel harmony ---- */
+const HARM_NOUNS=WORDS.filter(w=>w[0].indexOf(' ')===-1&&w[0].length>2&&!/(mak|mek)$/.test(w[0])&&!/[pçtk]$/.test(w[0]));
+function drawHarmony(){
+  const b=document.getElementById('pBody');
+  if(!pState.q){
+    const n=HARM_NOUNS[Math.floor(Math.random()*HARM_NOUNS.length)];
+    const s=NOUN_SUF[Math.floor(Math.random()*NOUN_SUF.length)];
+    pState.q=Object.assign({n,s},harmonyOptions(n[0],s[0]));
+    armAnswerTimer();
+  }
+  const q=pState.q, pick=pState.pick;
+  b.innerHTML=`<div class="card">
+    <div class="cat">vowel harmony ${clockChip()}</div>
+    <p class="bigTR">${q.n[0]} <span style="color:var(--muted)">+ ${q.s[1]}</span></p>
+    <p class="bigEN">${q.n[1]}</p>
+    <div class="opts">${q.opts.map(o=>`<div class="opt ${pick?(o===q.right?'correct':(o===pick?'wrong':'')):''}" data-o="${encodeURIComponent(o)}">${o}</div>`).join('')}</div>
+    ${pick?`<p style="text-align:center" class="${pick===q.right?'ok-text':'bad-text'}">Last vowel is <b>${lastVowel(q.n[0])}</b>, so the suffix follows it.</p>
+      <div class="row center"><button class="btn" id="say">🔊 Hear it</button><button class="btn primary" id="nx">Next →</button></div>`:''}
+    <p class="hint">Back vowels a ı o u pull the suffix back; front vowels e i ö ü pull it front. Rounded vowels o ö u ü round the suffix too.</p>
+  </div>`;
+  b.querySelector('.opts').onclick=e=>{
+    const t=e.target.closest('[data-o]'); if(!t||pState.pick) return;
+    pState.pick=decodeURIComponent(t.dataset.o);
+    if(pState.pick!==q.right) logError(q.n[0]+' + '+q.s[1]+' = '+q.right,'vowel harmony');
+    drawHarmony();
+  };
+  if(pick){ b.querySelector('#say').onclick=()=>speak(q.right,0.85);
+            b.querySelector('#nx').onclick=()=>nextItem(); }
+}
+/* ---- dictation ---- */
+function drawDictation(){
+  const b=document.getElementById('pBody'), id=sid(pCur.tr);
+  const done=pState.checked;
+  const sc=done?similarity(pState.val||'',pCur.tr):0;
+  let diff='';
+  if(done){
+    const said=(pState.val||'').trim().split(/\s+/), real=pCur.tr.split(' ');
+    diff=real.map((w,i)=>{
+      const got=said[i]||'';
+      const same=fold(got)===fold(w);
+      return `<span style="color:${same?'var(--ok)':'var(--accent)'}">${w}</span>`;
+    }).join(' ');
+  }
+  b.innerHTML=`<div class="card">
+    <div class="cat">dictation ${statusLine(id)}</div>
+    <div class="row center">
+      <button class="btn primary big" id="a1">▶ Play</button>
+      <button class="btn" id="a2" data-loopbtn>🔁 Loop</button>
+      <button class="btn" id="a3">🐢 Slow</button>
+    </div>
+    <div class="row center" style="margin-top:10px">
+      <input type="text" id="inp" placeholder="type what you hear" value="${pState.val||''}" ${done?'disabled':''} style="max-width:420px;flex:1 1 260px">
+    </div>
+    <div class="row center" style="margin-top:8px">${done?'':'<button class="btn primary" id="chk">Check</button><button class="btn ghost" id="dk">Give up</button>'}</div>
+    ${done?`<p style="text-align:center" class="${sc>=90?'ok-text':'bad-text'}">${sc}% correct</p>
+      <p class="bigTR">${diff}</p><p class="bigEN">${pCur.en}</p>${srsButtons(id,'s')}`:''}
+    <p class="hint">Harder than listening and revealing, because you have to catch every ending.</p>
+  </div>`;
+  b.querySelector('#a1').onclick=()=>{stopAll();speak(pCur.tr);};
+  b.querySelector('#a2').onclick=e=>loopText(pCur.tr,e.target,10);
+  b.querySelector('#a3').onclick=()=>{stopAll();speak(pCur.tr,0.6);};
+  const inp=b.querySelector('#inp');
+  const check=()=>{pState.val=inp.value;pState.checked=true;
+    if(similarity(inp.value,pCur.tr)<90) logError(pCur.tr,'dictation');
+    drawDictation();};
+  if(!done){
+    inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    b.querySelector('#chk').onclick=check;
+    b.querySelector('#dk').onclick=()=>{pState.checked=true;logError(pCur.tr,'dictation');drawDictation();};
+  }
+  bindSrs(b,id,'s');
+  if(!pState.played){pState.played=true;setTimeout(()=>speak(pCur.tr),250);}
+}
+/* ---- shadowing ---- */
+let shRun=false, shList=[], shPos=0;
+function drawShadow(){
+  const b=document.getElementById('pBody');
+  b.innerHTML=`<div class="card" style="text-align:center">
+    <h2>Shadowing</h2>
+    <p class="en">It plays a sentence, leaves you a gap of the same length to repeat it out loud, then plays it again. Hands-free, so you can do it while walking or at the gym.</p>
+    <p class="bigTR" id="shNow">${shRun&&shList[shPos]?shList[shPos].tr:'—'}</p>
+    <p class="bigEN" id="shEn">${shRun&&shList[shPos]?shList[shPos].en:''}</p>
+    <div class="row center">
+      <button class="btn primary big" id="shGo">${shRun?'■ Stop':'▶ Start'}</button>
+      <label>repeats each <select id="shRep">
+        <option value="2" ${shRep==2?'selected':''}>2</option>
+        <option value="3" ${shRep==3?'selected':''}>3</option>
+        <option value="4" ${shRep==4?'selected':''}>4</option>
+      </select></label>
+    </div>
+    <p class="hint">Say it at the same speed and rhythm as the audio, not faster. The gap is sized to the sentence.</p>
+  </div>`;
+  b.querySelector('#shRep').onchange=e=>{shRep=+e.target.value;};
+  b.querySelector('#shGo').onclick=()=>{ if(shRun){ shRun=false; stopAll(); drawShadow(); } else startShadow(); };
+}
+let shRep=3;
+function startShadow(){
+  shList=activeSents(true).sort(()=>Math.random()-0.5).slice(0,40);
+  if(!shList.length){ document.getElementById('pBody').innerHTML=emptyMsg('No sentences available.'); return; }
+  shPos=0; shRun=true; stopAll(); loopToken++; const my=loopToken;
+  const runOne=()=>{
+    if(!shRun||my!==loopToken||shPos>=shList.length){ shRun=false; drawShadow(); return; }
+    const s=shList[shPos];
+    drawShadow();
+    let n=0;
+    const gap=Math.min(6000,Math.max(1600,s.tr.length*95));
+    const cycle=()=>{
+      if(!shRun||my!==loopToken) return;
+      if(n>=shRep){ grade(sid(s.tr),'got','s'); shPos++; runOne(); return; }
+      n++;
+      speak(s.tr,rate,()=>setTimeout(cycle,gap));
+    };
+    cycle();
+  };
+  runOne();
+}
+/* ---- mixed session ---- */
+let mixOn=false, mixEnd=0, mixModes=['guess','listen','build','recall','conj','case','suffix','harmony'];
+function startMix(mins){
+  mixOn=true; mixEnd=Date.now()+mins*60000;
+  startTimer(mins);
+  pDueOnly=false; nextMix();
+}
+function nextMix(){
+  if(!mixOn) return;
+  if(Date.now()>=mixEnd){ mixOn=false; pMode='guess'; RENDER.practice();
+    document.getElementById('pBody').innerHTML=`<div class="card" style="text-align:center"><h2>Session finished</h2>
+      <p class="en">${minsToday()} minutes studied today. ${todayCount().w} words and ${todayCount().s} sentences touched.</p></div>`;
+    return; }
+  pMode=mixModes[Math.floor(Math.random()*mixModes.length)];
+  RENDER.practice();
+}
+
+/* ============ STUDY TIMER ============ */
+let T={left:0,total:0,running:false,startedAt:0,accum:0};
+function fmt(s){ s=Math.max(0,Math.round(s)); const m=Math.floor(s/60); return m+':'+String(s%60).padStart(2,'0'); }
+function timerTick(){
+  if(T.running){
+    T.left--;
+    if(T.left<=0){ timerDone(); }
+  }
+  const h=document.getElementById('hTimer');
+  if(h) h.textContent=T.total?fmt(T.left):'⏱';
+  const c=document.getElementById('tClock');
+  if(c) c.textContent=fmt(T.left);
+  const ac=document.getElementById('ansClock');
+  if(ac&&pState&&pState.deadline){
+    const left=Math.ceil((pState.deadline-Date.now())/1000);
+    ac.textContent=left+'s';
+    if(left<=0){ pState.deadline=null; autoReveal(); }
+  }
+}
+setInterval(timerTick,1000);
+function startTimer(mins){
+  T.total=mins*60; T.left=mins*60; T.running=true; T.startedAt=Date.now();
+  document.getElementById('hTimer').classList.remove('hidden');
+  if(RENDER_ACTIVE==='today') RENDER.today();
+}
+function pauseTimer(){
+  if(T.running){ logMinutes(); T.running=false; } else if(T.left>0){ T.running=true; T.startedAt=Date.now(); }
+  if(RENDER_ACTIVE==='today') RENDER.today();
+}
+function resetTimer(){ if(T.running) logMinutes(); T={left:0,total:0,running:false,startedAt:0,accum:0};
+  const h=document.getElementById('hTimer'); if(h) h.textContent='⏱';
+  if(RENDER_ACTIVE==='today') RENDER.today(); }
+function logMinutes(){
+  if(!T.startedAt) return;
+  const mins=(Date.now()-T.startedAt)/60000;
+  const d=today(); if(!S.days[d]) S.days[d]={w:0,s:0,m:0};
+  S.days[d].m=(S.days[d].m||0)+mins; T.startedAt=0; save();
+}
+function timerDone(){
+  logMinutes(); T.running=false; T.left=0;
+  speak('Süre doldu');
+  const h=document.getElementById('hTimer'); if(h) h.textContent='✔';
+  if(RENDER_ACTIVE==='today') RENDER.today();
+}
+function minsToday(){ const d=S.days[today()]; return Math.round((d&&d.m)||0); }
+
+/* ============ ANSWER COUNTDOWN ============ */
+let ansSecs=0;
+function armAnswerTimer(){ if(ansSecs>0&&pState&&!pState.open&&!pState.checked&&!pState.pick) pState.deadline=Date.now()+ansSecs*1000; }
+function clockChip(){ return ansSecs>0&&pState&&pState.deadline?`<span class="badge due" id="ansClock">${ansSecs}s</span>`:''; }
+function autoReveal(){
+  if(pMode==='guess'){ pState.open=true; drawGuess(); }
+  else if(pMode==='listen'){ pState.open=true; drawListen(); }
+  else if(pMode==='recall'){ pState.val=pState.val||''; pState.checked=true; drawRecall(); }
+  else if(pMode==='suffix'){ pState.pick=pCur[1]; drawSuffix(); }
+}
+
+/* ============ BACKUP ============ */
+function exportData(){ return JSON.stringify(S); }
+function importData(txt){
+  try{
+    const p=JSON.parse(txt);
+    if(!p||typeof p!=='object') throw 0;
+    S=Object.assign({items:{},custom:[],mywords:[],streak:0,last:null,days:{},goal:{w:20,s:10},errors:[]},p);
+    save(); syncWords(); wDeck=[]; paintStreak(); return true;
+  }catch(e){ return false; }
+}
+/* bring across anything saved by the older version of this app */
+(function migrate(){
+  if(Object.keys(S.items||{}).length) return;
+  try{
+    const old=localStorage.getItem('tr-trainer-v2');
+    if(!old) return;
+    const p=JSON.parse(old); let n=0;
+    const conv=(obj)=>{ Object.keys(obj||{}).forEach(k=>{
+      const st=obj[k]; n++;
+      S.items[k]= st==='known' ? {st:'known',n:1,iv:999,due:Date.now()+999*DAY,lapse:0}
+                               : {st:'srs',n:1,iv:1,due:Date.now(),lapse:0};
+    }); };
+    conv(p.words); conv(p.sents);
+    if(n){ save(); console.log('migrated '+n+' items'); }
+  }catch(e){}
+})();
+
+/* track which tab is on screen so the timer can refresh it */
+let RENDER_ACTIVE='today';
+(function wrapRenders(){
+  Object.keys(RENDER).forEach(k=>{
+    const f=RENDER[k];
+    RENDER[k]=function(){ RENDER_ACTIVE=k; return f.apply(this,arguments); };
+  });
+})();
+
+syncWords();
+RENDER.today();
+
+</script>
+</body>
+</html>
