@@ -81,8 +81,26 @@ label{font-size:.84rem;color:var(--muted);display:inline-flex;gap:6px;align-item
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:4px}
 .dot.done{background:var(--ok)}
 </style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Türkçe">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c8102e'/%3E%3Ccircle cx='42' cy='50' r='26' fill='%23fff'/%3E%3Ccircle cx='50' cy='50' r='21' fill='%23c8102e'/%3E%3Cpolygon points='70,34 73,42 81,42 75,47 77,55 70,50 63,55 65,47 59,42 67,42' fill='%23fff'/%3E%3C/svg%3E">
+<style id="splashcss">
+#splash{position:fixed;inset:0;z-index:999;background:#c8102e;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s ease,visibility .5s;}
+#splash.gone{opacity:0;visibility:hidden;}
+#splash .moon{width:110px;height:110px;position:relative;animation:pop .7s cubic-bezier(.2,.9,.3,1.2) both;}
+#splash .moon:before{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;}
+#splash .moon:after{content:"";position:absolute;inset:0;border-radius:50%;background:#c8102e;transform:translate(22px,-4px);}
+#splash .star{position:absolute;left:78px;top:24px;width:0;height:0;font-size:26px;color:#fff;z-index:2;animation:spin 1.6s ease-out .3s both;}
+#splash h2{margin:22px 0 4px;font-size:1.7rem;letter-spacing:.02em;animation:rise .6s ease .35s both;}
+#splash p{margin:0;opacity:.85;font-size:.95rem;animation:rise .6s ease .6s both;}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes spin{from{transform:rotate(-180deg) scale(0);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+</style>
 </head>
 <body>
+<div id="splash"><div class="moon"><span class="star">★</span></div><h2>Türkçe Trainer</h2><p>Hoş geldin</p></div>
 <header>
   <div>
     <h1>Türkçe Trainer</h1>
@@ -114,6 +132,26 @@ label{font-size:.84rem;color:var(--muted);display:inline-flex;gap:6px;align-item
   <section id="progress" class="hidden"></section>
 </main>
 <script>
+/* ---- splash + home-screen icon ---- */
+(function(){
+  try{
+    const c=document.createElement('canvas'); c.width=180; c.height=180; const x=c.getContext('2d');
+    x.fillStyle='#c8102e'; x.beginPath(); x.roundRect?x.roundRect(0,0,180,180,40):x.rect(0,0,180,180); x.fill();
+    x.fillStyle='#fff'; x.beginPath(); x.arc(78,90,52,0,Math.PI*2); x.fill();
+    x.fillStyle='#c8102e'; x.beginPath(); x.arc(100,90,42,0,Math.PI*2); x.fill();
+    x.fillStyle='#fff'; x.font='bold 40px system-ui'; x.textAlign='center'; x.textBaseline='middle';
+    x.fillText('★',142,66);
+    const l=document.createElement('link'); l.rel='apple-touch-icon'; l.href=c.toDataURL('image/png');
+    document.head.appendChild(l);
+  }catch(e){}
+  const sp=document.getElementById('splash');
+  if(sp){
+    const hide=()=>{ sp.classList.add('gone'); setTimeout(()=>sp.remove(),600); };
+    setTimeout(hide,1900);
+    sp.addEventListener('click',hide);
+  }
+})();
+
 const WORDS_BASE = [
 ["ve","and"],["bir","a, one"],["bu","this"],["o","he, she, it, that"],["ne","what"],["var","there is, to have"],
 ["yok","there isn't, to not have"],["çok","very, a lot"],["için","for, in order to"],["ile","with"],["daha","more"],
