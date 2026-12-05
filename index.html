@@ -234,6 +234,34 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #updToast b{display:block;font-size:.98rem}
 #updToast ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:.86rem;line-height:1.45}
 #updToast small{display:block;color:var(--muted);font-size:.78rem;margin-top:6px}
+/* batch 3 */
+.whycard .wlab{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px}
+.whyq{margin:0;padding:2px 0 2px 14px;border-left:3px solid var(--accent2);font-size:1.05rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap}
+.whycard textarea{width:100%;resize:vertical;font-family:inherit;font-size:1rem;line-height:1.4}
+.linkbtn{background:none;border:0;padding:6px 0 0;color:var(--accent2);font:600 .85rem/1 inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.coachplain{font-size:1.05rem;overflow-wrap:anywhere;text-align:center}
+.nbig{font-size:2rem;letter-spacing:.02em}
+.nclockwrap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:10px 0 4px}
+.nclock{flex:0 0 auto}
+.simintro{margin:6px 0 2px;text-align:center}
+.simlog{display:flex;flex-direction:column;gap:8px;margin:12px 0 6px}
+.bub{max-width:90%;padding:10px 13px;border-radius:16px;line-height:1.4;overflow-wrap:anywhere;animation:rise .3s var(--ease) both}
+.bub.them{align-self:flex-start;background:var(--soft);border-bottom-left-radius:5px;font-weight:600}
+.bub.me{align-self:flex-end;background:var(--tint2);border-bottom-right-radius:5px;font-weight:600}
+.bub.me.bad{background:transparent;border:1px dashed var(--accent);color:var(--muted);text-decoration:line-through;text-decoration-color:var(--accent)}
+.bub.past{opacity:.6;font-weight:500;animation:none;font-size:.92rem}
+.bub .who{display:block;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.bub .bact{display:flex;align-items:center;gap:10px;margin-top:6px}
+.bub .bact .linkbtn{padding:0}
+.bub .ben{display:block;color:var(--muted);font-size:.86rem;font-weight:500;margin-top:5px}
+.btn.sbtn{padding:4px 9px;font-size:.76rem}
+.simopts{grid-template-columns:1fr}
+.simopts .opt{text-align:left;font-weight:600;line-height:1.35}
+.opt.dim{opacity:.5;pointer-events:none}
+.simfb{margin:6px 0;padding:9px 12px;border-radius:12px;font-size:.9rem;line-height:1.4;animation:rise .3s var(--ease) both}
+.simfb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.simfb.bad{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.packmsg{margin:6px 0 0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -713,6 +741,78 @@ const SENTENCES = {
 ["Sonunda başardığım için çok mutluyum.","I'm very happy that I finally succeeded.","B1"],
 ["Ne yapacağımı bilmiyorum.","I don't know what I'm going to do.","B1"],
 ["Bana kalırsa beklemek daha mantıklı.","If you ask me, waiting makes more sense.","B1"]
+],
+"Taxi": [
+["Taksimetreyi açar mısınız lütfen?", "Could you turn on the meter, please?", "A2"],
+["Bu adrese gitmek istiyorum.", "I'd like to go to this address.", "A2"],
+["Havalimanına ne kadar tutar?", "How much is it to the airport?", "A2"],
+["Oraya varmamız ne kadar sürer?", "How long will it take us to get there?", "B1"],
+["Şurada durabilir misiniz?", "Could you stop over there?", "A2"],
+["Biraz daha yavaş gider misiniz?", "Could you go a bit slower?", "A2"],
+["Bagajı açar mısınız?", "Could you open the boot?", "A2"],
+["Trafik yoğunsa başka yoldan gidelim.", "If the traffic is heavy, let's take another route.", "B1"],
+["Köprüye gelmeden önce bana haber verir misiniz?", "Could you let me know before we get to the bridge?", "B1"],
+["Üstü kalsın, teşekkürler.", "Keep the change, thanks.", "A2"]
+],
+"Pharmacy": [
+["Baş ağrısı için bir şey var mı?", "Do you have something for a headache?", "A2"],
+["Bu ilacı reçetesiz alabilir miyim?", "Can I buy this medicine without a prescription?", "B1"],
+["Günde kaç kere almam gerekiyor?", "How many times a day do I need to take it?", "A2"],
+["Aç karnına mı, tok karnına mı?", "On an empty stomach or after eating?", "A2"],
+["Bu ilacın yan etkisi var mı?", "Does this medicine have side effects?", "B1"],
+["Nöbetçi eczane nerede?", "Where is the on-duty pharmacy?", "A2"],
+["Penisiline alerjim var.", "I'm allergic to penicillin.", "A2"],
+["Çocuklar için de uygun mu?", "Is it suitable for children too?", "A2"],
+["Doktorun yazdığı ilaç sizde var mı?", "Do you have the medicine the doctor prescribed?", "B1"],
+["Bu kremi günde iki kez sürün.", "Apply this cream twice a day.", "A2"]
+],
+"Barber": [
+["Saçımı kestirmek istiyorum.", "I'd like to get my hair cut.", "A2"],
+["Yanlardan biraz alın, üstü uzun kalsın.", "Take a little off the sides and leave the top long.", "B1"],
+["Çok kısa olmasın lütfen.", "Not too short, please.", "A2"],
+["Sakalımı da düzeltir misiniz?", "Could you trim my beard too?", "A2"],
+["Randevu almam gerekiyor mu?", "Do I need to make an appointment?", "A2"],
+["Sıra çok mu uzun?", "Is the queue very long?", "A2"],
+["Arkası makineyle olsun, üç numara.", "Clippers at the back, number three.", "B1"],
+["Favorileri biraz kısaltır mısınız?", "Could you shorten the sideburns a bit?", "B1"],
+["Yıkama da fiyata dahil mi?", "Is the wash included in the price?", "A2"],
+["Geçen sefer biraz fazla kısa olmuştu.", "Last time it ended up a bit too short.", "B1"]
+],
+"Landlord & home": [
+["Kira her ayın kaçında ödeniyor?", "On which day of the month is the rent paid?", "B1"],
+["Depozito ne kadar?", "How much is the deposit?", "A2"],
+["Mutfaktaki musluk damlatıyor.", "The kitchen tap is dripping.", "B1"],
+["Kombi çalışmıyor, sıcak su yok.", "The boiler isn't working, there's no hot water.", "A2"],
+["Aidat kiraya dahil mi?", "Is the building fee included in the rent?", "B1"],
+["Tamirci ne zaman gelebilir?", "When can the repairman come?", "A2"],
+["Sözleşmeyi bir yıllığına yapmak istiyorum.", "I'd like to sign the contract for one year.", "B1"],
+["Ev eşyalı mı, eşyasız mı?", "Is the flat furnished or unfurnished?", "A2"],
+["Taşınmadan önce evi bir kez daha görebilir miyim?", "Can I see the flat once more before I move in?", "B1"],
+["Faturalar kimin adına?", "Whose name are the bills in?", "B1"]
+],
+"On the phone": [
+["Alo, kiminle görüşüyorum?", "Hello, who am I speaking to?", "A2"],
+["Sesiniz gelmiyor, biraz yüksek sesle konuşur musunuz?", "I can't hear you, could you speak a bit louder?", "B1"],
+["Çekmiyor galiba, sizi birazdan tekrar arayayım.", "I think the signal is bad, let me call you back in a moment.", "B1"],
+["Ahmet Bey'le görüşebilir miyim?", "Could I speak to Ahmet Bey?", "A2"],
+["Kendisi şu an toplantıda.", "He's in a meeting right now.", "B1"],
+["Mesaj bırakmak ister misiniz?", "Would you like to leave a message?", "A2"],
+["Numaranızı tekrar söyler misiniz?", "Could you repeat your number?", "A2"],
+["Sanırım yanlış numarayı aradınız.", "I think you've dialled the wrong number.", "A2"],
+["Şarjım bitmek üzere, kısa konuşalım.", "My battery's about to die, let's keep it short.", "B1"],
+["Müsait olunca beni arar mısın?", "Could you call me when you're free?", "B1"]
+],
+"Bank & money": [
+["Hesap açmak istiyorum.", "I'd like to open an account.", "A2"],
+["Bu parayı bozdurabilir miyim?", "Can I get change for this note?", "A2"],
+["Bugün dolar kaç lira?", "How many lira is the dollar today?", "A2"],
+["ATM kartımı yuttu.", "The ATM swallowed my card.", "B1"],
+["Başka bir hesaba havale yapmak istiyorum.", "I'd like to transfer money to another account.", "B1"],
+["Komisyon ne kadar?", "How much is the commission?", "A2"],
+["Kartımın şifresini unuttum.", "I forgot my card's PIN.", "A2"],
+["Hesabıma para yatırmak istiyorum.", "I'd like to deposit money into my account.", "A2"],
+["Bozuk paranız var mı?", "Do you have any change?", "A2"],
+["Kredi kartı başvurusu için hangi belgeler gerekiyor?", "Which documents are needed to apply for a credit card?", "B1"]
 ]
 };const GRAMMAR = [
 {n:"Present continuous (-iyor)",l:"A2",f:"stem + -(I)yor + person",
@@ -1628,6 +1728,7 @@ RENDER.today=function(){
   const knownW=WORDS.filter(w=>isKnown(wid(w[0]))).length;
   const knownS=allSents().filter(s=>isKnown(sid(s.tr))).length;
   sec.innerHTML=`${typeof motCardHTML==='function'?motCardHTML():''}
+  ${whyCardHTML()}
   <div class="card">
     <h2>Today's goal</h2>
     <div class="stat">Words ${tc.w} / ${gw}</div><div class="bar"><i style="width:${pw}%"></i></div>
@@ -1658,6 +1759,11 @@ RENDER.today=function(){
       <button class="btn primary big" id="tRevS" ${d.s?'':'disabled'}>Review ${d.s} sentences</button>
     </div>
   </div>
+  ${(S.errors||[]).length?`<div class="card">
+    <h2>Mistakes to fix (${new Set(S.errors.slice(0,40).map(e=>e.t)).size})</h2>
+    <div class="stat">The error coach turns your recent misses into a short targeted round.</div>
+    <div class="row"><button class="btn primary" id="tFix">Fix my mistakes</button></div>
+  </div>`:''}
   <div class="card">
     <h2>Jump into a drill</h2>
     <div class="grid">
@@ -1703,6 +1809,8 @@ RENDER.today=function(){
   sec.querySelector('#tRevW').onclick=()=>{pMode='recall';pDueOnly=true;goTab('practice');};
   sec.querySelector('#tRevS').onclick=()=>{pMode='guess';pDueOnly=true;goTab('practice');};
   sec.querySelector('#tDlg').onclick=()=>goTab('dialogues');
+  bindWhy(sec);
+  const tf=sec.querySelector('#tFix'); if(tf) tf.onclick=startCoach;
   sec.querySelectorAll('[data-min]').forEach(x=>x.onclick=()=>startTimer(+x.dataset.min));
   sec.querySelectorAll('[data-mix]').forEach(x=>x.onclick=()=>{goTab('practice');startMix(+x.dataset.mix);});
   sec.querySelector('#tPause').onclick=pauseTimer;
@@ -1714,7 +1822,8 @@ RENDER.today=function(){
 let pMode='guess', pDueOnly=false, pCur=null, pState={}, pQueue=[];
 const MODES=[['guess','Guess meaning'],['listen','Listening only'],['speak','Say it out loud'],
              ['build','Build the sentence'],['suffix','Fill the suffix'],['recall','Produce Turkish'],['sprint','60-second sprint'],['conj','Conjugate it'],['case','Which case?'],
-             ['dictation','Dictation'],['harmony','Vowel harmony'],['shadow','Shadowing']];
+             ['dictation','Dictation'],['harmony','Vowel harmony'],['shadow','Shadowing'],
+             ['coach','Error coach'],['numbers','Numbers & time'],['sim','Situation simulator']];
 RENDER.practice=function(){
   const sec=document.getElementById('practice');
   sec.innerHTML=`
@@ -1738,7 +1847,7 @@ RENDER.practice=function(){
     </div>
     <div id="pBody"></div>
     <div class="card hidden" id="morphBox"></div>`;
-  sec.querySelector('.grid').onclick=e=>{const t=e.target.closest('[data-m]');if(t){pMode=t.dataset.m;pCur=null;RENDER.practice();}};
+  sec.querySelector('.grid').onclick=e=>{const t=e.target.closest('[data-m]');if(t){pMode=t.dataset.m;pCur=null;coachQ=null;simState=null;RENDER.practice();}};
   sec.querySelector('#pDue').onchange=e=>{pDueOnly=e.target.checked;pCur=null;RENDER.practice();};
   sec.querySelector('#pRate').onchange=e=>{rate=parseFloat(e.target.value);};
   sec.querySelector('#pAns').onchange=e=>{ansSecs=+e.target.value;save();nextItem();};
@@ -1774,6 +1883,9 @@ function nextItem(){
   if(pMode==='case'){ pCur=null; drawCase(); return; }
   if(pMode==='harmony'){ pCur=null; drawHarmony(); return; }
   if(pMode==='shadow'){ pCur=null; drawShadow(); return; }
+  if(pMode==='coach'){ pCur=null; drawCoach(); return; }
+  if(pMode==='numbers'){ pCur=null; drawNumbers(); return; }
+  if(pMode==='sim'){ pCur=null; drawSim(); return; }
   if(pMode==='suffix'){ pCur=SUFFIX_DRILLS[Math.floor(Math.random()*SUFFIX_DRILLS.length)]; armAnswerTimer(); drawSuffix(); return; }
   if(pMode==='recall'){ pCur=pickWord(); armAnswerTimer(); pCur?drawRecall():body.innerHTML=emptyMsg('No words are due right now.'); return; }
   pCur=pickSent();
@@ -1990,8 +2102,455 @@ function drawRecall(){
   bindSrs(b,id,'w');
 }
 
+/* ============ BATCH 3: why, error coach, numbers, simulator ============ */
+/* ---- numbers, time & money ---- */
+const N_ONES=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'];
+const N_TENS=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'];
+const H_ACC=['','biri','ikiyi','üçü','dördü','beşi','altıyı','yediyi','sekizi','dokuzu','onu','on biri','on ikiyi'];
+const H_DAT=['','bire','ikiye','üçe','dörde','beşe','altıya','yediye','sekize','dokuza','ona','on bire','on ikiye'];
+function trNum(n){
+  n=Math.floor(Math.abs(n));
+  if(n===0) return 'sıfır';
+  const u=x=>{ const h=Math.floor(x/100), t=Math.floor(x%100/10), o=x%10, p=[];
+    if(h) p.push(h===1?'yüz':N_ONES[h]+' yüz'); if(t) p.push(N_TENS[t]); if(o) p.push(N_ONES[o]); return p.join(' '); };
+  const th=Math.floor(n/1000), r=n%1000, p=[];
+  if(th) p.push(th===1?'bin':u(th)+' bin');
+  if(r) p.push(u(r));
+  return p.join(' ');
+}
+function h12(h){ h=((h%12)+12)%12; return h===0?12:h; }
+function trTime(h,m){
+  if(m===0) return 'saat '+trNum(h12(h));
+  if(m===30) return (h%24===0)?'saat yarım':'saat '+trNum(h12(h))+' buçuk';
+  if(m<30) return 'saat '+H_ACC[h12(h)]+' '+(m===15?'çeyrek':trNum(m))+' geçiyor';
+  return 'saat '+H_DAT[h12(h+1)]+' '+(m===45?'çeyrek':trNum(60-m))+' var';
+}
+function trMoney(l,k){
+  const p=[]; if(l||!k) p.push(trNum(l)+' lira'); if(k) p.push(trNum(k)+' kuruş'); return p.join(' ');
+}
+function nShuffle(a){ return a.slice().sort(()=>Math.random()-0.5); }
+function nRand(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function nNumber(){
+  const r=Math.random();
+  if(r<.3) return nRand(11,99);
+  if(r<.5) return nRand(100,999);
+  if(r<.75) return nRand(1950,2035);
+  if(r<.9) return nRand(1000,99999);
+  return nRand(100000,999999);
+}
+function nNear(n){
+  const swap={1:2,2:3,3:2,4:5,5:4,6:7,7:6,8:9,9:8};
+  const ds=String(n).split('').map(Number), c=[n+10,n-10,n+1,n+100,n-100,n+1000,n-1000];
+  ds.forEach((d,i)=>{ if(swap[d]&&!(i===0&&d===0)){ const x=ds.slice(); x[i]=swap[d]; c.push(+x.join('')); } });
+  if(ds.length>1){ const x=ds.slice(); const L=x.length; [x[L-1],x[L-2]]=[x[L-2],x[L-1]]; if(x[0]!==0) c.push(+x.join('')); }
+  return c.filter(x=>x>=0&&x<=999999&&x!==n);
+}
+function nPick3(right,cands){
+  const out=[], seen=new Set([right]);
+  nShuffle(cands).forEach(c=>{ if(out.length<3&&!seen.has(c)){ seen.add(c); out.push(c); } });
+  return nShuffle([right].concat(out));
+}
+function fmtTL(l,k){ return l.toLocaleString('tr-TR')+(k?','+String(k).padStart(2,'0'):'')+' TL'; }
+function nPrice(){ const l=Math.random()<.7?nRand(1,250):nRand(250,5000); const k=Math.random()<.5?0:[25,50,75,90,10,40][nRand(0,5)]; return [l,k]; }
+function numQ(){
+  const t=['listen','read','time','money'][nRand(0,3)];
+  if(t==='listen'){
+    const s=Math.random();
+    if(s<.4){ const n=nNumber(); return {t,label:'listen: number',what:'number',say:trNum(n),show:n.toLocaleString('tr-TR'),words:trNum(n),check:v=>v.replace(/\D/g,'')===String(n)}; }
+    if(s<.7){ const [l,k]=nPrice(); return {t,label:'listen: price',what:'price (use a comma for kuruş)',say:trMoney(l,k),show:fmtTL(l,k),words:trMoney(l,k),
+      check:v=>{ const x=parseFloat(v.replace(/[^\d,\.]/g,'').replace(/\./g,'').replace(',','.')); return Math.abs(x-(l+k/100))<0.001; }}; }
+    const g=['05'+nRand(30,59),String(nRand(200,999)),String(nRand(10,99)),String(nRand(10,99))];
+    const say='sıfır, '+trNum(+g[0].slice(1))+', '+g.slice(1).map(x=>trNum(+x)).join(', ');
+    return {t,label:'listen: phone number',what:'phone number (digits only)',say,show:g.join(' '),words:say.replace(/,/g,''),check:v=>v.replace(/\D/g,'')===g.join('')};
+  }
+  if(t==='read'){ const n=nNumber(); const opts=nPick3(n,nNear(n)).map(trNum);
+    return {t,label:'read the number',show:n.toLocaleString('tr-TR'),words:trNum(n),say:trNum(n),opts}; }
+  if(t==='money'){ const [l,k]=nPrice(); const right=trMoney(l,k);
+    const c=[trMoney(l,k?100-k:50),trMoney(l+10,k),trMoney(Math.max(1,l-1),k)].concat(nNear(l).map(x=>trMoney(x,k)));
+    const opts=nPick3(right,c.filter(x=>x!==right));
+    return {t,label:'money',show:fmtTL(l,k),words:right,say:right,opts}; }
+  const h=nRand(1,12), m=[0,15,30,45,5,10,20,25,35,40,50,55][nRand(0,11)];
+  const right=trTime(h,m), c=[];
+  const mw=x=>x===15||x===45?'çeyrek':trNum(x<30?x:60-x);
+  if(m===0){ c.push(trTime(h+1,0),trTime(h-1,0),trTime(h,30)); }
+  else if(m===30){ c.push('saat '+trNum(h)+' yarım','saat '+trNum(h12(h+1))+' buçuk',trTime(h-1,30),trTime(h,0)); }
+  else if(m<30){ c.push('saat '+H_DAT[h]+' '+mw(m)+' geçiyor','saat '+H_DAT[h]+' '+mw(m)+' var',trTime(h+1,m),'saat '+H_ACC[h]+' '+mw(m)+' var'); }
+  else { c.push('saat '+H_ACC[h12(h+1)]+' '+mw(m)+' var','saat '+H_DAT[h]+' '+mw(m)+' var',trTime(h,60-m),trTime(h+1,m)); }
+  const opts=nPick3(right,c.filter(x=>x!==right));
+  return {t,label:'time',h,m,show:h+':'+String(m).padStart(2,'0'),words:right,say:right,opts};
+}
+function clockSVG(h,m){
+  const ha=(h%12)*30+m*0.5, ma=m*6;
+  let ticks=''; for(let i=0;i<12;i++) ticks+=`<line x1="50" y1="8" x2="50" y2="${i%3?13:16}" style="stroke:var(--muted);stroke-width:${i%3?1.5:3}" transform="rotate(${i*30} 50 50)"/>`;
+  return `<svg viewBox="0 0 100 100" width="132" height="132" class="nclock" aria-hidden="true">
+    <circle cx="50" cy="50" r="46" style="fill:var(--card);stroke:var(--line);stroke-width:3"/>${ticks}
+    <line x1="50" y1="50" x2="50" y2="27" style="stroke:var(--text);stroke-width:5;stroke-linecap:round" transform="rotate(${ha} 50 50)"/>
+    <line x1="50" y1="50" x2="50" y2="15" style="stroke:var(--accent);stroke-width:3;stroke-linecap:round" transform="rotate(${ma} 50 50)"/>
+    <circle cx="50" cy="50" r="3.5" style="fill:var(--text)"/></svg>`;
+}
+function drawNumbers(){
+  const b=document.getElementById('pBody'); if(!b) return;
+  if(!pState.q) pState.q=numQ();
+  const q=pState.q, st=pState;
+  let mid='';
+  if(q.t==='listen'){
+    const ok=st.checked&&q.check(st.val||'');
+    mid=`<p class="bigEN" style="margin-top:6px">Listen and type the ${q.what}.</p>
+      <div class="row center"><button class="btn primary" id="nPlay"><i class="i i-sp"></i> Play</button><button class="btn" id="nSlow">Slow</button></div>
+      <div class="row center" style="margin-top:10px"><input type="text" id="nInp" class="wide" inputmode="decimal" autocomplete="off" placeholder="digits" value="${fxEsc(st.val||'')}" ${st.checked?'disabled':''} style="max-width:260px;text-align:center;font-size:1.2rem"></div>
+      ${st.checked?`<p style="text-align:center" class="${ok?'ok-text':'bad-text'}">${ok?'Correct!':'It was '+fxEsc(q.show)}</p>
+        <p class="tr" style="text-align:center">${fxEsc(q.words)}</p>`
+        :`<div class="row center" style="margin-top:8px"><button class="btn primary" id="nChk">Check</button><button class="btn ghost" id="nDk">Show me</button></div>`}`;
+  } else {
+    const p=st.pick, right=q.words;
+    const prompt=q.t==='time'
+      ? `<div class="nclockwrap">${clockSVG(q.h,q.m)}<p class="bigTR" style="margin:0">${q.show}</p></div>`
+      : `<p class="bigTR nbig">${fxEsc(q.show)}</p>`;
+    mid=`${prompt}<p class="bigEN" style="margin:4px 0 0">${q.t==='time'?'How do you say this time?':'Pick the Turkish.'}</p>
+      <div class="opts">${q.opts.map(o=>`<div class="opt ${p?(o===right?'correct':(o===p?'wrong':'')):''}" data-no="${encodeURIComponent(o)}">${fxEsc(o)}</div>`).join('')}</div>
+      ${p?`<p style="text-align:center" class="${p===right?'ok-text':'bad-text'}">${p===right?'Correct!':'Answer: '+fxEsc(right)}</p>
+        <div class="row center"><button class="btn" id="nPlay"><i class="i i-sp"></i> Hear it</button></div>
+        ${q.t==='time'?'<p class="hint" style="text-align:center">Past the hour: hour + accusative + geçiyor (üçü on geçiyor). To the hour: next hour + dative + var (dörde on var).</p>':''}`:''}`;
+  }
+  const done=q.t==='listen'?st.checked:!!st.pick;
+  b.innerHTML=`<div class="card">
+    <div class="cat">numbers, time &amp; money · ${q.label}</div>
+    ${mid}
+    ${done?'<div class="row center" style="margin-top:12px"><button class="btn primary big" id="nNext">Next →</button></div>':''}
+    <p class="hint">Mixes listening, reading, clock times and prices. Misses go into your mistake log.</p>
+  </div>`;
+  const pl=b.querySelector('#nPlay'); if(pl) pl.onclick=()=>{stopAll();speak(q.say);};
+  const sl=b.querySelector('#nSlow'); if(sl) sl.onclick=()=>{stopAll();speak(q.say,0.6);};
+  const nx=b.querySelector('#nNext'); if(nx) nx.onclick=()=>nextItem();
+  if(q.t==='listen'){
+    if(!st.played){ st.played=true; stopAll(); speak(q.say); }
+    const inp=b.querySelector('#nInp');
+    const check=v=>{ st.val=v; st.checked=true; if(!q.check(v)) logError(q.show+' = '+q.words+(v?' (you: '+v+')':''),'numbers'); drawNumbers(); };
+    if(!st.checked){
+      inp.onkeydown=e=>{ if(e.key==='Enter') check(inp.value); };
+      b.querySelector('#nChk').onclick=()=>check(inp.value);
+      b.querySelector('#nDk').onclick=()=>check('');
+      setTimeout(()=>{ try{ inp.focus({preventScroll:true}); }catch(e){} },30);
+    }
+  } else {
+    b.querySelector('.opts').onclick=e=>{
+      const t=e.target.closest('[data-no]'); if(!t||st.pick) return;
+      st.pick=decodeURIComponent(t.dataset.no);
+      if(st.pick!==q.words) logError(q.show+' = '+q.words,'numbers');
+      else { stopAll(); speak(q.say); }
+      drawNumbers();
+    };
+  }
+}
+/* ---- your why ---- */
+let whyEdit=false;
+function whyCardHTML(){
+  const w=(S.why||'').trim();
+  if(!w||whyEdit) return `<div class="card whycard">
+    <h2>Why are you learning Turkish?</h2>
+    <p class="en">One honest sentence. It shows up here and in the motivation panel on the days it's hard to start.</p>
+    <textarea id="whyTxt" rows="3" maxlength="400" placeholder="e.g. I want to talk with my neighbours without switching to English.">${fxEsc(w)}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn primary" id="whySave">Save</button>${w?'<button class="btn ghost" id="whyCancel">Cancel</button>':''}</div>
+  </div>`;
+  return `<div class="card whycard"><div class="wlab"><i class="i i-spark"></i>Your why</div>
+    <blockquote class="whyq">${fxEsc(w)}</blockquote>
+    <button class="linkbtn" id="whyEditB">Edit</button></div>`;
+}
+function bindWhy(sec){
+  const sv=sec.querySelector('#whySave');
+  if(sv) sv.onclick=()=>{ S.why=sec.querySelector('#whyTxt').value.trim(); whyEdit=false; save(); RENDER.today(); };
+  const cc=sec.querySelector('#whyCancel'); if(cc) cc.onclick=()=>{ whyEdit=false; RENDER.today(); };
+  const ed=sec.querySelector('#whyEditB'); if(ed) ed.onclick=()=>{ whyEdit=true; RENDER.today();
+    setTimeout(()=>{ const t=document.getElementById('whyTxt'); if(t){ t.focus(); t.setSelectionRange(t.value.length,t.value.length); } },40); };
+}
+/* ---- error coach ---- */
+let coachQ=null, coachI=0, coachFixed=0;
+function startCoach(){ coachQ=null; pMode='coach'; pDueOnly=false; goTab('practice'); }
+function coachItem(e){
+  const t=String(e.t||''), it={e,t};
+  let m=t.match(/^(\S+) takes /);
+  if(m){ const v=VCASE.find(x=>x[0]===m[1]); if(v){ it.kind='case'; it.v=v; return it; } }
+  const sd=SUFFIX_DRILLS.find(d=>d[0].replace('___','['+d[1]+']')===t);
+  if(sd){ it.kind='suffix'; it.d=sd; return it; }
+  const sents=allSents();
+  const cands=[t, t.split(' — ')[0], t.split(' → ').pop().replace(/\s*\(you:.*\)$/,'')].map(s=>s.trim());
+  for(const c of cands){ const s=sents.find(x=>x.tr===c); if(s){ it.kind='sent'; it.s=s; return it; } }
+  if(e.w==='recall'){ m=t.match(/^(.+?) → (.+?)(?: \(you: .*\))?$/); if(m){ it.kind='type'; it.en=m[1]; it.tr=m[2]; return it; } }
+  if(e.w==='sprint'){ m=t.match(/^(.+?) — (.+)$/); if(m){ it.kind='type'; it.tr=m[1]; it.en=m[2]; return it; } }
+  it.kind='plain'; return it;
+}
+function coachBuild(){
+  const seen=new Set(), q=[];
+  (S.errors||[]).slice(0,40).forEach(e=>{ if(!e||seen.has(e.t)) return; seen.add(e.t); q.push(coachItem(e)); });
+  coachQ=q; coachI=0; coachFixed=0;
+}
+function coachNext(fixed){
+  const it=coachQ[coachI];
+  if(fixed&&it){ S.errors=(S.errors||[]).filter(x=>x.t!==it.t); coachFixed++; save(); }
+  coachI++; pState={}; stopAll(); drawCoach();
+  window.scrollTo({top:Math.min(window.scrollY,(document.getElementById('pBody')||{offsetTop:0}).offsetTop-80)});
+}
+function drawCoach(){
+  const b=document.getElementById('pBody'); if(!b) return;
+  if(!coachQ) coachBuild();
+  if(!coachQ.length){ b.innerHTML=`<div class="card"><h2>Error coach</h2><p class="en">No mistakes logged yet.</p>
+    <p class="hint">Misses from every drill land in your mistake log. The coach turns them into a short targeted round.</p></div>`; return; }
+  if(coachI>=coachQ.length){
+    const left=(S.errors||[]).length;
+    b.innerHTML=`<div class="card"><h2>Round finished</h2>
+      <p class="stat">You cleared ${coachFixed} of ${coachQ.length}. ${left?left+' still in your mistake log.':'Your mistake log is empty.'}</p>
+      <div class="row center">${left?'<button class="btn primary" id="cAgain">Another round</button>':''}<button class="btn" id="cLog">Open mistake log</button></div></div>`;
+    const a=b.querySelector('#cAgain'); if(a) a.onclick=()=>{ coachQ=null; pState={}; drawCoach(); };
+    b.querySelector('#cLog').onclick=()=>goTab('progress');
+    return;
+  }
+  const it=coachQ[coachI], st=pState;
+  const fin=`<div class="row center" style="margin-top:12px"><button class="btn ok" data-cf="1">Got it now</button><button class="btn warn" data-cf="0">Still unsure</button></div>`;
+  let html='';
+  if(it.kind==='sent'){
+    html=`<p class="bigTR">${linkWords(it.s.tr)}</p>
+      <div class="row center"><button class="btn" data-csay="${encodeURIComponent(it.s.tr)}"><i class="i i-sp"></i> Play</button></div>
+      <p class="bigEN">${st.open?fxEsc(it.s.en):'Say what it means, then reveal'}</p>
+      ${st.open?fin:'<div class="row center"><button class="btn primary big" id="cRev">Reveal</button></div>'}`;
+  } else if(it.kind==='suffix'){
+    const [q,ans,en,opts,note]=it.d; if(!st.opts) st.opts=nShuffle(opts);
+    const p=st.pick;
+    html=`<p class="bigTR">${p?q.replace('___','<u>'+ans+'</u>'):q}</p>
+      <div class="opts">${st.opts.map(o=>`<div class="opt ${p?(o===ans?'correct':(o===p?'wrong':'')):''}" data-co="${encodeURIComponent(o)}">${o}</div>`).join('')}</div>
+      ${p?`<p style="text-align:center" class="${p===ans?'ok-text':'bad-text'}">${p===ans?'Right this time.':'Not yet. The answer is '+ans+'.'}</p>
+        <p class="bigEN">${en}</p><p style="text-align:center"><span class="form">${note}</span></p>${fin}`:''}`;
+  } else if(it.kind==='case'){
+    const v=it.v; if(!st.opts){ const keys=['dat','abl','acc','ile','loc']; st.opts=nShuffle([v[1]].concat(nShuffle(keys.filter(k=>k!==v[1])).slice(0,3))); }
+    const p=st.pick;
+    html=`<p class="bigTR">${v[0]}</p><p class="bigEN">${v[2]} · which case?</p>
+      <div class="opts">${st.opts.map(o=>`<div class="opt ${p?(o===v[1]?'correct':(o===p?'wrong':'')):''}" data-co="${o}">${CASE_NAMES[o]}</div>`).join('')}</div>
+      ${p?`<p style="text-align:center" class="${p===v[1]?'ok-text':'bad-text'}">${CASE_HINT[v[1]]}</p>
+        <div class="ex"><p class="tr">${linkWords(v[3])} <button class="btn" data-csay="${encodeURIComponent(v[3])}" style="padding:1px 7px;font-size:.76rem"><i class="i i-sp"></i></button></p><p class="en" style="margin:0">${v[4]}</p></div>${fin}`:''}`;
+  } else if(it.kind==='type'){
+    const ok=st.checked&&norm(st.val)===norm(it.tr), close=st.checked&&!ok&&fold(st.val)===fold(it.tr);
+    html=`<p class="bigTR" style="font-size:1.25rem">${fxEsc(it.en)}</p>
+      <div class="row center"><input type="text" id="cInp" class="wide" autocomplete="off" placeholder="type it in Turkish" value="${fxEsc(st.val||'')}" ${st.checked?'disabled':''} style="max-width:360px"></div>
+      ${st.checked?`<p style="text-align:center" class="${ok?'ok-text':'bad-text'}">${ok?'Correct!':(close?'Close, check the special letters: ':'Answer: ')+fxEsc(it.tr)}</p>
+        <div class="row center"><button class="btn" data-csay="${encodeURIComponent(it.tr)}"><i class="i i-sp"></i> Hear it</button></div>${fin}`
+      :`<div class="row center" style="margin-top:8px"><button class="btn primary" id="cChk">Check</button><button class="btn ghost" id="cDk">Show me</button></div>`}`;
+  } else {
+    html=`<p class="tr coachplain">${fxEsc(it.t)}</p>
+      <p class="hint">Read it, say the correct version out loud, then be honest with yourself.</p>${fin}`;
+  }
+  b.innerHTML=`<div class="card coach">
+    <div class="cat">error coach · ${fxEsc(it.e.w||'mistake')} <span class="badge">${coachI+1} / ${coachQ.length}</span></div>
+    ${html}
+    <p class="hint">Got it now removes the entry from your mistake log. Still unsure keeps it for next time.</p>
+  </div>`;
+  b.onclick=null;
+  b.querySelectorAll('[data-csay]').forEach(x=>x.onclick=()=>{ stopAll(); speak(decodeURIComponent(x.dataset.csay),0.9); });
+  b.querySelectorAll('[data-cf]').forEach(x=>x.onclick=()=>coachNext(x.dataset.cf==='1'));
+  const rv=b.querySelector('#cRev'); if(rv) rv.onclick=()=>{ st.open=true; drawCoach(); };
+  const op=b.querySelector('.opts'); if(op) op.onclick=e=>{ const t=e.target.closest('[data-co]'); if(!t||st.pick) return; st.pick=decodeURIComponent(t.dataset.co); drawCoach(); };
+  const inp=b.querySelector('#cInp');
+  if(inp&&!st.checked){
+    const check=v=>{ st.val=v; st.checked=true; drawCoach(); };
+    inp.onkeydown=e=>{ if(e.key==='Enter') check(inp.value); };
+    b.querySelector('#cChk').onclick=()=>check(inp.value);
+    b.querySelector('#cDk').onclick=()=>check('');
+  }
+}
+/* ---- situation simulator ---- */
+/* each turn: [them_tr, them_en, [ok], [bad], [rude]]
+   ok:   [tr, en, why]
+   bad/rude: [tr, why, react_tr, react_en] */
+const SIM_SCENES=[
+{title:'Ordering at a café',who:'Barista',intro:'You walk into a small café in Kadıköy. Order a drink and something to eat.',turns:[
+ ['Hoş geldiniz! Ne alırsınız?','Welcome! What would you like?',
+  ['Bir latte alabilir miyim, lütfen?','Could I have a latte, please?','Polite and natural: -abilir miyim is the standard way to ask for something.'],
+  ['Bir latte alıyorum musunuz?','Mixes two people in one verb: alıyorum is "I", musunuz is "you". Use alabilir miyim.','Pardon, anlayamadım?','Sorry, I didn\'t catch that?'],
+  ['Bana ne soruyorsun?','Sounds hostile ("What are you asking me?"), and sen is too familiar with staff.','Efendim? Sadece siparişinizi soruyorum.','Pardon? I\'m just asking for your order.']],
+ ['Büyük mü olsun, küçük mü?','Large or small?',
+  ['Büyük olsun, yulaf sütüyle lütfen.','A large one, with oat milk please.','X olsun is the natural way to choose an option. Sütüyle = with milk.'],
+  ['Büyük olsun, yulaf süt ile lütfen.','Compound nouns need the -(s)I ending: yulaf sütü, so yulaf sütüyle.','Yulaf sütüyle mi? Tamam.','With oat milk? OK.'],
+  ['Fark etmez, çabuk ol.','"Doesn\'t matter, hurry up": rude to someone serving you.','Tamam... hemen hazırlıyorum.','OK... I\'m making it right away.']],
+ ['Yanında bir şey ister misiniz? Bugün taze poğaçamız var.','Would you like something with it? We have fresh poğaça today.',
+  ['Olur, bir tane peynirli poğaça alayım.','Sure, I\'ll have one cheese poğaça.','Alayım (let me take) is how Turks actually order. After bir tane the noun stays singular.'],
+  ['Olur, bir tane peynirli poğaçalar alayım.','After a number or bir tane the noun stays singular: bir poğaça, iki poğaça.','Bir tane mi, birkaç tane mi?','One, or several?'],
+  ['Poğaçanız kesin bayattır.','"Your poğaça is surely stale": insulting the food.','Hayır, bu sabah geldi!','No, it came in this morning!']],
+ ['Burada mı yiyeceksiniz, yoksa paket mi olsun?','Will you eat here, or should it be takeaway?',
+  ['Burada yiyeceğim, teşekkürler.','I\'ll eat here, thanks.','Clear and natural. Burada = here (location).'],
+  ['Buradan yiyeceğim.','-dan means "from". Where you eat is a location: burada.','Burada mı demek istediniz?','Did you mean "here"?'],
+  ['Saat kaç acaba?','Off-topic: you just asked for the time.','Saat on bir. Peki, burada mı, paket mi?','It\'s eleven. So, here or takeaway?']],
+ ['Toplam yüz kırk lira. Kartla mı ödeyeceksiniz?','That\'s 140 lira in total. Will you pay by card?',
+  ['Evet, kartla ödeyeceğim. Temassız olur mu?','Yes, I\'ll pay by card. Is contactless OK?','Kartla = with a card. Olur mu? is a handy "is that OK?".'],
+  ['Evet, karta ödeyeceğim.','Paying "by" card uses -la / -le: kartla, not the dative karta.','Kartla, değil mi? Buyrun.','By card, right? Here you go.'],
+  ['Çok pahalı, ben ödemem.','Refusing to pay after ordering is not an option.','Ama siparişi siz verdiniz...','But you placed the order...']]
+]},
+{title:'Wrong bus',who:'Driver',intro:'You\'re on a bus and suddenly doubt it\'s going to Taksim. Ask the driver.',turns:[
+ ['Buyrun, bir sorun mu var?','Yes? Is there a problem?',
+  ['Pardon, bu otobüs Taksim\'e gidiyor mu?','Excuse me, does this bus go to Taksim?','Direction takes the dative: Taksim\'e.'],
+  ['Pardon, bu otobüs Taksim\'de gidiyor mu?','-de is location ("in Taksim"). Going somewhere needs the dative: Taksim\'e.','Taksim\'e mi demek istediniz?','Did you mean "to Taksim"?'],
+  ['Sen nereye gidiyorsun böyle?','"Where do you think you\'re going?" Blunt, and sen is too familiar with a stranger.','Kardeşim, güzergâh belli, tabelaya bakın.','Friend, the route is clear, look at the sign.']],
+ ['Yok, bu otobüs Taksim\'e gitmiyor. Yanlış otobüse binmişsiniz.','No, this bus doesn\'t go to Taksim. Looks like you got on the wrong bus.',
+  ['Eyvah! Peki, nerede inmem lazım?','Oh no! So where do I need to get off?','Eyvah! is the natural "oh no". Verb + -mAm lazım = I need to.'],
+  ['Eyvah! Peki, nerede inmek lazımım?','Lazım never takes a person ending. The person goes on the verb: inmem lazım.','Nerede inmeniz lazım, onu mu soruyorsunuz?','You\'re asking where you need to get off?'],
+  ['Sizin hatanız, tabela yanlış.','Blaming the driver for your mistake.','Tabela doğru efendim, numaraya dikkat edin.','The sign is right, pay attention to the number.']],
+ ['Bir sonraki durakta inin. Karşıya geçip 40 numaraya binin.','Get off at the next stop. Cross over and take the number 40.',
+  ['Tamam, çok teşekkür ederim. Ne kadar sürer?','OK, thank you very much. How long does it take?','Ne kadar sürer? = how long does it take?'],
+  ['Tamam, çok teşekkür ederim. 40 numarayı binerim.','Binmek takes the dative: 40 numaraya binerim.','40 numaraya, evet.','The number 40, yes.'],
+  ['Ben inmiyorum, beni Taksim\'e götürün.','Demanding the driver change route.','Olmaz, bu otobüs başka yöne gidiyor.','Can\'t do that, this bus goes the other way.']],
+ ['On beş dakika kadar sürer. Kartınızda bakiye var mı?','About fifteen minutes. Do you have credit on your card?',
+  ['Evet, var. Yardımınız için sağ olun.','Yes, I do. Thanks for your help.','Var on its own answers a var mı? question. Sağ olun is a warm thank you.'],
+  ['Evet, bakiye varım.','Var doesn\'t take person endings. Say: Evet, var.','Var mı, yok mu?','Do you have it or not?'],
+  ['Size ne, benim kartım.','"None of your business": rude when he\'s trying to help.','Peki, ben sadece yardım etmek istedim.','Fine, I only wanted to help.']]
+]},
+{title:'At the gym',who:'Gym member',intro:'You want to use a machine, but someone is sitting on it between sets.',turns:[
+ ['Merhaba, bir şey mi soracaktınız?','Hi, did you want to ask something?',
+  ['Merhaba, bu aleti kullanıyor musunuz?','Hi, are you using this machine?','The question particle comes before the person ending: kullanıyor musunuz.'],
+  ['Merhaba, bu aleti kullanıyorsunuz mu?','Mu goes before the person ending: kullanıyor musunuz.','Kullanıyor muyum diye mi soruyorsunuz?','You\'re asking if I\'m using it?'],
+  ['Kalk, sıra bende.','"Get up, it\'s my turn": an order, not a question.','Bir dakika, bu kadar kaba olmaya gerek yok.','Hang on, no need to be so rude.']],
+ ['Evet, iki set daha yapacağım. Sonra bırakırım.','Yes, two more sets. Then I\'ll leave it.',
+  ['Tamam, sorun değil. Arada ben de bir set yapabilir miyim?','OK, no problem. Could I do a set in between?','Arada = in between. -abilir miyim asks for permission.'],
+  ['Tamam, sorun değil. Arada ben de bir set yapabilirim mi?','The question form is yapabilir miyim: mi comes before the ending.','Yapabilir miyim mi dediniz? Tabii.','Did you say "may I"? Sure.'],
+  ['İki set mi? Bütün gün bekleyemem.','Impatient and dramatic: two sets take a few minutes.','Beş dakika bile sürmez, sakin olun.','It won\'t even take five minutes, relax.']],
+ ['Tabii, buyrun. Ağırlığı değiştirmek ister misiniz?','Of course, go ahead. Do you want to change the weight?',
+  ['Evet, biraz hafifleteceğim. Bu pim nasıl çıkıyor?','Yes, I\'ll make it a bit lighter. How does this pin come out?','Hafifletmek = to make lighter. Nasıl çıkıyor? = how does it come out?'],
+  ['Evet, ağırlık biraz azaltacağım.','A specific object needs the accusative: ağırlığı azaltacağım.','Ağırlığı mı? Tamam.','The weight? OK.'],
+  ['Siz ne kadar kaldırıyorsunuz ki? Çok az.','Mocking how much they lift.','Herkes kendi seviyesinde çalışıyor.','Everyone trains at their own level.']],
+ ['Yukarı çekin, sonra istediğiniz deliğe takın.','Pull it up, then put it in the hole you want.',
+  ['Anladım, teşekkürler. İyi antrenmanlar!','Got it, thanks. Have a good workout!','İyi antrenmanlar is the friendly gym goodbye.'],
+  ['Anladım, teşekkürler. İyi antrenman yapın sizi!','Yapmak doesn\'t take a person as its object here. Just: İyi antrenmanlar!','Ha ha, size de!','Ha ha, you too!'],
+  ['Bunu bilmiyordum sanki.','Sarcastic ("as if I didn\'t know") after you asked.','Ama siz sordunuz...','But you asked...']]
+]},
+{title:'At the pharmacy',who:'Pharmacist',intro:'You have a sore throat and walk into an eczane.',turns:[
+ ['Hoş geldiniz, nasıl yardımcı olabilirim?','Welcome, how can I help?',
+  ['Boğazım çok ağrıyor. Bir şey önerebilir misiniz?','My throat really hurts. Can you recommend something?','The body part is the subject: boğazım ağrıyor.'],
+  ['Boğazımı çok ağrıyor.','No accusative: the body part is the subject. Boğazım ağrıyor.','Boğazınız mı ağrıyor?','Your throat hurts?'],
+  ['İlaç verin işte, ne soruyorsunuz?','"Just give me medicine": rude, and she needs details.','Doğru ilacı vermem için bilmem lazım.','I need to know so I can give the right medicine.']],
+ ['Ne zamandır böyle? Ateşiniz var mı?','How long has it been like this? Do you have a fever?',
+  ['İki gündür böyle. Ateşim yok ama biraz öksürüyorum.','It\'s been like this for two days. No fever, but I\'m coughing a bit.','-dır after a time = for (up to now): iki gündür.'],
+  ['İki gün için böyle.','"İçin" doesn\'t express duration up to now. Use iki gündür or iki günden beri.','İki gündür mü?','For two days?'],
+  ['Siz doktor musunuz? Bu soruları bırakın.','Dismissive: pharmacists ask so they can help.','Doğru ilacı vermek için soruyorum.','I\'m asking so I can give the right medicine.']],
+ ['Bu şurubu deneyin. Günde üç kez, yemekten sonra bir kaşık için.','Try this syrup. Three times a day, one spoonful after meals.',
+  ['Tamam. Bunu kullanırken araba kullanabilir miyim?','OK. Can I drive while taking this?','-ken = while. Araba kullanmak = to drive.'],
+  ['Tamam. Günde üç kez mi içeceğim mi?','Use the question particle once: Günde üç kez mi içeceğim?','Evet, günde üç kez.','Yes, three times a day.'],
+  ['Şurup mu? Çocuk muyum ben?','Mocking the advice.','Bu yetişkinler için, merak etmeyin.','This one is for adults, don\'t worry.']],
+ ['Evet, uyku yapmaz. Başka bir şey ister misiniz?','Yes, it doesn\'t make you drowsy. Anything else?',
+  ['Hayır, bu kadar. Ne kadar tutuyor?','No, that\'s all. How much does it come to?','Ne kadar tutuyor? = what does it come to? (3rd person).'],
+  ['Hayır, bu kadar. Ne kadar tutuyorum?','Tutmak here means "it comes to": third person, ne kadar tutuyor?','Ne kadar tutuyor, değil mi? Hemen bakayım.','How much it comes to, right? Let me check.'],
+  ['Sigara da satıyor musunuz?','Off-topic: pharmacies don\'t sell cigarettes.','Eczanede sigara satılmaz!','Cigarettes aren\'t sold in a pharmacy!']],
+ ['Doksan beş lira. Geçmiş olsun!','Ninety-five lira. Get well soon!',
+  ['Teşekkür ederim, iyi günler.','Thank you, have a good day.','The normal reply to geçmiş olsun is a thank you.'],
+  ['Size de geçmiş olsun!','Geçmiş olsun is for the sick person. You reply with teşekkür ederim or sağ olun.','Ben hasta değilim ama sağ olun!','I\'m not sick, but thanks!'],
+  ['Doksan beş mi? Soygun bu!','Accusing her of robbery.','Fiyatlar her eczanede aynı, efendim.','Prices are the same in every pharmacy.']]
+]},
+{title:'Office deadline',who:'Manager',intro:'Your manager stops by your desk to ask about a report due on Friday.',turns:[
+ ['Günaydın. Rapor ne durumda? Cumaya yetişecek mi?','Morning. How is the report going? Will it be ready by Friday?',
+  ['Günaydın. Büyük kısmı hazır ama veriler henüz gelmedi.','Morning. Most of it is ready, but the data hasn\'t arrived yet.','Ne durumda? asks for status. Henüz + negative = not yet.'],
+  ['Günaydın. Büyük kısmı hazır ama veriler henüz gelmedim.','The verb must match the subject: veriler gelmedi, not gelmedim.','Veriler mi gelmedi?','The data hasn\'t come?'],
+  ['Bilmiyorum, cumaya daha çok var.','Shrugging off your manager.','Bu cevap beni pek rahatlatmadı açıkçası.','Honestly, that answer doesn\'t reassure me much.']],
+ ['Hangi veriler? Kimden bekliyorsun?','Which data? Who are you waiting on?',
+  ['Satış ekibinden. Dün tekrar e-posta attım ama cevap gelmedi.','From the sales team. I emailed again yesterday, but no reply.','Waiting "from" someone takes the ablative: ekibinden. E-posta atmak = to send an email.'],
+  ['Satış ekibine. Dün tekrar e-posta attım.','He asked kimden (from whom), so the answer needs the ablative: ekibinden.','Ekibinden mi? Anladım.','From the team? I see.'],
+  ['Onlar hep geç kalıyor, benim suçum değil ki.','Blaming others instead of answering.','Suçlu aramıyorum, çözüm arıyorum.','I\'m not looking for someone to blame, I\'m looking for a solution.']],
+ ['Ben onları ararım. Veriler yarın gelirse cumaya bitirebilir misin?','I\'ll call them. If the data comes tomorrow, can you finish by Friday?',
+  ['Evet, yarın gelirse perşembe akşamına kadar bitiririm.','Yes, if it comes tomorrow I\'ll finish by Thursday evening.','Kadar after a time takes the dative: akşamına kadar = by / until the evening.'],
+  ['Evet, yarın gelirse perşembe akşamı kadar bitiririm.','Kadar after a time needs the dative: perşembe akşamına kadar.','Perşembe akşamına kadar, süper.','By Thursday evening, great.'],
+  ['Söz veremem, beni zorlamayın.','Defensive: he only asked a yes/no question.','Kimse seni zorlamıyor, sadece plan yapıyoruz.','Nobody\'s pushing you, we\'re just planning.']],
+ ['Harika. Bir sorun olursa hemen haber ver, tamam mı?','Great. If there\'s any problem, let me know right away, OK?',
+  ['Tabii, bir gecikme olursa hemen size yazarım.','Of course, if there\'s any delay I\'ll write to you right away.','Yazmak to someone takes the dative: size yazarım.'],
+  ['Tabii, bir gecikme olursa hemen sizi yazarım.','Writing to someone takes the dative: size yazarım.','Bana yazarsın, tamam.','You\'ll write to me, fine.'],
+  ['Tamam tamam, anladık.','"OK, OK, we get it": sounds like you\'re brushing him off.','Ses tonun pek hoşuma gitmedi ama neyse.','I didn\'t like your tone much, but anyway.']]
+]},
+{title:'Meeting a neighbour',who:'Neighbour',intro:'You meet a neighbour on the stairs of your new building.',turns:[
+ ['Merhaba! Yeni mi taşındınız? Sizi daha önce görmedim.','Hi! Have you just moved in? I haven\'t seen you before.',
+  ['Merhaba! Evet, geçen hafta taşındım. Üçüncü kattayım.','Hi! Yes, I moved in last week. I\'m on the third floor.','Floors use ordinal numbers: üçüncü kat.'],
+  ['Merhaba! Evet, geçen hafta taşındım. Üç kattayım.','"Üç kat" means three floors. Floors use ordinals: üçüncü kattayım.','Üçüncü katta mı?','On the third floor?'],
+  ['Evet, ne olmuş?','"Yes, so what?": cold and defensive.','Hiç, sadece tanışmak istedim.','Nothing, I just wanted to say hello.']],
+ ['Hoş geldiniz! Ben Ayşe, karşı dairedeyim. Adınız ne?','Welcome! I\'m Ayşe, I live in the flat opposite. What\'s your name?',
+  ['Benim adım Sam. Tanıştığımıza memnun oldum, Ayşe Hanım.','My name is Sam. Nice to meet you, Ayşe Hanım.','Tanıştığımıza (dative) memnun oldum is the polite set phrase. Hanım after the first name is respectful.'],
+  ['Benim adım Sam. Tanıştığımız memnun oldum.','Memnun olmak takes the dative: tanıştığımıza memnun oldum.','Ben de memnun oldum!','Nice to meet you too!'],
+  ['Adımı neden soruyorsunuz?','Suspicious of a normal friendly question.','Komşuyuz, merak ettim sadece.','We\'re neighbours, I was just curious.']],
+ ['Bir şeye ihtiyacınız olursa çekinmeyin, kapımı çalın.','If you need anything, don\'t hesitate, knock on my door.',
+  ['Çok naziksiniz, teşekkür ederim. Bu arada, çöpleri nereye bırakıyoruz?','You\'re very kind, thank you. By the way, where do we leave the rubbish?','Çok naziksiniz is a warm thanks. Çöpleri: the accusative, because it\'s specific rubbish.'],
+  ['Çok naziksiniz. Bu arada, çöpler nereye bırakıyoruz?','The rubbish is the object of bırakmak, so it needs the accusative: çöpleri.','Çöpleri mi? Söyleyeyim.','The rubbish? Let me tell you.'],
+  ['Gerek yok, ben kimseden yardım istemem.','Rejecting a kind offer flatly.','Peki, siz bilirsiniz.','OK, as you wish.']],
+ ['Akşam sekizden sonra kapının önüne bırakın, kapıcı alıyor.','Leave it outside your door after eight in the evening; the caretaker collects it.',
+  ['Anladım, çok sağ olun. Bir ara çaya beklerim!','Got it, thanks a lot. Come over for tea sometime!','X-e beklerim is the classic friendly invitation.'],
+  ['Anladım, çok sağ olun. Bir ara çayı beklerim!','Çayı beklerim means "I\'m waiting for the tea". An invitation uses the dative: çaya beklerim.','Çaya mı? Çok sevinirim!','For tea? I\'d love to!'],
+  ['Kapıcı mı? Ona hiç güvenmem.','Badmouthing someone you\'ve never met.','Aa, aslında çok iyi biridir.','Oh, he\'s actually a really nice person.']],
+ ['Çok sevinirim! Hadi, iyi akşamlar.','I\'d love that! Well, have a good evening.',
+  ['Size de iyi akşamlar, görüşürüz.','Good evening to you too, see you.','Size de = to you too (dative).'],
+  ['Sizi de iyi akşamlar.','Wishing something to someone uses the dative: size de.','Size de, size de!','You too!'],
+  ['Bu arada, siz kaç lira kira ödüyorsunuz?','Asking about rent on a first meeting is far too personal.','Ha ha, onu başka zaman konuşuruz.','Ha ha, let\'s talk about that another time.']]
+]}
+];
+let simState=null;
+function simNatural(sc){ return sc.turns.map(t=>({tr:t[2][0],en:t[2][1]})); }
+function drawSim(){
+  const b=document.getElementById('pBody'); if(!b) return;
+  if(!simState||simState.sc==null){
+    b.innerHTML=`<div class="card"><h2>Situation simulator</h2>
+      <p class="en">Short branching scenes. Pick the reply a Turkish speaker would actually say. Wrong or rude replies get a reaction, then you try again.</p>
+      <div class="grid">${SIM_SCENES.map((s,i)=>`<div class="tile" data-sc="${i}">${s.title}<small>${s.intro}</small></div>`).join('')}</div></div>`;
+    b.onclick=e=>{ const t=e.target.closest('[data-sc]'); if(!t) return; b.onclick=null;
+      simState={sc:+t.dataset.sc,turn:0,first:0,missed:false,wrong:[],react:null,fb:null,ok:false,order:null,log:[],added:null}; drawSim(); };
+    return;
+  }
+  b.onclick=null;
+  const s=simState, sc=SIM_SCENES[s.sc];
+  if(s.turn>=sc.turns.length){
+    const nat=simNatural(sc);
+    b.innerHTML=`<div class="card"><div class="cat">${fxEsc(sc.title)} · finished</div>
+      <p class="bigTR" style="margin:6px 0">${s.first} / ${sc.turns.length}</p>
+      <p class="bigEN" style="margin-top:0">natural on the first try</p>
+      <h2 style="margin-top:14px">The natural replies</h2>
+      ${nat.map(n=>`<div class="listline"><span><span class="tr">${fxEsc(n.tr)}</span><br><span style="color:var(--muted);font-size:.85rem">${fxEsc(n.en)}</span></span>
+        <button class="btn" data-ssay="${encodeURIComponent(n.tr)}" aria-label="Play"><i class="i i-sp"></i></button></div>`).join('')}
+      <div class="row center" style="margin-top:12px"><button class="btn primary" id="simAdd" ${s.added!=null?'disabled':''}>Add these lines to my review</button></div>
+      ${s.added!=null?`<p class="ok-text" style="text-align:center">${s.added?s.added+' line'+(s.added>1?'s':'')+' added to My sentences.':'All of these are already in My sentences.'}</p>`:''}
+      <div class="row center" style="margin-top:6px"><button class="btn" id="simAgain">Play it again</button><button class="btn ghost" id="simList">Other scenes</button></div></div>`;
+    b.querySelectorAll('[data-ssay]').forEach(x=>x.onclick=()=>{ stopAll(); speak(decodeURIComponent(x.dataset.ssay)); });
+    b.querySelector('#simAdd').onclick=()=>{
+      S.custom=S.custom||[]; let n=0;
+      nat.forEach(x=>{ if(!S.custom.some(c=>c.tr===x.tr)){ S.custom.push({tr:x.tr,en:x.en}); n++; } });
+      save(); s.added=n; drawSim(); };
+    b.querySelector('#simAgain').onclick=()=>{ simState={sc:s.sc,turn:0,first:0,missed:false,wrong:[],react:null,fb:null,ok:false,order:null,log:[],added:null}; drawSim(); };
+    b.querySelector('#simList').onclick=()=>{ simState=null; drawSim(); };
+    return;
+  }
+  const T=sc.turns[s.turn];
+  if(!s.order) s.order=nShuffle([2,3,4]);
+  const bub=(who,tr,en,id)=>`<div class="bub them"><span class="who">${fxEsc(who)}</span><span lang="tr">${fxEsc(tr)}</span>
+      <span class="bact"><button class="btn sbtn" data-ssay="${encodeURIComponent(tr)}" aria-label="Play"><i class="i i-sp"></i></button><button class="linkbtn" data-sen="${id}">English</button></span>
+      <span class="ben hidden" id="${id}">${fxEsc(en)}</span></div>`;
+  const log=s.log.map((l,i)=>`<div class="bub them past"><span class="who">${fxEsc(sc.who)}</span>${fxEsc(l[0])}</div><div class="bub me past">${fxEsc(l[1])}</div>`).join('');
+  const opts=s.order.map(k=>{ const o=T[k]; const wrong=s.wrong.indexOf(k)>-1; const right=s.ok&&k===2;
+    return `<div class="opt simopt ${right?'correct':''} ${wrong?'wrong dim':''} ${s.ok&&!right?'dim':''}" data-so="${k}" lang="tr">${fxEsc(o[0])}</div>`; }).join('');
+  b.innerHTML=`<div class="card sim">
+    <div class="cat">${fxEsc(sc.title)} <span class="badge">${s.turn+1} / ${sc.turns.length}</span></div>
+    ${s.turn===0?`<p class="en simintro">${fxEsc(sc.intro)}</p>`:''}
+    <div class="simlog">${log}${bub(sc.who,T[0],T[1],'sEn0')}
+      ${s.react?`<div class="bub me bad">${fxEsc(s.react[0])}</div>${bub(sc.who,s.react[1],s.react[2],'sEn1')}`:''}
+      ${s.ok?`<div class="bub me">${fxEsc(T[2][0])}</div>`:''}</div>
+    ${s.fb?`<p class="simfb ${s.ok?'ok':'bad'}"><b>${s.ok?'Natural.':(s.fbk==='rude'?'Rude or off-topic.':'Not quite.')}</b> ${fxEsc(s.fb)}</p>`:''}
+    ${s.ok?`<p class="bigEN" style="margin:4px 0">${fxEsc(T[2][1])}</p><div class="row center"><button class="btn primary big" id="simNext">${s.turn+1<sc.turns.length?'Continue →':'See results'}</button></div>`
+      :`<p class="hint" style="margin-top:4px">${s.react?'Try that turn again.':'Your reply:'}</p><div class="opts simopts">${opts}</div>`}
+    <div class="row center"><button class="btn ghost" id="simQuit">Leave scene</button></div>
+  </div>`;
+  b.querySelectorAll('[data-ssay]').forEach(x=>x.onclick=()=>{ stopAll(); speak(decodeURIComponent(x.dataset.ssay)); });
+  b.querySelectorAll('[data-sen]').forEach(x=>x.onclick=()=>{ const e=document.getElementById(x.dataset.sen); if(e){ e.classList.toggle('hidden'); x.textContent=e.classList.contains('hidden')?'English':'Hide'; } });
+  b.querySelector('#simQuit').onclick=()=>{ stopAll(); simState=null; drawSim(); };
+  const nx=b.querySelector('#simNext'); if(nx) nx.onclick=()=>{
+    s.log.push([T[0],T[2][0]]); if(!s.missed) s.first++;
+    s.turn++; s.missed=false; s.wrong=[]; s.react=null; s.fb=null; s.fbk=null; s.ok=false; s.order=null; stopAll(); drawSim(); };
+  const op=b.querySelector('.simopts'); if(op) op.onclick=e=>{
+    const t=e.target.closest('[data-so]'); if(!t||t.classList.contains('dim')) return;
+    const k=+t.dataset.so, o=T[k];
+    if(k===2){ s.ok=true; s.fb=o[2]; s.fbk='ok'; s.react=null; stopAll(); speak(o[0]); touchDay(); }
+    else { s.missed=true; s.wrong.push(k); s.fb=o[1]; s.fbk=k===4?'rude':'bad'; s.react=[o[0],o[2],o[3]]; stopAll(); speak(o[2]); }
+    drawSim();
+  };
+}
+
 /* ============ SENTENCES ============ */
-let sCat=Object.keys(SENTENCES)[0], sShow='new', sLoops=10, sHide=false;
+let sCat=Object.keys(SENTENCES)[0], sShow='new', sLoops=10, sHide=false, packMsg='';
 RENDER.sentences=function(){
   const sec=document.getElementById('sentences');
   const cats=Object.keys(SENTENCES).concat((S.custom&&S.custom.length)?['My sentences']:[]);
@@ -2019,8 +2578,10 @@ RENDER.sentences=function(){
       <label>Loops <input type="number" id="lp" value="${sLoops}" min="1" max="100" style="width:66px"></label>
       <label><input type="checkbox" id="hd" ${sHide?'checked':''}> hide English</label>
       <button class="btn" id="st">■ Stop</button>
+      <button class="btn primary" id="packAdd">Add whole pack to review</button>
     </div>
     <p class="hint">${src.length} in this situation · showing ${pool.length}</p>
+    ${packMsg?`<p class="ok-text packmsg">${packMsg}</p>`:''}
   </div>
   <div id="ls"></div>
   <div class="card hidden" id="morphBox"></div>`;
@@ -2045,6 +2606,13 @@ RENDER.sentences=function(){
   sec.querySelector('#lp').onchange=e=>{sLoops=Math.max(1,parseInt(e.target.value,10)||10);};
   sec.querySelector('#hd').onchange=e=>{sHide=e.target.checked;RENDER.sentences();};
   sec.querySelector('#st').onclick=stopAll;
+  packMsg='';
+  sec.querySelector('#packAdd').onclick=()=>{
+    let n=0; src.forEach(s=>{ const id=sid(s.tr); if(!rec(id)){ grade(id,'got','s'); n++; } });
+    save();
+    packMsg=n?`Added ${n} sentence${n>1?'s':''} from ${sCat} to your review.${sShow==='new'?' Set Show to In review to see them.':''}`:`Everything in ${sCat} is already known or in review.`;
+    RENDER.sentences();
+  };
   bindMorph(sec);
   ls.addEventListener('click',e=>{
     const t=e.target, dec=decodeURIComponent;
@@ -2378,7 +2946,7 @@ RENDER.progress=function(){
     <h2>Mistake log (${(S.errors||[]).length})</h2>
     ${Object.keys(byWhy).length?`<p class="en">${Object.keys(byWhy).map(k=>`${k}: ${byWhy[k]}`).join(' · ')}</p>`:''}
     ${errs.length?`<div class="scroll">${errs.map(e=>`<div class="listline"><span>${e.t}<br><span style="color:var(--muted);font-size:.78rem">${e.w} · ${e.d}</span></span></div>`).join('')}</div>
-      <div class="row" style="margin-top:8px"><button class="btn ghost" id="ce">Clear log</button></div>`:'<p class="en">Nothing logged yet. Missed items land here with the reason.</p>'}
+      <div class="row" style="margin-top:8px"><button class="btn primary" id="fixM">Fix my mistakes</button><button class="btn ghost" id="ce">Clear log</button></div>`:'<p class="en">Nothing logged yet. Missed items land here with the reason.</p>'}
   </div>
   <div class="card"><h2>Words in review (${lw.length})</h2><div class="scroll">${lw.length?lw.map(w=>row(w[0]+' — '+w[1],wid(w[0]))).join(''):'<p class="en">None.</p>'}</div></div>
   <div class="card"><h2>Sentences in review (${lsx.length})</h2><div class="scroll">${lsx.length?lsx.map(s=>row(s.tr,sid(s.tr))).join(''):'<p class="en">None.</p>'}</div></div>
@@ -2387,6 +2955,7 @@ RENDER.progress=function(){
   sec.querySelector('#rs').onclick=()=>{ if(confirm('Reset all progress, streaks and marks?')){
     S={items:{},custom:S.custom||[],streak:0,last:null,days:{},goal:S.goal,errors:[]}; save(); wDeck=[]; paintStreak(); RENDER.progress(); } };
   const ce=sec.querySelector('#ce'); if(ce) ce.onclick=()=>{S.errors=[];save();RENDER.progress();};
+  const fm=sec.querySelector('#fixM'); if(fm) fm.onclick=startCoach;
   const bk=sec.querySelector('#bk'); if(bk) bk.value=exportData();
   const bc=sec.querySelector('#bkCopy'); if(bc) bc.onclick=()=>{
     bk.select(); try{document.execCommand('copy');bc.textContent='Copied ✓';setTimeout(()=>bc.textContent='Copy backup',1500);}catch(e){}
@@ -3133,6 +3702,7 @@ function motPick(){
   return m;
 }
 function motHTML(m){
+  if(m.k==='why') return `<div class="mkind">Your why</div><p class="mtext">&ldquo;${fxEsc(m.text)}&rdquo;</p>`;
   if(m.k==='pv') return `<div class="mkind pv">Turkish proverb</div>
     <p class="mtext tr" lang="tr">${fxEsc(m.p[0])}</p>
     <p class="mlit">${fxEsc(m.p[1])}</p>
@@ -3143,7 +3713,7 @@ function motHTML(m){
 }
 function openMotivation(){
   const ov=fxOverlay('motOv',`${fxHead('spark','Need a push?')}
-    <div class="mstage"><div class="mq in" id="mq">${motHTML(motPick())}</div></div>
+    <div class="mstage"><div class="mq in" id="mq">${motHTML((S.why||'').trim()?{k:'why',text:S.why.trim()}:motPick())}</div></div>
     <div class="mbtns">
       <button class="btn big" id="mNext">Another one</button>
       <button class="btn big primary" id="mGo">Do 5 minutes now</button>
@@ -3435,8 +4005,8 @@ pomoPaint();
 
 /* ---- one-time "update installed" notice ---- */
 {
-  const APP_VERSION='2026-12-05a';
-  const NOTES=['Watch & listen list in the Mine tab','Motivation panel and focus sounds in the top bar','New look and update notices like this one'];
+  const APP_VERSION='2026-12-05b';
+  const NOTES=['Your why: write it once on Today, see it when you need a push','Error coach: a practice mode that drills your logged mistakes','Numbers & time: prices, phone numbers and clock times','Situation simulator: six branching scenes with feedback','Phrase packs: Taxi, Pharmacy, Barber, Landlord, On the phone, Bank'];
   let seen=null; try{ seen=localStorage.getItem('tr-app-version'); }catch(e){}
   if(seen!==APP_VERSION){
     let had=false; try{ had=!!localStorage.getItem('tr-trainer-v3'); }catch(e){}
